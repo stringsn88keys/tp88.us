@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kafka Cheat Sheet — a reference guide by Thomas Powell.">
-    <meta name="keywords" content="Thomas Powell, kafka cheatsheet, blog, reference, tp88.us">
+    <meta name="description" content="Apache Kafka 4.4 cheat sheet (November 2026): KRaft-only setup, topic and consumer-group CLI, share groups (queues), the KIP-848 consumer protocol, producer/consumer/broker configs, delivery semantics and 4.x upgrade changes.">
+    <meta name="keywords" content="Thomas Powell, Apache Kafka 4.4 cheat sheet, KRaft, share groups, Kafka queues, KIP-848, kafka-topics, kafka-consumer-groups, tp88.us">
     <meta name="author" content="Thomas Powell">
-    <meta property="og:title" content="Kafka Cheat Sheet">
-    <meta property="og:description" content="Kafka Cheat Sheet — a reference guide by Thomas Powell.">
+    <meta property="og:title" content="Apache Kafka 4.x Cheat Sheet (November 2026)">
+    <meta property="og:description" content="Apache Kafka 4.4 cheat sheet (November 2026): KRaft-only setup, topic and consumer-group CLI, share groups (queues), the KIP-848 consumer protocol, producer/consumer/broker configs, delivery semantics and 4.x upgrade changes.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/kafka-cheatsheet.html">
     <link rel="canonical" href="https://tp88.us/blog/kafka-cheatsheet.html">
-<title>Kafka Cheat Sheet</title>
+<title>Apache Kafka 4.x Cheat Sheet (November 2026)</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Barlow+Condensed:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -706,8 +706,9 @@
       <div class="subtitle">Distributed Event Streaming · Cheat Sheet</div>
     </div>
     <div class="header-meta">
-      <div class="version">v3.x</div>
-      <div>Brokers · Topics · Consumers · Producers</div>
+      <div class="version">v4.4 · KRaft only</div>
+      <div>Updated Nov 2026 · 4.4.0 released Oct 22, 2026</div>
+      <div>Brokers · Topics · Consumers · Producers · Share Groups</div>
       <div>CLI · Configs · Architecture</div>
     </div>
   </div>
@@ -1097,18 +1098,18 @@
       </div>
       <div class="panel-body">
         <ul class="prop-list">
-          <li><span class="prop-key">acks</span><span class="prop-sep">=</span><span class="prop-val">all</span><span class="prop-desc">0=fire&amp;forget, 1=leader, all=ISR (strongest)</span></li>
+          <li><span class="prop-key">acks</span><span class="prop-sep">=</span><span class="prop-val">all</span><span class="prop-desc">0=fire&amp;forget, 1=leader, all=ISR (strongest; default since 3.0)</span></li>
           <li><span class="prop-key">retries</span><span class="prop-sep">=</span><span class="prop-val">2147483647</span><span class="prop-desc">Max retry attempts; use with idempotence</span></li>
-          <li><span class="prop-key">enable.idempotence</span><span class="prop-sep">=</span><span class="prop-val">true</span><span class="prop-desc">Exactly-once delivery semantics</span></li>
+          <li><span class="prop-key">enable.idempotence</span><span class="prop-sep">=</span><span class="prop-val">true</span><span class="prop-desc">No duplicates per partition on retry (default true since 3.0)</span></li>
           <li><span class="prop-key">batch.size</span><span class="prop-sep">=</span><span class="prop-val">16384</span><span class="prop-desc">Max bytes per batch (increase for throughput)</span></li>
-          <li><span class="prop-key">linger.ms</span><span class="prop-sep">=</span><span class="prop-val">5</span><span class="prop-desc">Wait before sending batch (0=low latency)</span></li>
+          <li><span class="prop-key">linger.ms</span><span class="prop-sep">=</span><span class="prop-val">5</span><span class="prop-desc">Wait before sending a batch. Default became 5 in 4.0 (was 0)</span></li>
           <li><span class="prop-key">compression.type</span><span class="prop-sep">=</span><span class="prop-val">snappy</span><span class="prop-desc">none, gzip, snappy, lz4, zstd</span></li>
-          <li><span class="prop-key">max.in.flight.requests</span><span class="prop-sep">=</span><span class="prop-val">5</span><span class="prop-desc">Set to 1 for strict ordering without idempotence</span></li>
+          <li><span class="prop-key">max.in.flight.requests.per.connection</span><span class="prop-sep">=</span><span class="prop-val">5</span><span class="prop-desc">≤5 keeps ordering with idempotence; 1 if idempotence is off</span></li>
           <li><span class="prop-key">delivery.timeout.ms</span><span class="prop-sep">=</span><span class="prop-val">120000</span><span class="prop-desc">Upper bound on total delivery time</span></li>
           <li><span class="prop-key">buffer.memory</span><span class="prop-sep">=</span><span class="prop-val">33554432</span><span class="prop-desc">Total memory for buffering unsent records</span></li>
           <li><span class="prop-key">key.serializer</span><span class="prop-sep">=</span><span class="prop-val">StringSerializer</span><span class="prop-desc">Key serializer class</span></li>
           <li><span class="prop-key">value.serializer</span><span class="prop-sep">=</span><span class="prop-val">StringSerializer</span><span class="prop-desc">Value serializer class</span></li>
-          <li><span class="prop-key">partitioner.class</span><span class="prop-sep">=</span><span class="prop-val">DefaultPartitioner</span><span class="prop-desc">Custom partitioner for routing logic</span></li>
+          <li><span class="prop-key">partitioner.class</span><span class="prop-sep">=</span><span class="prop-val">(unset)</span><span class="prop-desc">Unset = built-in key hash + sticky batching. Set only for custom routing; DefaultPartitioner is deprecated</span></li>
         </ul>
       </div>
     </div>
@@ -1123,6 +1124,7 @@
       <div class="panel-body">
         <ul class="prop-list">
           <li><span class="prop-key">group.id</span><span class="prop-sep">=</span><span class="prop-val">my-app-group</span><span class="prop-desc">Consumer group identifier (required)</span></li>
+          <li><span class="prop-key">group.protocol</span><span class="prop-sep">=</span><span class="prop-val">consumer</span><span class="prop-desc">KIP-848 rebalance protocol (GA in 4.0): incremental, server-side assignment. Default: classic</span></li>
           <li><span class="prop-key">auto.offset.reset</span><span class="prop-sep">=</span><span class="prop-val">earliest</span><span class="prop-desc">earliest | latest | none (no prior offset)</span></li>
           <li><span class="prop-key">enable.auto.commit</span><span class="prop-sep">=</span><span class="prop-val">true</span><span class="prop-desc">False = manual offset control</span></li>
           <li><span class="prop-key">auto.commit.interval.ms</span><span class="prop-sep">=</span><span class="prop-val">5000</span><span class="prop-desc">Frequency of automatic offset commits</span></li>
@@ -1130,10 +1132,10 @@
           <li><span class="prop-key">fetch.max.wait.ms</span><span class="prop-sep">=</span><span class="prop-val">500</span><span class="prop-desc">Max wait if fetch.min.bytes not satisfied</span></li>
           <li><span class="prop-key">max.poll.records</span><span class="prop-sep">=</span><span class="prop-val">500</span><span class="prop-desc">Max records per poll() call</span></li>
           <li><span class="prop-key">max.poll.interval.ms</span><span class="prop-sep">=</span><span class="prop-val">300000</span><span class="prop-desc">Max time between polls before rebalance</span></li>
-          <li><span class="prop-key">session.timeout.ms</span><span class="prop-sep">=</span><span class="prop-val">45000</span><span class="prop-desc">Heartbeat timeout before member removed</span></li>
+          <li><span class="prop-key">session.timeout.ms</span><span class="prop-sep">=</span><span class="prop-val">45000</span><span class="prop-desc">Classic protocol. With group.protocol=consumer, the broker sets group.consumer.session.timeout.ms</span></li>
           <li><span class="prop-key">heartbeat.interval.ms</span><span class="prop-sep">=</span><span class="prop-val">3000</span><span class="prop-desc">Frequency of heartbeats to coordinator</span></li>
           <li><span class="prop-key">isolation.level</span><span class="prop-sep">=</span><span class="prop-val">read_committed</span><span class="prop-desc">read_uncommitted | read_committed (EOS)</span></li>
-          <li><span class="prop-key">partition.assignment.strategy</span><span class="prop-sep">=</span><span class="prop-val">RangeAssignor</span><span class="prop-desc">RangeAssignor, RoundRobin, StickyAssignor</span></li>
+          <li><span class="prop-key">partition.assignment.strategy</span><span class="prop-sep">=</span><span class="prop-val">RangeAssignor</span><span class="prop-desc">Classic protocol only. New protocol: broker-side group.consumer.assignors (uniform, range)</span></li>
         </ul>
       </div>
     </div>
@@ -1185,8 +1187,8 @@
           <div class="cmd">
             <div class="prompt">$</div>
             <div class="cmd-text">
-              <code>kafka-broker-api-versions.sh <span class="flag">--bootstrap-server</span> <span class="value">localhost:9092</span></code>
-              <div class="comment">List broker API versions</div>
+              <code>kafka-cluster.sh <span class="kw">api-versions</span> <span class="flag">--bootstrap-server</span> <span class="value">localhost:9092</span></code>
+              <div class="comment">List broker API versions (4.4+; kafka-broker-api-versions.sh is deprecated)</div>
             </div>
           </div>
           <div class="cmd">
@@ -1222,12 +1224,26 @@
           </div>
         </div>
         <div class="cmd-section">
-          <div class="cmd-label">KRaft Mode (Kafka 3.x / ZK-less)</div>
+          <div class="cmd-label">KRaft (the only mode in 4.x; ZooKeeper removed)</div>
           <div class="cmd">
             <div class="prompt">$</div>
             <div class="cmd-text">
-              <code>kafka-storage.sh <span class="kw">format</span> <span class="flag">-t</span> <span class="value">$(kafka-storage.sh random-uuid)</span> <span class="flag">-c</span> <span class="value">config/kraft/server.properties</span></code>
-              <div class="comment">Format storage for KRaft mode</div>
+              <code>KAFKA_CLUSTER_ID=<span class="value">"$(bin/kafka-storage.sh random-uuid)"</span></code>
+              <div class="comment">Generate a cluster ID</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">$</div>
+            <div class="cmd-text">
+              <code>kafka-storage.sh <span class="kw">format</span> <span class="flag">--standalone -t</span> <span class="value">$KAFKA_CLUSTER_ID</span> <span class="flag">-c</span> <span class="value">config/server.properties</span></code>
+              <div class="comment">Format single-node storage (config/kraft/ is gone in 4.x), then kafka-server-start.sh config/server.properties</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">$</div>
+            <div class="cmd-text">
+              <code>docker run <span class="flag">-p</span> <span class="value">9092:9092</span> <span class="value">apache/kafka:4.4.0</span></code>
+              <div class="comment">One-line local broker (apache/kafka-native for fast startup)</div>
             </div>
           </div>
           <div class="cmd">
@@ -1235,6 +1251,75 @@
             <div class="cmd-text">
               <code>kafka-metadata-quorum.sh <span class="flag">--bootstrap-server</span> <span class="value">:9092</span> <span class="flag">--describe</span> <span class="flag">--status</span></code>
               <div class="comment">Check KRaft quorum status</div>
+            </div>
+          </div>
+        </div>
+        <div class="cmd-section">
+          <div class="cmd-label">Upgrading from 3.x → 4.x</div>
+          <div class="cmd">
+            <div class="prompt">!</div>
+            <div class="cmd-text">
+              <code>ZooKeeper is gone</code>
+              <div class="comment">Migrate ZK clusters to KRaft on 3.x first; brokers must be on 3.3+ to upgrade to 4.0</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">!</div>
+            <div class="cmd-text">
+              <code>Java 17 for brokers, Connect &amp; tools</code>
+              <div class="comment">Clients and Streams need Java 11+</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">!</div>
+            <div class="cmd-text">
+              <code>config/kraft/ removed</code>
+              <div class="comment">Use config/server.properties; KRaft is the only mode</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">!</div>
+            <div class="cmd-text">
+              <code>Removed</code>
+              <div class="comment">MirrorMaker 1 (use MM2), Scala 2.12, old message formats, --whitelist (use --include)</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">!</div>
+            <div class="cmd-text">
+              <code>Defaults changed</code>
+              <div class="comment">linger.ms 0 → 5; new consumer protocol available via group.protocol=consumer</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">!</div>
+            <div class="cmd-text">
+              <code>4.4 storage note</code>
+              <div class="comment">Storage formatted by a newer kafka-storage can't be used by an older broker; broker.id deprecated, so use node.id</div>
+            </div>
+          </div>
+        </div>
+        <div class="cmd-section">
+          <div class="cmd-label">Groups &amp; Share Groups (Queues)</div>
+          <div class="cmd">
+            <div class="prompt">$</div>
+            <div class="cmd-text">
+              <code>kafka-groups.sh <span class="flag">--bootstrap-server</span> <span class="value">:9092</span> <span class="flag">--list</span></code>
+              <div class="comment">List all group types: classic, consumer, share, streams (4.0+)</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">$</div>
+            <div class="cmd-text">
+              <code>kafka-share-groups.sh <span class="flag">--bootstrap-server</span> <span class="value">:9092</span> <span class="flag">--describe --group</span> <span class="value">my-share-group</span></code>
+              <div class="comment">Inspect a share group: members, start offsets, lag</div>
+            </div>
+          </div>
+          <div class="cmd">
+            <div class="prompt">$</div>
+            <div class="cmd-text">
+              <code>kafka-configs.sh <span class="flag">--bootstrap-server</span> <span class="value">:9092</span> <span class="flag">--entity-type groups --entity-name</span> <span class="value">my-share-group</span> <span class="flag">--alter --add-config</span> <span class="value">errors.deadletterqueue.topic.name=dlq.orders</span></code>
+              <div class="comment">Share-group dead-letter queue (KIP-1191, 4.4; needs share.version=2)</div>
             </div>
           </div>
         </div>
@@ -1299,8 +1384,8 @@
               </tr>
               <tr>
                 <td>Dead letter queue</td>
-                <td style="color:var(--blue);font-size:10px;">separate topic, catch exceptions</td>
-                <td>Route failed msgs to DLQ topic</td>
+                <td style="color:var(--blue);font-size:10px;">share groups: errors.deadletterqueue.topic.name</td>
+                <td>Built in for share groups (4.4). For consumer groups, catch the error and produce to a DLQ topic</td>
               </tr>
               <tr>
                 <td>Fan-out</td>
@@ -1308,9 +1393,14 @@
                 <td>Each group reads all messages</td>
               </tr>
               <tr>
-                <td>Queue</td>
+                <td>Queue / work pool</td>
+                <td style="color:var(--blue);font-size:10px;">share group + KafkaShareConsumer</td>
+                <td>Many consumers per partition with per-record ACCEPT / RELEASE / REJECT / RENEW. Production-ready since 4.2</td>
+              </tr>
+              <tr>
+                <td>Strict FIFO</td>
                 <td style="color:var(--blue);font-size:10px;">1 partition, 1 consumer group</td>
-                <td>FIFO processing</td>
+                <td>Total ordering; no parallelism</td>
               </tr>
               <tr>
                 <td>Log compaction</td>
@@ -1332,8 +1422,8 @@
 
   <div class="footer">
     <div class="logo-text">Apache Kafka Cheat Sheet</div>
-    <div>kafka-topics · kafka-console-producer · kafka-console-consumer · kafka-consumer-groups · kafka-configs · kafka-storage</div>
-    <div>v3.x · KRaft-compatible</div>
+    <div>kafka-topics · kafka-console-producer · kafka-console-consumer · kafka-consumer-groups · kafka-share-groups · kafka-groups · kafka-configs · kafka-storage · kafka-cluster</div>
+    <div>v4.4 · KRaft only · Nov 2026</div>
   </div>
 
 </div>

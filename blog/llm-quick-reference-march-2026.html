@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="LLM Quick Reference — March 2026 — a reference guide by Thomas Powell.">
-    <meta name="keywords" content="Thomas Powell, llm quick reference march 2026, blog, reference, tp88.us">
+    <meta name="description" content="LLM performance and deployment quick reference, updated November 2026: TTFT/TPOT metrics, MoE, quantization, current Claude/GPT/Gemini/Grok API pricing, open-weight models, local runtimes, hardware and gateways.">
+    <meta name="keywords" content="Thomas Powell, LLM quick reference, LLM API pricing November 2026, Claude Opus 5.5, GPT-6.2, Gemini 4, open-weight models, quantization, TTFT, TPOT, MoE, tp88.us">
     <meta name="author" content="Thomas Powell">
-    <meta property="og:title" content="LLM Quick Reference — March 2026">
-    <meta property="og:description" content="LLM Quick Reference — March 2026 — a reference guide by Thomas Powell.">
+    <meta property="og:title" content="LLM Quick Reference — November 2026">
+    <meta property="og:description" content="LLM performance and deployment quick reference, updated November 2026: metrics, MoE, quantization, current API pricing, open-weight models, runtimes, hardware and gateways.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/llm-quick-reference-march-2026.html">
     <link rel="canonical" href="https://tp88.us/blog/llm-quick-reference-march-2026.html">
-<title>LLM Quick Reference — March 2026</title>
+<title>LLM Quick Reference — November 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -345,7 +345,7 @@
 
 <header>
   <h1>LLM Performance &amp; Deployment<br>Quick Reference</h1>
-  <div class="subtitle">March 2026 · TPOT / TTFT / MoE / Quantization / Providers / Gateways</div>
+  <div class="subtitle">November 2026 (first published March 2026) · TPOT / TTFT / MoE / Quantization / Providers / Gateways</div>
 </header>
 
 <nav class="toc">
@@ -443,26 +443,29 @@
     </div>
   </div>
 
-  <h3>Notable MoE Models (2024–2026)</h3>
+  <h3>Notable MoE Models (2025–2026)</h3>
   <div class="scroll-table">
     <table>
       <thead>
-        <tr><th>Model</th><th>Total Params</th><th>Active</th><th>Experts</th><th>Routing</th><th>Context</th><th>Notes</th></tr>
+        <tr><th>Model</th><th>Total Params</th><th>Active</th><th>Released</th><th>License</th><th>Notes</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono white">Qwen3-235B-A22B</td><td>235B</td><td>22B</td><td>128 (top-8)</td><td>Token-level</td><td>128K</td><td>Hybrid thinking/non-thinking modes, 119+ languages</td></tr>
-        <tr><td class="mono white">Qwen3-30B-A3B</td><td>30B</td><td>3B</td><td>128 (top-8)</td><td>Token-level</td><td>128K</td><td>Runnable on M4 Max 36GB at Q4_K_M</td></tr>
-        <tr><td class="mono white">DeepSeek-V3.1</td><td>671B</td><td>37B</td><td>256 (top-8)</td><td>Fine-grained</td><td>128K</td><td>Multi-head latent attention, strong code</td></tr>
-        <tr><td class="mono white">DeepSeek-R1</td><td>671B</td><td>37B</td><td>256</td><td>Fine-grained</td><td>128K</td><td>Reasoning specialist, FP4 & 1.78-bit variants exist</td></tr>
-        <tr><td class="mono white">Llama 4 Maverick</td><td>400B</td><td>17B</td><td>128 (top-1)</td><td>Token-level</td><td>1M</td><td>Meta's first MoE, multimodal, ultra-long context</td></tr>
-        <tr><td class="mono white">GPT-5</td><td>Undisclosed</td><td>—</td><td>MoE</td><td>Dynamic</td><td>400K</td><td>OpenAI's first confirmed MoE architecture</td></tr>
-        <tr><td class="mono white">GPT-OSS-120B</td><td>120B</td><td>~20B</td><td>MoE</td><td>—</td><td>128K</td><td>Open-source, MXFP4 fits on 1× H100</td></tr>
-        <tr><td class="mono white">Kimi K2</td><td>1T</td><td>32B</td><td>MoE</td><td>—</td><td>128K</td><td>Moonshot, trillion-parameter scale</td></tr>
-        <tr><td class="mono white">Mixtral 8×22B</td><td>141B</td><td>~39B</td><td>8 (top-2)</td><td>Token-level</td><td>65K</td><td>Mistral, strong generalist</td></tr>
-        <tr><td class="mono white">Mistral Large 3</td><td>MoE</td><td>—</td><td>MoE</td><td>—</td><td>128K</td><td>Production frontier from Mistral</td></tr>
+        <tr><td class="mono white">Kimi K3.1 Pro</td><td>~2.8T</td><td>—</td><td>Nov 2026</td><td>Kimi license</td><td>Moonshot; widely rated the top open model; vision input</td></tr>
+        <tr><td class="mono white">Qwen3.8-2.4T-A95B</td><td>2.4T</td><td>95B</td><td>Aug 2026</td><td>Qwen3.8-Max license</td><td>Largest open Qwen; the 27B dense sibling is Apache-2.0</td></tr>
+        <tr><td class="mono white">DeepSeek V4 Pro</td><td>~1.65T</td><td>—</td><td>Aug 2026</td><td>MIT</td><td>Most permissive frontier-class weights</td></tr>
+        <tr><td class="mono white">Mistral Large 4</td><td>1T</td><td>52B</td><td>Sep 2026</td><td>Mistral (custom)</td><td>1M context via API; NVFP4 build available</td></tr>
+        <tr><td class="mono white">DeepSeek V4.1 Flash</td><td>~763B</td><td>—</td><td>Sep–Oct 2026</td><td>MIT</td><td>Multimodal; API alias <span class="mono">deepseek-flash</span></td></tr>
+        <tr><td class="mono white">GLM-5.3</td><td>~753B</td><td>—</td><td>Aug 2026</td><td>GLM-5.3 license</td><td>Z.ai; strong agentic coding. GLM-5.3 Flash (~321B) is MIT</td></tr>
+        <tr><td class="mono white">Nemotron 3 Ultra</td><td>550B</td><td>55B</td><td>Jun 2026</td><td>OpenMDW</td><td>NVIDIA; open data and recipes. Super 120B-A12B, Nano 30B-A3B</td></tr>
+        <tr><td class="mono white">MiniMax M3</td><td>~427B</td><td>—</td><td>Jun 2026</td><td>MiniMax community</td><td>Agent/coding focus; M3.1 Flash (~220B) Oct 2026</td></tr>
+        <tr><td class="mono white">Llama 4 Maverick</td><td>400B</td><td>17B</td><td>Apr 2025</td><td>Llama 4 community</td><td>Meta's latest open model; 128 experts</td></tr>
+        <tr><td class="mono white">gpt-oss-120b</td><td>117B</td><td>5.1B</td><td>Aug 2025</td><td>Apache-2.0</td><td>Native MXFP4, fits 1× 80 GB GPU; still OpenAI's latest open model</td></tr>
+        <tr><td class="mono white">Qwen3.5-35B-A3B</td><td>35B</td><td>3B</td><td>Feb 2026</td><td>Apache-2.0</td><td>Fast local MoE; runs in ~24 GB at Q4</td></tr>
+        <tr><td class="mono white">Gemma 4 26B-A4B</td><td>26B</td><td>4B</td><td>Mar 2026</td><td>Apache-2.0</td><td>Google; official QAT Q4 GGUFs</td></tr>
       </tbody>
     </table>
   </div>
+  <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem">Total sizes are Hugging Face safetensors totals, rounded. "—" means the maker doesn't state active params in the model name. Closed frontier models (Claude, GPT, Gemini, Grok) don't disclose their architecture.</p>
 
   <div class="highlight-box">
     <strong class="green">2025-26 Trend:</strong> Innovation has shifted from simply scaling parameter counts to improving routing reliability, load balancing (similarity-preserving objectives, MaxScore constrained optimization), and controllable compute allocation across modalities. Fine-grained MoE (many small experts, e.g. DeepSeek's 256 experts) is preferred over coarse-grained (few large experts).
@@ -556,46 +559,57 @@
 
 <!-- ───────── SECTION 4: KEY MODELS ───────── -->
 <section id="models">
-  <h2><span class="num">04</span> Key Models — March 2026 Snapshot</h2>
+  <h2><span class="num">04</span> Key Models — November 2026 Snapshot</h2>
 
   <h3>Frontier / Cloud API Models</h3>
   <div class="scroll-table">
     <table>
       <thead>
-        <tr><th>Model</th><th>Provider</th><th>Architecture</th><th>Context</th><th>Input $/1M</th><th>Output $/1M</th><th>Strength</th></tr>
+        <tr><th>Model</th><th>Provider</th><th>API ID</th><th>Context</th><th>Input $/1M</th><th>Output $/1M</th><th>Strength / notes</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono white">Claude Opus 4.6</td><td>Anthropic</td><td>Dense</td><td>200K</td><td>$15</td><td>$75</td><td>Most capable reasoning</td></tr>
-        <tr><td class="mono white">Claude Sonnet 4.6</td><td>Anthropic</td><td>Dense</td><td>200K</td><td>$3</td><td>$15</td><td>Best quality/cost ratio</td></tr>
-        <tr><td class="mono white">Claude Haiku 4.5</td><td>Anthropic</td><td>Dense</td><td>200K</td><td>$0.25</td><td>$1.25</td><td>Speed + cost leader</td></tr>
-        <tr><td class="mono white">GPT-5.1</td><td>OpenAI</td><td>MoE</td><td>400K</td><td>$1.25</td><td>$10</td><td>Reasoning, agentic</td></tr>
-        <tr><td class="mono white">GPT-4.1</td><td>OpenAI</td><td>Dense</td><td>1M</td><td>$2</td><td>$8</td><td>Huge context, fast</td></tr>
-        <tr><td class="mono white">Gemini 2.5 Pro</td><td>Google</td><td>MoE</td><td>1M</td><td>$1.25</td><td>$10</td><td>Multimodal, massive context</td></tr>
-        <tr><td class="mono white">Gemini 2.5 Flash</td><td>Google</td><td>MoE</td><td>1M</td><td>$0.15</td><td>$0.60</td><td>Best price-performance</td></tr>
-        <tr><td class="mono white">Grok 4.1 Fast</td><td>xAI</td><td>—</td><td>2M</td><td>$0.20</td><td>—</td><td>Huge context, speed</td></tr>
+        <tr><td class="mono white">Claude Fable 5.2</td><td>Anthropic</td><td class="mono">claude-fable-5-2</td><td>1M</td><td>$8</td><td>$40</td><td>Anthropic's most capable widely released model; long-horizon agents</td></tr>
+        <tr><td class="mono white">Claude Opus 5.5</td><td>Anthropic</td><td class="mono">claude-opus-5-5</td><td>1M</td><td>$4</td><td>$20</td><td>Default Claude model; coding and agents. Fast mode $8/$40</td></tr>
+        <tr><td class="mono white">Claude Sonnet 5.5</td><td>Anthropic</td><td class="mono">claude-sonnet-5-5</td><td>1M</td><td>$2</td><td>$10</td><td>Speed + capability for everyday work</td></tr>
+        <tr><td class="mono white">Claude Haiku 5.5</td><td>Anthropic</td><td class="mono">claude-haiku-5-5</td><td>1M</td><td>$0.10</td><td>$0.50</td><td>Cheapest Claude; prompts over 100K billed at $0.50/$2.50</td></tr>
+        <tr><td class="mono white">Claude Opus 4.6 <span class="badge badge-yellow">prev gen</span></td><td>Anthropic</td><td class="mono">claude-opus-4-6</td><td>1M</td><td>$5</td><td>$25</td><td>Still served; corrected from this page's March figures</td></tr>
+        <tr><td class="mono white">GPT-6.2 Astra</td><td>OpenAI</td><td class="mono">gpt-6.2-astra</td><td>1.05M</td><td>$8</td><td>$40</td><td>OpenAI flagship; prompts over 272K: $16/$60</td></tr>
+        <tr><td class="mono white">GPT-6.2 Sol</td><td>OpenAI</td><td class="mono">gpt-6.2-sol</td><td>1.05M</td><td>$2</td><td>$10</td><td>Recommended everyday model; over 272K: $4/$15</td></tr>
+        <tr><td class="mono white">GPT-6 Luna</td><td>OpenAI</td><td class="mono">gpt-6-luna</td><td>1.05M</td><td>$0.10</td><td>$0.50</td><td>High-volume tier</td></tr>
+        <tr><td class="mono white">Gemini 4 Carbon</td><td>Google</td><td class="mono">gemini-4-carbon</td><td>1M</td><td>$4</td><td>$20</td><td>Google flagship; intro $2/$10 ended Nov 30, 2026</td></tr>
+        <tr><td class="mono white">Gemini 4 Hydrogen</td><td>Google</td><td class="mono">gemini-4-hydrogen</td><td>1M</td><td>$1.50</td><td>$7.50</td><td>Gemini 4 value tier</td></tr>
+        <tr><td class="mono white">Gemini 3.8 Flash</td><td>Google</td><td class="mono">gemini-3.8-flash</td><td>—</td><td>$0.75</td><td>$3.75</td><td>Intro price through Dec 31, 2026, then $1.50/$7.50</td></tr>
+        <tr><td class="mono white">Grok 4.7</td><td>xAI</td><td class="mono">grok-4.7</td><td>500K</td><td>$2</td><td>$6</td><td>xAI's most capable; prompts of 200K+: $4/$12</td></tr>
+        <tr><td class="mono white">Grok 4.3</td><td>xAI</td><td class="mono">grok-4.3</td><td>1M</td><td>$1.25</td><td>$2.50</td><td>Cheaper long-context Grok</td></tr>
+        <tr><td class="mono white">DeepSeek V4 Pro</td><td>DeepSeek</td><td class="mono">deepseek-v4-pro</td><td>1M</td><td>$1.32</td><td>$3.96</td><td>Peak rates; off-peak is half. Open weights (MIT)</td></tr>
+        <tr><td class="mono white">DeepSeek V4.1 Flash</td><td>DeepSeek</td><td class="mono">deepseek-flash</td><td>1M</td><td>$0.30</td><td>$1.20</td><td>Peak rates; off-peak $0.15/$0.60</td></tr>
+        <tr><td class="mono white">Mistral Large 4</td><td>Mistral</td><td class="mono">mistral-large-4-0</td><td>1M</td><td>$0.70</td><td>$2.10</td><td>Open-weight frontier from Europe</td></tr>
       </tbody>
     </table>
   </div>
+  <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem">Standard-tier list prices from each provider's pricing page, Nov 30, 2026. Batch APIs are typically 50% off, and cached input is 90%+ off. Prices change often, so check the pricing page before you budget.</p>
 
   <h3>Open-Weight Models (Self-Hostable)</h3>
   <div class="scroll-table">
     <table>
       <thead>
-        <tr><th>Model</th><th>Type</th><th>Total / Active</th><th>Context</th><th>Local Fit</th><th>Strength</th></tr>
+        <tr><th>Model</th><th>Type</th><th>Total / Active</th><th>License</th><th>Local Fit</th><th>Strength</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono white">Qwen3-235B-A22B</td><td>MoE</td><td>235B / 22B</td><td>128K</td><td>Multi-GPU (Q4: ~120GB)</td><td>Top-tier open, hybrid thinking</td></tr>
-        <tr><td class="mono white">Qwen3-32B</td><td>Dense</td><td>32B / 32B</td><td>128K</td><td>24GB GPU @ Q4</td><td>Strong all-rounder, great for code</td></tr>
-        <tr><td class="mono white">Qwen3-30B-A3B</td><td>MoE</td><td>30B / 3B</td><td>128K</td><td>M4 Max 36GB @ Q4</td><td>Fast MoE for lightweight local</td></tr>
-        <tr><td class="mono white">DeepSeek-V3.1</td><td>MoE</td><td>671B / 37B</td><td>128K</td><td>Cluster only</td><td>Top coding, reasoning</td></tr>
-        <tr><td class="mono white">DeepSeek-R1</td><td>MoE</td><td>671B / 37B</td><td>128K</td><td>Cluster (1.78-bit fits 24GB!)</td><td>Reasoning specialist</td></tr>
-        <tr><td class="mono white">Llama 4 Maverick</td><td>MoE</td><td>400B / 17B</td><td>1M</td><td>Multi-GPU</td><td>Multimodal, 1M context</td></tr>
-        <tr><td class="mono white">Llama 3.3 70B</td><td>Dense</td><td>70B</td><td>128K</td><td>2× 24GB GPU @ Q4</td><td>Mature, well-supported</td></tr>
-        <tr><td class="mono white">Mistral Large 3</td><td>MoE</td><td>MoE</td><td>128K</td><td>Multi-GPU</td><td>Strong European frontier</td></tr>
-        <tr><td class="mono white">GPT-OSS-120B</td><td>MoE</td><td>120B / ~20B</td><td>128K</td><td>1× H100 @ MXFP4</td><td>OpenAI's first open model</td></tr>
+        <tr><td class="mono white">Kimi K3.1 Pro</td><td>MoE</td><td>~2.8T</td><td>Kimi license</td><td>Multi-node</td><td>Top open model overall; long agentic runs</td></tr>
+        <tr><td class="mono white">DeepSeek V4.1 Flash</td><td>MoE</td><td>~763B</td><td>MIT</td><td>8× H200-class</td><td>Frontier-class, permissive, multimodal</td></tr>
+        <tr><td class="mono white">GLM-5.3 Flash</td><td>MoE</td><td>~321B</td><td>MIT</td><td>256–512 GB (Mac Studio / 4–8 GPUs)</td><td>Agentic coding, vision</td></tr>
+        <tr><td class="mono white">MiniMax M3.1 Flash</td><td>MoE</td><td>~220B</td><td>MiniMax community</td><td>~128–192 GB @ Q4</td><td>Agents and coding</td></tr>
+        <tr><td class="mono white">gpt-oss-120b</td><td>MoE</td><td>117B / 5.1B</td><td>Apache-2.0</td><td>1× H100 or 96–128 GB Mac @ MXFP4</td><td>Fast reasoning; great tok/s for its size</td></tr>
+        <tr><td class="mono white">Nemotron 3 Super</td><td>MoE</td><td>120B / 12B</td><td>NVIDIA open model license</td><td>64–128 GB</td><td>Open data; NVFP4 builds</td></tr>
+        <tr><td class="mono white">Qwen3.8-27B</td><td>Dense</td><td>27B</td><td>Apache-2.0</td><td>24 GB GPU @ Q4</td><td>Local sweet spot for code and agents; vision</td></tr>
+        <tr><td class="mono white">Inkling-2-Mini</td><td>—</td><td>~26B</td><td>Apache-2.0</td><td>24 GB GPU @ Q4</td><td>Thinking Machines; November 2026's breakout local model</td></tr>
+        <tr><td class="mono white">Gemma 4 31B / 26B-A4B</td><td>Dense / MoE</td><td>31B · 26B / 4B</td><td>Apache-2.0</td><td>24–32 GB @ QAT Q4</td><td>Google; best small and edge family (E2B–31B)</td></tr>
+        <tr><td class="mono white">Qwen3.5-35B-A3B</td><td>MoE</td><td>35B / 3B</td><td>Apache-2.0</td><td>M-series 36 GB @ Q4</td><td>Fast MoE for lightweight local work</td></tr>
       </tbody>
     </table>
   </div>
+  <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem">More detail on open models, engines and agents: <a href="open-ai-stack-cheatsheet.html" style="color:var(--accent2)">Open AI Stack cheat sheet</a>.</p>
 </section>
 
 <!-- ───────── SECTION 5: LOCAL ───────── -->
@@ -647,16 +661,16 @@
         <tr>
           <td class="mono white">SGLang</td>
           <td>Structured generation, multi-step reasoning</td>
-          <td>HF, AWQ</td>
+          <td>HF, FP8/NVFP4, AWQ</td>
           <td>Yes</td>
           <td>High</td>
           <td><span class="badge badge-pink">Complex</span></td>
-          <td>Program-level LLM orchestration on vLLM backend</td>
+          <td>Own high-throughput runtime; RadixAttention prefix caching suits agents and RAG</td>
         </tr>
         <tr>
-          <td class="mono white">ExLlamaV2</td>
+          <td class="mono white">ExLlamaV3</td>
           <td>NVIDIA GPU max perf, custom quant</td>
-          <td>EXL2, GPTQ</td>
+          <td>EXL3, EXL2</td>
           <td>Multi-GPU split</td>
           <td>Moderate</td>
           <td><span class="badge badge-yellow">Moderate</span></td>
@@ -702,44 +716,44 @@
         <tr>
           <td class="mono white">Anthropic</td>
           <td><span class="badge badge-green">Frontier</span></td>
-          <td>Claude Opus/Sonnet/Haiku 4.x</td>
-          <td>Best coding (SWE-bench 80.9%), 200K context, safety-focused</td>
-          <td>$0.25–$15/M input</td>
+          <td>Claude Fable 5.2, Opus/Sonnet/Haiku 5.5</td>
+          <td>Strong agentic coding, 1M context on all current models, fast mode, safety-focused</td>
+          <td>$0.10–$8/M input</td>
         </tr>
         <tr>
           <td class="mono white">OpenAI</td>
           <td><span class="badge badge-green">Frontier</span></td>
-          <td>GPT-5.1, GPT-4.1, GPT-5-mini</td>
-          <td>Largest ecosystem, 400K–1M context, batch API 50% off</td>
-          <td>$0.25–$2/M input</td>
+          <td>GPT-6.2 Astra/Sol, GPT-6 Luna, GPT-5.x</td>
+          <td>Largest ecosystem, 1.05M context, long-prompt surcharge over 272K, batch API 50% off</td>
+          <td>$0.10–$8/M input</td>
         </tr>
         <tr>
           <td class="mono white">Google</td>
           <td><span class="badge badge-green">Frontier</span></td>
-          <td>Gemini 2.5 Pro/Flash/Flash-Lite</td>
-          <td>1M context, multimodal native, free tier (1K req/day)</td>
-          <td>$0.10–$1.25/M input</td>
+          <td>Gemini 4 Carbon/Argon/Neon/Hydrogen, 3.8 Flash, 3.5 Flash-Lite</td>
+          <td>1M context, multimodal native. Gemini 2.5 Pro/Flash reroute to 3.8 Flash / 3.5 Flash-Lite from Dec 1, 2026</td>
+          <td>$0.30–$4/M input</td>
         </tr>
         <tr>
           <td class="mono white">xAI</td>
           <td><span class="badge badge-blue">Frontier</span></td>
-          <td>Grok 4.1 Fast</td>
-          <td>2M token context, speed-focused</td>
-          <td>$0.20/M input</td>
+          <td>Grok 4.7, 4.6, 4.3</td>
+          <td>500K–1M context, cheap output; surcharge at 200K+ prompts</td>
+          <td>$1.25–$2/M input</td>
         </tr>
         <tr>
           <td class="mono white">DeepSeek</td>
           <td><span class="badge badge-blue">Value</span></td>
-          <td>V3.1, R1</td>
-          <td>Reasoning at $0.55/M, open-weight, MoE</td>
-          <td>$0.14–$0.55/M input</td>
+          <td>V4 Pro, V4.1 Flash</td>
+          <td>Open weights (MIT), 1M context, off-peak pricing at 50% off</td>
+          <td>$0.15–$1.32/M input</td>
         </tr>
         <tr>
           <td class="mono white">Mistral AI</td>
           <td><span class="badge badge-blue">Value</span></td>
-          <td>Mistral Large 3, Codestral</td>
-          <td>Strong European option, open models, competitive pricing</td>
-          <td>$0.15–$2/M input</td>
+          <td>Mistral Large 4, Small 4</td>
+          <td>Strong European option, open weights; Codestral retiring Dec 31, 2026</td>
+          <td>$0.15–$0.70/M input</td>
         </tr>
         <tr>
           <td class="mono white">Fireworks AI</td>
@@ -779,7 +793,7 @@
         <tr>
           <td class="mono white">AWS Bedrock</td>
           <td><span class="badge badge-pink">Enterprise</span></td>
-          <td>Claude, Llama, Mistral, Titan</td>
+          <td>Claude, Llama, Mistral, Nova, open models</td>
           <td>Multi-model hub, AWS integration, guardrails</td>
           <td>Varies by model</td>
         </tr>
@@ -804,16 +818,17 @@
         <tr><th>Hardware</th><th>VRAM/RAM</th><th>Bandwidth</th><th>Max Model (Q4)</th><th>Sweet Spot</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono white">RTX 3090</td><td>24 GB</td><td>936 GB/s</td><td>~32B</td><td>Qwen3-32B Q4_K_M, great decode speed</td></tr>
+        <tr><td class="mono white">RTX 3090</td><td>24 GB</td><td>936 GB/s</td><td>~32B</td><td>Qwen3.8-27B or Gemma 4 31B at Q4_K_M; great decode speed</td></tr>
         <tr><td class="mono white">RTX 4090</td><td>24 GB</td><td>1,008 GB/s</td><td>~32B</td><td>Same fit, faster prefill, FP8 support</td></tr>
         <tr><td class="mono white">RTX 5090</td><td>32 GB</td><td>1,792 GB/s</td><td>~50B</td><td>Bigger models + faster, FP4 native</td></tr>
-        <tr><td class="mono white">2× RTX 3090</td><td>48 GB</td><td>1,872 GB/s</td><td>~70B</td><td>Llama 70B Q4 via vLLM TP=2 or llama.cpp split</td></tr>
-        <tr><td class="mono white">M4 Max (36 GB)</td><td>36 GB unified</td><td>546 GB/s</td><td>~32B dense, ~30B MoE</td><td>Qwen3-32B Q4 or Qwen3-30B-A3B Q4_K_M</td></tr>
+        <tr><td class="mono white">2× RTX 3090</td><td>48 GB</td><td>1,872 GB/s</td><td>~70B</td><td>70B-class Q4 via vLLM TP=2, or llama.cpp split</td></tr>
+        <tr><td class="mono white">M4 Max (36 GB)</td><td>36 GB unified</td><td>546 GB/s</td><td>~32B dense, ~35B MoE</td><td>Qwen3.8-27B Q4 or Qwen3.5-35B-A3B Q4_K_M</td></tr>
         <tr><td class="mono white">M4 Max (48 GB)</td><td>48 GB unified</td><td>546 GB/s</td><td>~70B Q3, ~32B Q8</td><td>Bigger context or higher quant</td></tr>
         <tr><td class="mono white">M5 Max (48 GB)</td><td>48 GB unified</td><td>614 GB/s</td><td>~50B Q4</td><td>12% bandwidth uplift vs M4 Max; watch for 64GB config</td></tr>
-        <tr><td class="mono white">96 GB Mac/PC</td><td>96 GB</td><td>varies</td><td>~120B Q4 / Qwen3-235B Q2-3</td><td>Big MoE models with aggressive quant</td></tr>
-        <tr><td class="mono white">H100 (80 GB)</td><td>80 GB HBM3</td><td>3,350 GB/s</td><td>~120B</td><td>Production serving, GPT-OSS-120B @ MXFP4</td></tr>
-        <tr><td class="mono white">H200 (141 GB)</td><td>141 GB HBM3e</td><td>4,800 GB/s</td><td>~200B+</td><td>DeepSeek-V3 per-node, production frontier</td></tr>
+        <tr><td class="mono white">96 GB Mac/PC</td><td>96 GB</td><td>varies</td><td>~120B Q4</td><td>gpt-oss-120b, Nemotron 3 Super, Mistral Small 4 119B</td></tr>
+        <tr><td class="mono white">128 GB unified (DGX Spark, Ryzen AI Max+ 395)</td><td>128 GB</td><td>~256–273 GB/s</td><td>~200B MoE Q4</td><td>Big MoEs fit, but low bandwidth means slow decode; best with low-active-param MoEs</td></tr>
+        <tr><td class="mono white">H100 (80 GB)</td><td>80 GB HBM3</td><td>3,350 GB/s</td><td>~120B</td><td>Production serving, gpt-oss-120b @ MXFP4</td></tr>
+        <tr><td class="mono white">H200 (141 GB)</td><td>141 GB HBM3e</td><td>4,800 GB/s</td><td>~200B+</td><td>8× H200 node fits DeepSeek V4.1 Flash, GLM-5.3 at FP8</td></tr>
       </tbody>
     </table>
   </div>
@@ -833,20 +848,20 @@
   <div class="card-grid">
     <div class="card">
       <h4 class="yellow">Hub <span class="badge badge-yellow">Model Registry</span></h4>
-      <p>900K+ models, 200K+ datasets, Spaces for demos. The de facto repository for open-weight models — every local runtime pulls from here. Free to use; paid private storage. GGUF quantizations (bartowski, unsloth, mlx-community) are distributed via Hub.</p>
+      <p>Millions of models and datasets, plus Spaces for demos. The de facto repository for open-weight models — every local runtime pulls from here. Free to use; paid private storage. GGUF quantizations (bartowski, unsloth, mlx-community) are distributed via Hub.</p>
     </div>
     <div class="card">
-      <h4 class="blue">Serverless Inference API <span class="badge badge-blue">Free Tier</span></h4>
-      <p>Instant API access to thousands of Hub models with zero setup. Rate-limited free tier; pay-per-request at scale. No GPU provisioning. Great for prototyping and evaluation but not for sustained production throughput.</p>
-      <div class="formula">POST api-inference.huggingface.co/models/{model_id}</div>
+      <h4 class="blue">Inference Providers <span class="badge badge-blue">Serverless</span></h4>
+      <p>One HF token routes requests to partner providers (Together, Fireworks, Groq, Cerebras, SambaNova, and others) serving Hub models. Small monthly free credit, then pay-as-you-go at provider rates. Replaced the old serverless Inference API.</p>
+      <div class="formula">POST router.huggingface.co/v1/chat/completions</div>
     </div>
     <div class="card">
       <h4 class="green">Inference Endpoints <span class="badge badge-green">Dedicated</span></h4>
       <p>Deploy any Hub model on dedicated hardware (T4, A10G, A100, H100) in your chosen cloud region. Auto-scaling, private VPC option, OpenAI-compat API. Per-hour from ~$0.60/hr (T4) to $6+/hr (A100). Best for custom fine-tuned models needing stable SLAs.</p>
     </div>
     <div class="card">
-      <h4 class="pink">TGI — Text Generation Inference <span class="badge badge-pink">OSS Server</span></h4>
-      <p>HuggingFace's production inference server. Continuous batching, PagedAttention, FlashAttention-2, quantization (GPTQ/AWQ/bitsandbytes), multi-GPU tensor parallelism. Powers HF Inference Endpoints. Self-host via Docker: <span class="white" style="font-family:var(--mono);font-size:0.8rem">ghcr.io/huggingface/text-generation-inference</span></p>
+      <h4 class="pink">TGI — Text Generation Inference <span class="badge badge-pink">Archived</span></h4>
+      <p>Hugging Face's former inference server. The repo was <strong class="white">archived in March 2026</strong>. Use vLLM or SGLang for new self-hosted deployments.</p>
     </div>
   </div>
 
@@ -955,17 +970,17 @@
     <div class="card">
       <h4 class="blue">Model Naming</h4>
       <p>OpenRouter uses <span style="font-family:var(--mono);color:var(--accent2);font-size:0.82rem">provider/model-name</span> slugs:<br><br>
-        <span style="font-family:var(--mono);color:var(--text-dim);font-size:0.78rem">anthropic/claude-sonnet-4-6<br>openai/gpt-4.1<br>google/gemini-2.5-pro<br>deepseek/deepseek-r1<br>meta-llama/llama-3.3-70b<br>qwen/qwen3-235b-a22b</span>
+        <span style="font-family:var(--mono);color:var(--text-dim);font-size:0.78rem">anthropic/claude-opus-5.5<br>openai/gpt-6.2-sol<br>google/gemini-4-carbon<br>deepseek/deepseek-v4-pro-0813<br>moonshotai/kimi-k3.1-pro<br>qwen/qwen3.8-27b<br><br>Note the dots: <code>claude-opus-5.5</code>, not <code>5-5</code>. Append <code>:batch</code> for batch pricing where offered.</span>
       </p>
     </div>
     <div class="card">
       <h4 class="pink">Free Models Tier</h4>
-      <p>OpenRouter maintains a set of free models (rate-limited): Llama 3.3 70B, DeepSeek variants, Gemma 3, Mistral 7B, and others. Append <span style="font-family:var(--mono);color:var(--accent3);font-size:0.82rem">:free</span> to the model slug to opt in. Rate limits apply per IP. Useful for dev/CI pipelines.</p>
+      <p>OpenRouter keeps a small, rotating set of free models (rate-limited), around 10 in November 2026, mostly NVIDIA Nemotron 3/3.5, Baidu ERNIE 5.5 Flash and Liquid LFM 3. Append <span style="font-family:var(--mono);color:var(--accent3);font-size:0.82rem">:free</span> to the model slug to opt in. Rate limits apply per IP. Useful for dev/CI pipelines.</p>
     </div>
     <div class="card">
       <h4 class="yellow">Drop-in OpenAI Replacement</h4>
       <p>Change two lines — base URL and model slug — to route any OpenAI SDK call through a gateway:<br><br>
-        <span style="font-family:var(--mono);color:var(--accent4);font-size:0.78rem">base_url="https://openrouter.ai/api/v1"<br>model="anthropic/claude-sonnet-4-6"</span><br><br>
+        <span style="font-family:var(--mono);color:var(--accent4);font-size:0.78rem">base_url="https://openrouter.ai/api/v1"<br>model="anthropic/claude-sonnet-5.5"</span><br><br>
       Works identically with LiteLLM proxy at <span style="font-family:var(--mono);color:var(--accent4);font-size:0.78rem">localhost:4000</span>.</p>
     </div>
   </div>
