@@ -26,6 +26,8 @@ These files are **not** overwritten by `index_me.rb`. Edit them directly.
 | `resumes/*.html` | Creative resume pages in various IDE themes |
 | `blog/openssl_pepe_silvia_generated.html` | Standalone blog post (not generated from `.md`) |
 | `blog/llm-quick-reference-march-2026.html` | LLM performance/deployment reference (hand-authored HTML only) |
+| `blog/terraform-cheatsheet.html` | Terraform highlights & best practices cheat sheet |
+| `blog/k8s-cheatsheet.html` | Kubernetes highlights & best practices cheat sheet |
 | `calculators/annuity_calculator.html` | Standalone calculator |
 | `calculators/apple-voicemail-transcriber.html` | Standalone calculator (uses `voicemailBotcher.js`) |
 | `calculators/camera-sensor.html` | Standalone calculator |

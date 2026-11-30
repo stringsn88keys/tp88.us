@@ -210,16 +210,45 @@
 - title: Ottoman odyssey
   subtitle: travels through a lost empire
   date_started: 2026-10-16
+  date_finished: 2026-11-05
   format_read: hardcover
   author: Alev Scott
   print_length: 320 pages
-  pages_read: 9
+  rating: 5
+  commentary: a journalist / human interest telling of the struggles and sins of the lands of the former Ottoman Empire
   associates_link: https://link.amazon/B05sqb0x4
 - title: The 100 Biggest Mistakes That Poker Players Make
   date_started: 2026-10-18
+  date_finished: 2026-11-16
   format_read: Audible
   print_length: 400 pages
   author: Alexander Fitzgerald
   listening_length: 12 hours and 38 minutes
-  time_left: 9 hours and 11 minutes
+  commentary: I decided to add a "poker" book to my list.
+  rating: 4
   associates_link: https://link.amazon/B0cgCPxYi
+- title: Prince Lestat
+  subtitle: The Vampire Chronicles
+  date_started: 2026-01-01
+  format_read: Paperback
+  pages_read: 458 pages
+  print_length: 608 pages
+  author: Anne Rice
+  associates_link: https://link.amazon/B06MMgDIl
+- title: Actually, Nevermind
+  author: Taylor Tomlinson
+  date_started: 2026-11-16
+  date_finished: 2026-11-29
+  format_read: Audible
+  rating: 5
+  print_length: 304 pages
+  listening_length: 5 hours and 31 minutes
+- title: Fallen Founder
+  subtitle: The Life of Aaron Burr
+  date_started: 2026-11-29
+  format_read: Audible
+  print_length: 560 pages
+  listening_length: 19 hours and 48 minutes
+  time_left: 19 hours and 3 minutes
+  associates_link: https://link.amazon/B07MIxBLy
+
