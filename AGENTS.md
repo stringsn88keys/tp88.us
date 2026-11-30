@@ -198,3 +198,9 @@ git add -A && git commit -m "..." && git push
 1. Create the HTML file with full SEO meta tags (see template above).
 2. If it should appear in `index.html`, add a `Dir[]` glob or a manual link in `index_me.rb`.
 3. If it should appear in the sitemap, add it to the `sitemap_urls` array in `index_me.rb`.
+
+---
+
+## Automated cheat-sheet freshness job
+
+A daily local launchd job (`com.stringsn88keys.tp88-cheatsheet-freshness`, ~6:47am) runs `claude -p` to check the cheat sheets (files matching `CHEATSHEET_PATTERNS` in `index_me.rb`) against primary sources. If it edits any, it runs `index_me.rb` and pushes a commit titled **"Refresh cheat sheets (automated freshness check)"**. The job lives outside this repo (`~/.local/share/tp88-freshness/`) because the whole repo directory is synced to S3. It skips any day the working tree has uncommitted changes. **Pull before editing.**
