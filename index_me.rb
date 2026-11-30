@@ -464,7 +464,7 @@ def generate_jsx_html(jsx_file)
         <link rel="canonical" href="#{SITE_BASE_URL}/#{output_file}">
         <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
         <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+        <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
       </head>
       <body>
         <div id="root"></div>
