@@ -28,6 +28,8 @@ These files are **not** overwritten by `index_me.rb`. Edit them directly.
 | `blog/llm-quick-reference-march-2026.html` | LLM performance/deployment reference (hand-authored HTML only) |
 | `blog/terraform-cheatsheet.html` | Terraform highlights & best practices cheat sheet |
 | `blog/k8s-cheatsheet.html` | Kubernetes highlights & best practices cheat sheet |
+| `blog/copilot-cli-2026.html` | GitHub Copilot CLI power reference (updated Nov 2026) |
+| `blog/claude-code-cli-2026.html` | Claude Code CLI power reference (Nov 2026) |
 | `calculators/annuity_calculator.html` | Standalone calculator |
 | `calculators/apple-voicemail-transcriber.html` | Standalone calculator (uses `voicemailBotcher.js`) |
 | `calculators/camera-sensor.html` | Standalone calculator |

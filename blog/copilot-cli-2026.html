@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GitHub Copilot CLI — Power Reference — May 2026 — a reference guide by Thomas Powell.">
-    <meta name="keywords" content="Thomas Powell, copilot cli 2026, blog, reference, tp88.us">
+    <meta name="description" content="GitHub Copilot CLI power reference, November 2026: slash commands, autopilot, /fleet, /rubber-duck, prompt scheduling, AI Credits limits, MCP, skills, plugins and keyboard shortcuts.">
+    <meta name="keywords" content="Thomas Powell, GitHub Copilot CLI, copilot cli cheat sheet, slash commands, autopilot, fleet, AI Credits, November 2026, tp88.us">
     <meta name="author" content="Thomas Powell">
-    <meta property="og:title" content="GitHub Copilot CLI — Power Reference — May 2026">
-    <meta property="og:description" content="GitHub Copilot CLI — Power Reference — May 2026 — a reference guide by Thomas Powell.">
+    <meta property="og:title" content="GitHub Copilot CLI — Power Reference — November 2026">
+    <meta property="og:description" content="GitHub Copilot CLI power reference, November 2026: slash commands, autopilot, /fleet, /rubber-duck, prompt scheduling, AI Credits limits, MCP, skills, plugins and keyboard shortcuts.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/copilot-cli-2026.html">
     <link rel="canonical" href="https://tp88.us/blog/copilot-cli-2026.html">
-<title>GitHub Copilot CLI — Power Reference — May 2026</title>
+<title>GitHub Copilot CLI — Power Reference — November 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap');
 
@@ -290,6 +290,8 @@ footer a:hover {
   color: var(--heading);
 }
 
+.cmd-desc code, .callout code, td code { font-family: var(--mono); font-size: 0.76rem; color: var(--green); }
+.callout b { color: var(--heading); font-weight: 600; }
 @media (max-width: 600px) {
   .grid, .pattern-grid { grid-template-columns: 1fr; }
   header { padding: 2rem 1.25rem 1.75rem; }
@@ -306,20 +308,25 @@ footer a:hover {
 
 <header>
   <div class="header-inner">
-    <div class="stamp">GitHub Copilot — CLI Reference — May 22, 2026</div>
+    <div class="stamp">GitHub Copilot — CLI Reference — Nov 30, 2026</div>
     <h1>Copilot <span>CLI</span><br>Power Reference</h1>
-    <p class="tagline">Slash commands, agentic workflow, model &amp; MCP control, and /chronicle. Terminal-native; everything here runs outside the IDE.</p>
+    <p class="tagline">Slash commands, agentic workflow, model &amp; MCP control, scheduling, and /chronicle. Terminal-native; everything here runs outside the IDE.</p>
     <div class="header-meta">
       <span class="pill green">Copilot CLI GA — Feb 2026</span>
-      <span class="pill">/fleet — Apr 2026</span>
-      <span class="pill">/remote — May 2026</span>
-      <span class="pill">/chronicle — experimental</span>
-      <a href="copilot-vscode-2026.html" class="crosslink">→ VS Code Reference</a>
+      <span class="pill orange">AI Credits billing — Jun 2026</span>
+      <span class="pill cyan">/rubber-duck GA · /every · /after — Jun 2026</span>
+      <span class="pill">/autopilot · /goal · /limits</span>
+      <a href="claude-code-cli-2026.html" class="crosslink">→ Claude Code Reference</a>
     </div>
   </div>
 </header>
 
 <main>
+
+  <div class="callout">
+    <strong>What changed since May 2026</strong>
+    Premium requests are gone: since June 1, 2026 Copilot bills <b>AI Credits</b> (1 credit = $0.01) by token usage at each model's rates, and plans include credits equal to their price. Cap spend per response with <code style="color:var(--green)">/limits set max-ai-credits</code> or <code style="color:var(--green)">/autopilot --max-ai-credits N</code>. Also new: <code style="color:var(--green)">/rubber-duck</code> and voice input are GA, <code style="color:var(--green)">/every</code>/<code style="color:var(--green)">/after</code> prompt scheduling (experimental), worktree commands, <code style="color:var(--green)">/research</code>, <code style="color:var(--green)">/security-review</code>, a sandbox, plugins and marketplaces, and Microsoft Entra sign-in (preview, Nov 2026).
+  </div>
 
   <!-- SESSION & CONTEXT -->
   <div class="section-header">
@@ -329,170 +336,245 @@ footer a:hover {
 
   <div class="grid">
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/clear</span><span class="badge">must-know</span></div>
-      <div class="cmd-desc">Wipe accumulated conversation context without ending the session. Use before switching tasks or modules to prevent context bleed.</div>
+      <div class="cmd-top"><span class="cmd">/clear · /new · /reset</span><span class="badge">must-know</span></div>
+      <div class="cmd-desc">Start a fresh conversation (optionally with a prompt). Use it when you switch tasks so old context doesn't bleed in. <code>/new worktree</code> starts the new conversation in a fresh Git worktree.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/cwd</span><span class="badge">must-know</span></div>
-      <div class="cmd-desc">Show or change Copilot's working directory scope. Critical for multi-repo setups — always confirm scope before letting Copilot modify files.</div>
+      <div class="cmd-top"><span class="cmd">/compact [focus]</span><span class="badge">must-know</span></div>
+      <div class="cmd-desc">Summarize history to free context without losing the thread. Pass focus instructions to choose what survives the summary.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/add-dir &lt;path&gt;</span><span class="badge prev">context</span></div>
-      <div class="cmd-desc">Grant Copilot read/write access to an additional directory beyond the CWD. Explicit; defaults to restricted access. Audit with /list-dirs before long sessions.</div>
+      <div class="cmd-top"><span class="cmd">/context · /usage · /env</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Token usage of the context window, session usage metrics (credits), and loaded environment details (instructions, MCP, skills). Check them before a long run.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/list-dirs</span><span class="badge prev">context</span></div>
-      <div class="cmd-desc">Show all directories currently accessible to Copilot. Audit this before long-running sessions to confirm blast radius.</div>
+      <div class="cmd-top"><span class="cmd">/cwd · /cd [path]</span><span class="badge">must-know</span></div>
+      <div class="cmd-desc">Show or change the working directory. In multi-repo setups, confirm scope before letting Copilot modify files.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/list-files</span><span class="badge prev">context</span></div>
-      <div class="cmd-desc">Browse files without navigating complex interfaces. Keyboard-driven; useful in headless/SSH environments.</div>
+      <div class="cmd-top"><span class="cmd">/add-dir · /list-dirs</span><span class="badge prev">context</span></div>
+      <div class="cmd-desc">Grant access to another directory (its <code>.github/</code>, <code>.agents/</code>, <code>.claude/</code> skills and agents load too), and audit everything Copilot can reach.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/session</span><span class="badge prev">context</span></div>
-      <div class="cmd-desc">Display or manage session state. Copilot maintains session persistence across reconnects — inspect what it remembers before continuing.</div>
+      <div class="cmd-top"><span class="cmd">/resume · /continue</span><span class="badge prev">session</span></div>
+      <div class="cmd-desc">Switch to another session through a picker that filters All, Local, or Remote. <code>copilot --continue</code> reopens the most recent one from the shell.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/resume</span><span class="badge new">new</span></div>
-      <div class="cmd-desc">Return to a previous long-running session. Memory and compaction keep sessions from collapsing under their own history. Use after stepping away.</div>
+      <div class="cmd-top"><span class="cmd">/undo · /rewind</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Roll the session back to an earlier turn. Use it after a wrong turn instead of arguing the agent back on course.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/changelog</span><span class="badge new">new</span></div>
-      <div class="cmd-desc">View recent Copilot CLI updates in-session. The CLI ships fast and muscle memory goes stale — check this after any update.</div>
+      <div class="cmd-top"><span class="cmd">/fork · /branch [name]</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Fork the session into a new one so you can explore an alternative and keep the original intact.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/update</span><span class="badge new">new</span></div>
-      <div class="cmd-desc">Update Copilot CLI to the latest version in-place. Run before starting a long session to avoid mid-task surprises.</div>
+      <div class="cmd-top"><span class="cmd">/ask · /btw [question]</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Ask a side question that isn't added to history. Handy for a quick "what does this flag do?" mid-task.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/help</span><span class="badge prev">always</span></div>
-      <div class="cmd-desc">List all available commands in the current session. The CLI evolves fast — prefer in-product help over docs after updates.</div>
+      <div class="cmd-top"><span class="cmd">/session · /rename · /search</span><span class="badge prev">session</span></div>
+      <div class="cmd-desc">Session info, checkpoints, files, plan, cleanup, and prune. <code>/rename</code> labels the session; <code>/search</code> (alias <code>/find</code>) searches the timeline.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/exit print</span><span class="badge new">May 2026</span></div>
-      <div class="cmd-desc">Print the full session transcript to the terminal before exiting. Useful for archiving or pasting into docs/PRs.</div>
+      <div class="cmd-top"><span class="cmd">/share · /export</span><span class="badge prev">session</span></div>
+      <div class="cmd-desc">Export the session as a link, file, HTML, or gist. <code>/exit print</code> still dumps the full transcript as you leave.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/rubber-duck</span><span class="badge new">May 2026</span></div>
-      <div class="cmd-desc">Get an independent critique of the agent's current work — a second opinion mid-session without switching models or context.</div>
+      <div class="cmd-top"><span class="cmd">/changelog [summarize]</span><span class="badge prev">always</span></div>
+      <div class="cmd-desc">Release notes in-session (<code>last N</code>, <code>since VERSION</code>). The CLI ships weekly, so check after every <code>/update</code>.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd">! &lt;command&gt;</span><span class="badge">must-know</span></div>
-      <div class="cmd-desc">Shell out: prefix any command with <code style="color:var(--cyan);font-size:0.8rem">!</code> to run it in your session. Output lands directly in the conversation. Essential for logins, env checks, and one-off CLI tasks that don't fit a full prompt. Example: <code style="color:var(--cyan);font-size:0.8rem">! gcloud auth login</code>.</div>
+      <div class="cmd-desc">Run a shell command and drop its output into the conversation. A bare <code>!</code> enters shell mode, and a bare <code>$</code> hands the terminal to a full shell.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd">@file · #123</span><span class="badge">must-know</span></div>
+      <div class="cmd-desc"><code>@</code> adds file contents to context and <code>#NUMBER</code> pulls in an issue or PR. These are cheaper and more precise than "go find the file".</div>
     </div>
   </div>
 
-  <!-- /chronicle -->
-  <div class="section-header">
-    <h2 class="accent">/chronicle — Session History</h2>
-    <div class="rule"></div>
-  </div>
-
-  <div class="callout">
-    <strong>Experimental — enable with /experimental on first</strong>
-    /chronicle reads session data stored locally in <code style="color:var(--cyan)">~/.copilot/session-state/</code>. Every session records prompts, responses, tools used, and files modified. /chronicle gives you structured ways to query that history. Type /chronicle alone for a picker, or invoke subcommands directly.
-  </div>
-
-  <div class="grid">
-    <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/chronicle standup</span><span class="badge agent">insight</span></div>
-      <div class="cmd-desc">Generate a concise summary of the last 24 hours — grouped by completion status, tied to branches/repos, with PR/issue links. Append context to adjust: <code style="color:var(--cyan);font-size:0.8rem">standup for the last 3 days</code>.</div>
-    </div>
-    <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/chronicle improve</span><span class="badge agent">insight</span></div>
-      <div class="cmd-desc">Analyzes your actual prompts, tools used, and features you haven't tried. Returns 3–5 personalized recommendations. Key use: when Copilot keeps making the same mistake — identify the pattern and generate custom instructions to fix it.</div>
-    </div>
-    <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/chronicle tips</span><span class="badge agent">insight</span></div>
-      <div class="cmd-desc">Surface personalized workflow tips derived from your session history — features you're underusing or patterns that could be optimized. Good Monday morning warmup.</div>
-    </div>
-    <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/chronicle search &lt;query&gt;</span><span class="badge new">May 18 2026</span></div>
-      <div class="cmd-desc">Search all past session content by keyword or topic. Free-form questions also work at any time: <code style="color:var(--cyan);font-size:0.8rem">Have I worked on the payments API?</code></div>
-    </div>
-  </div>
-
-  <!-- AGENTIC WORKFLOW -->
+  <!-- AGENTIC -->
   <div class="section-header">
     <h2 class="accent-cyan">Agentic Workflow</h2>
     <div class="rule"></div>
   </div>
 
-  <div class="callout">
-    <strong>Shift+Tab to cycle modes</strong>
-    In an interactive session, Shift+Tab cycles: Normal chat → Plan mode → Autopilot. Plan mode creates a structured implementation plan before writing any code. Autopilot self-approves actions and iterates until the task completes. /fleet is orthogonal — it's about parallelism, not autonomy; both can be combined.
+  <div class="callout" style="border-left-color:var(--cyan)">
+    <strong style="color:var(--cyan)">Shift+Tab cycles standard → plan → autopilot</strong>
+    Plan mode drafts a structured plan before touching code. Autopilot keeps working until the task is done; give it an objective and a credit cap. <code>/fleet</code> is about parallelism, not autonomy, and combines with either mode. Queue follow-ups while it works with <code>Ctrl+Enter</code>, or move the running task to the background with <code>Ctrl+X b</code>.
   </div>
 
   <div class="grid">
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/plan</span><span class="badge agent">agentic</span></div>
-      <div class="cmd-desc">Enter plan mode explicitly. Copilot drafts a structured implementation plan — compare approaches across models before committing. Models succeed more often when given a concrete plan first.</div>
+      <div class="cmd-top"><span class="cmd cyan">/plan [prompt]</span><span class="badge agent">agentic</span></div>
+      <div class="cmd-desc">Enter plan mode explicitly. Review the plan (and <code>/session plan</code>) before execution, because models succeed more often from a concrete plan.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/fleet</span><span class="badge new">Apr 2026</span></div>
-      <div class="cmd-desc">Break a complex request into independent subtasks and run them in parallel via subagents. Best for work with clean file/module boundaries and no circular dependencies. Uses a premium request multiplier — check /model first.</div>
+      <div class="cmd-top"><span class="cmd cyan">/autopilot · /goal [objective]</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Start autopilot with an optional objective; add <code>--max-ai-credits N</code> to bound spend. <code>Ctrl+X g</code> toggles the goal panel. <code>copilot --autopilot</code> works from the shell.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/task</span><span class="badge agent">agentic</span></div>
-      <div class="cmd-desc">Spawn a subtask agent manually (the primitive /fleet uses internally). Useful for explicit task decomposition when you want control over what runs in parallel.</div>
+      <div class="cmd-top"><span class="cmd cyan">/fleet [prompt]</span><span class="badge agent">parallel</span></div>
+      <div class="cmd-desc">Split work into independent subtasks run by parallel subagents. Best with clean file/module boundaries. Each subagent burns credits, so set <code>/limits</code> first.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/delegate</span><span class="badge agent">agentic</span></div>
-      <div class="cmd-desc">Hand off the task to GitHub's cloud coding agent. Creates a branch, implements the change, opens a PR. Requires GitHub sign-in. Monitor and merge from github.com or GitHub Mobile.</div>
+      <div class="cmd-top"><span class="cmd cyan">/tasks · /subagents</span><span class="badge agent">agentic</span></div>
+      <div class="cmd-desc">View, enter, background (<code>B</code>), or kill (<code>X</code>) subagents and shell tasks. <code>/subagents</code> (alias <code>/agents</code>) sets which models subagents use.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/pr</span><span class="badge agent">agentic</span></div>
-      <div class="cmd-desc">View, create, and fix pull requests directly from Copilot CLI. Works via GitHub's native /mcp integration for full issue/branch/PR access without leaving the terminal.</div>
+      <div class="cmd-top"><span class="cmd cyan">/rubber-duck [prompt]</span><span class="badge new">GA Jun 2026</span></div>
+      <div class="cmd-desc">A built-in critic agent reviews plans, code, or tests and pushes back. The CLI also calls it automatically at key moments.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/review</span><span class="badge agent">agentic</span></div>
-      <div class="cmd-desc">Request a code review of your current diff or a PR. Flags bugs, perf issues, code quality, and style. Also available via <code style="color:var(--green);font-size:0.8rem">gh copilot review</code> in the GitHub CLI.</div>
+      <div class="cmd-top"><span class="cmd cyan">/research TOPIC</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Deep research across GitHub search and the web, with sources. Share the result with <code>/share research</code>.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/remote on</span><span class="badge new">May 2026</span></div>
-      <div class="cmd-desc">Enable remote control mid-session. Streams live to github.com or GitHub Mobile — steer mid-session, queue messages, approve permissions, respond to questions from your phone.</div>
+      <div class="cmd-top"><span class="cmd cyan">/review · /security-review</span><span class="badge agent">agentic</span></div>
+      <div class="cmd-desc">Code-review agent on your changes, and a security pass over active local changes. Run both before <code>/pr create</code>.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">copilot --remote</span><span class="badge new">May 2026</span></div>
-      <div class="cmd-desc">Start a session with remote control enabled from the outset. Kick off from the terminal, then monitor, steer, and merge from anywhere.</div>
+      <div class="cmd-top"><span class="cmd cyan">/pr [view|create|fix|auto|automerge]</span><span class="badge agent">agentic</span></div>
+      <div class="cmd-desc">Manage the PR for the current branch: open it, fix review and CI feedback, or let the agent drive it to merge (<code>automerge</code>, alias <code>agentmerge</code>).</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/experimental show</span><span class="badge prev">config</span></div>
-      <div class="cmd-desc">Opt into preview features as they ship. Gate-controlled per session. Run /changelog alongside to understand what just landed. Required to unlock /chronicle.</div>
+      <div class="cmd-top"><span class="cmd cyan">/delegate [prompt]</span><span class="badge agent">cloud</span></div>
+      <div class="cmd-desc">Hand off to GitHub's cloud coding agent: it branches, implements, and opens a PR. Monitor and merge from github.com or GitHub Mobile.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd cyan">/remote [on|off]</span><span class="badge agent">remote</span></div>
+      <div class="cmd-desc">Stream the session to github.com or GitHub Mobile to steer it, queue messages, and approve permissions from your phone. <code>copilot --remote</code> starts with it on, and <code>--connect</code> attaches to a remote session.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd cyan">/every · /after</span><span class="badge new">experimental</span></div>
+      <div class="cmd-desc">Schedule prompts in-session: <code>/every 30m run the frontend tests</code> repeats, and <code>/after 2h &lt;prompt|/skill&gt;</code> runs once. With no args, either opens the schedule manager.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd cyan">/worktree · /move</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Create a Git worktree and switch to it, or move uncommitted changes into a new one. This keeps parallel agent work off your main checkout.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd cyan">/diff</span><span class="badge new">experimental</span></div>
+      <div class="cmd-desc">Review working-tree changes in a pager, leave line comments (<code>c</code>), and submit them back to the agent (<code>Enter</code>). <code>b</code> toggles the branch diff.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd cyan">/refine TEXT</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Rewrite a rough prompt into a clearer one before you send it. Cheap insurance before an expensive autopilot run.</div>
     </div>
   </div>
 
-  <!-- MODEL & MCP -->
+  <!-- CHRONICLE -->
   <div class="section-header">
-    <h2 class="accent-orange">Model &amp; MCP</h2>
+    <h2 class="accent-yellow">/chronicle — Session History</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="callout" style="border-left-color:var(--yellow)">
+    <strong style="color:var(--yellow)">Reads local history in ~/.copilot/session-state/</strong>
+    Every session records prompts, responses, tools used, and files modified. Type <code>/chronicle</code> alone for a picker. It launched behind <code>/experimental on</code>; if a subcommand is missing on your build, flip that first.
+  </div>
+
+  <div class="grid">
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/chronicle standup</span><span class="badge">insight</span></div>
+      <div class="cmd-desc">Summary of the last 24 hours grouped by status, tied to branches and repos, with PR/issue links. Append "for the last 3 days" to widen it.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/chronicle improve</span><span class="badge">insight</span></div>
+      <div class="cmd-desc">Finds where Copilot keeps misreading you and drafts custom-instruction fixes. Run it after a frustrating session.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/chronicle tips</span><span class="badge">insight</span></div>
+      <div class="cmd-desc">Personalized tips from your history: features you underuse and patterns worth changing.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/chronicle skills create|review|status</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Turn recurring workflows from your history into proposed skills, then review them and check their status. <code>reindex</code> rebuilds the history index.</div>
+    </div>
+  </div>
+
+  <!-- MODEL, MCP, EXTENSIBILITY -->
+  <div class="section-header">
+    <h2 class="accent-orange">Model, MCP &amp; Extensibility</h2>
     <div class="rule"></div>
   </div>
 
   <div class="grid">
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd orange">/model</span><span class="badge">must-know</span></div>
-      <div class="cmd-desc">Switch models mid-session. Shows current model and its premium request multiplier. Check this before /fleet — multiplier scales with parallelism. Requires tool calling + streaming; 128k+ context window recommended.</div>
+      <div class="cmd-top"><span class="cmd orange">/model [--session|--repo|--global]</span><span class="badge">must-know</span></div>
+      <div class="cmd-desc">Pick a model or <code>auto TIER</code> and choose where the choice sticks: session, repo, local, or global. Rates differ per model, so check before <code>/fleet</code>.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd orange">/models</span><span class="badge prev">config</span></div>
-      <div class="cmd-desc">List all models available to your account/plan. Copilot auto-selects by default; override here for agentic tasks that benefit from a larger context window.</div>
+      <div class="cmd-top"><span class="cmd orange">/limits</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Response limits dialog. <code>/limits set max-ai-credits N</code> sets a soft per-response cap; <code>/limits unset all</code> clears it.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd orange">/mcp</span><span class="badge agent">mcp</span></div>
-      <div class="cmd-desc">Connect to or manage MCP servers in-session. GitHub's native /mcp server exposes issues, branches, and PRs — not just file edits. Add external MCP servers (Jira, Slack, Linear, etc.) for broader tool access.</div>
+      <div class="cmd-top"><span class="cmd orange">/mcp [list|add|edit|auth|search…]</span><span class="badge agent">mcp</span></div>
+      <div class="cmd-desc">Manage MCP servers in-session; the GitHub MCP server is built in. Config lives in <code>~/.copilot/mcp-config.json</code>; <code>--additional-mcp-config</code> adds one for a single run.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd orange">/agent</span><span class="badge agent">agentic</span></div>
-      <div class="cmd-desc">Switch to a custom agent defined in AGENTS.md or .github/agents/. Agents encapsulate instructions, tool access, and model preferences — persist across sessions and delegated work.</div>
+      <div class="cmd-desc">Browse and switch custom agents from <code>.github/agents/</code> (team) or <code>~/.copilot/agents/</code> (personal). <code>--agent=NAME</code> works from the shell.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd orange">/skills</span><span class="badge new">new</span></div>
-      <div class="cmd-desc">List or invoke agent skills — reusable capability packages that add specialized instructions and tools. Define skills in a SKILL.md folder structure for consistent, repeatable behavior.</div>
+      <div class="cmd-top"><span class="cmd orange">/skills [list|info|add|remove|reload]</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Skills are reusable <code>SKILL.md</code> capability folders. <code>add --project</code> registers one for the repo; invoke as <code>/skill-name</code> or let the agent pick.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd orange">/user switch</span><span class="badge new">May 2026</span></div>
-      <div class="cmd-desc">Switch GitHub account mid-session. Reuses the fetched user list and shows a loading spinner on first open. Useful on shared machines or multi-org setups.</div>
+      <div class="cmd-top"><span class="cmd orange">/plugin [install|list|marketplace…]</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Install bundles of agents, skills, and MCP servers from marketplaces, repos, git URLs, or local paths. <code>/extensions</code> (experimental) manages CLI extensions.</div>
     </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/instructions</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">View and toggle which custom-instruction files are loaded. <code>copilot instruction list</code> shows the discovered sources from the shell.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/permissions [default|assisted|allow-all]</span><span class="badge">must-know</span></div>
+      <div class="cmd-desc">Switch permission mode. In <code>assisted</code>, a safety review approves eligible requests. <code>/yolo</code> is allow-all; <code>/permissions reset</code> drops in-session approvals.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/sandbox [enable|status|policy]</span><span class="badge new">new</span></div>
+      <div class="cmd-desc">Filesystem and network sandbox for agent actions. Turn it on before <code>/yolo</code> or autopilot on anything you care about.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/lsp · /ide</span><span class="badge prev">config</span></div>
+      <div class="cmd-desc">Manage language servers (show, test, reload, logs) for real code intelligence, or connect to an IDE workspace.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/user [show|list|switch]</span><span class="badge prev">auth</span></div>
+      <div class="cmd-desc">Switch GitHub accounts mid-session, useful on shared machines or in multi-org setups. Microsoft Entra sign-in arrived in preview in Nov 2026.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd orange">/settings · /theme · /voice</span><span class="badge prev">config</span></div>
+      <div class="cmd-desc">Settings UI (<code>--repo</code>/<code>--local</code> scopes), color modes (<code>github</code>, <code>dim</code>, <code>high-contrast</code>, <code>colorblind</code>), and local voice dictation (<code>Ctrl+Space</code>).</div>
+    </div>
+  </div>
+
+  <!-- SHORTCUTS -->
+  <div class="section-header">
+    <h2 class="accent">Keyboard Shortcuts</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>Keys</th><th>Action</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Shift+Tab</td><td>Cycle standard → plan → autopilot</td><td>The most important key in the CLI</td></tr>
+        <tr><td>Esc · Esc Esc</td><td>Cancel · interrupt the turn</td><td>Work done so far is kept</td></tr>
+        <tr><td>Ctrl+Enter / Ctrl+Q</td><td>Queue a message while the agent is busy</td><td>↑ on an empty prompt recalls it</td></tr>
+        <tr><td>Ctrl+X then /</td><td>Run a slash command mid-prompt</td><td>Keeps what you've typed</td></tr>
+        <tr><td>Ctrl+X then b</td><td>Move the running task to the background</td><td>Track it with <code>/tasks</code></td></tr>
+        <tr><td>Ctrl+G / Ctrl+X e</td><td>Edit the prompt in $EDITOR</td><td>For long, structured prompts</td></tr>
+        <tr><td>Ctrl+R</td><td>Reverse-search history</td><td></td></tr>
+        <tr><td>Ctrl+T</td><td>Toggle reasoning display</td><td></td></tr>
+        <tr><td>Ctrl+O / Ctrl+E</td><td>Expand recent / all timeline items</td><td>On an empty prompt</td></tr>
+        <tr><td>Ctrl+F</td><td>Timeline search</td><td></td></tr>
+        <tr><td>Ctrl+Space / Ctrl+X v</td><td>Voice dictation</td><td>Runs locally</td></tr>
+        <tr><td>Alt+V / Ctrl+V</td><td>Paste an image / clipboard as an attachment</td><td>Screenshots of errors and UIs</td></tr>
+        <tr><td>?</td><td>Quick help</td><td>On an empty prompt</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- POWER PATTERNS -->
@@ -504,18 +586,21 @@ footer a:hover {
   <div class="pattern-grid">
 
     <div class="pattern-card yellow">
-      <h3>Plan → Fleet → Delegate Pipeline</h3>
-      <p>The layered CLI workflow for large tasks: plan in Shift+Tab plan mode, parallelize with /fleet for independent subtasks, then /delegate to the cloud agent for background completion and PR creation.</p>
-      <div class="code-block"><span class="cmt"># 1. Drop into plan mode (Shift+Tab)</span>
-<span class="kw">></span> Upgrade all gem minor versions in Gemfile
-<span class="cmt">   → Copilot drafts plan, lists file impacts</span>
+      <h3>Plan → Autopilot/Fleet → PR Pipeline</h3>
+      <p>The layered workflow for large tasks: plan first, cap spend, execute autonomously or in parallel, get a second opinion, then ship the PR, locally or via the cloud agent.</p>
+      <div class="code-block"><span class="cmt"># 1. Plan (Shift+Tab or /plan)</span>
+<span class="kw">&gt;</span> /plan Upgrade all gem minor versions in Gemfile
 
-<span class="cmt"># 2. Execute in parallel</span>
-<span class="kw">></span> /fleet execute the plan
+<span class="cmt"># 2. Bound the spend, then execute</span>
+<span class="kw">&gt;</span> /limits set max-ai-credits 300
+<span class="kw">&gt;</span> /fleet execute the plan        <span class="cmt"># or /autopilot</span>
 
-<span class="cmt"># 3. Send to cloud for PR</span>
-<span class="kw">></span> /delegate open a PR with the results
-<span class="cmt">   → Monitor at github.com or mobile</span></div>
+<span class="cmt"># 3. Critique + review</span>
+<span class="kw">&gt;</span> /rubber-duck check the riskiest upgrades
+<span class="kw">&gt;</span> /security-review
+
+<span class="cmt"># 4. Ship</span>
+<span class="kw">&gt;</span> /pr create      <span class="cmt"># or /delegate for the cloud agent</span></div>
     </div>
 
     <div class="pattern-card">
@@ -537,7 +622,7 @@ You are a security engineer reviewing Ruby gem updates.
 
     <div class="pattern-card">
       <h3>Path-Scoped Instruction Files</h3>
-      <p>Add <code style="color:var(--green);font-size:0.82rem">.github/instructions/&lt;area&gt;.instructions.md</code> with <code style="color:var(--green);font-size:0.82rem">applyTo</code> globs. This is a persistent context file that scopes what Copilot is allowed to touch — instructions only activate when Copilot is working on matching files, keeping changes contained and preventing scope creep across large or multi-platform repos. Commit alongside your <code style="color:var(--green);font-size:0.82rem">copilot-instructions.md</code> root file; the two layers compose.</p>
+      <p>Add <code style="color:var(--green);font-size:0.82rem">.github/instructions/&lt;area&gt;.instructions.md</code> with <code style="color:var(--green);font-size:0.82rem">applyTo</code> globs. The instructions activate only when Copilot works on matching files, which keeps changes contained across large or multi-platform repos. They compose with your root <code style="color:var(--green);font-size:0.82rem">copilot-instructions.md</code>; <code style="color:var(--green);font-size:0.82rem">copilot init</code> scaffolds the root file.</p>
       <div class="code-block"><span class="cmt"># .github/instructions/openssl.instructions.md</span>
 <span class="kw">applyTo:</span> ["ext/openssl/**", "spec/openssl/**"]
 <span class="kw">rules:</span>
@@ -552,26 +637,39 @@ You are a security engineer reviewing Ruby gem updates.
 <span class="kw">applyTo:</span> [".github/workflows/**"]
 <span class="kw">rules:</span>
   - GitHub Actions only; no Buildkite syntax
-  - Ruby matrix: [3.1, 3.2, 3.3, 3.4]
+  - Ruby matrix: [3.2, 3.3, 3.4]
   - Cache keys must include lockfile SHA</div>
     </div>
 
     <div class="pattern-card cyan">
-      <h3>/chronicle improve → Custom Instructions Loop</h3>
-      <p>Run <code style="color:var(--cyan);font-size:0.82rem">/chronicle improve</code> after a frustrating session where Copilot kept missing the mark. It identifies the pattern in your prompt history and can draft additions to your <code style="color:var(--cyan);font-size:0.82rem">copilot-instructions.md</code> to fix it.</p>
+      <h3>/chronicle improve → Instructions &amp; Skills Loop</h3>
+      <p>After a session where Copilot kept missing the mark, let history tell you why. Fix the instructions, and turn the workflows you keep repeating into skills.</p>
       <div class="code-block"><span class="cmt"># After a bad session:</span>
-<span class="kw">></span> /experimental on
-<span class="kw">></span> /chronicle improve
+<span class="kw">&gt;</span> /chronicle improve
 <span class="cmt">   → "You repeatedly corrected Copilot on
       OpenSSL platform guards. Add this to
       your instructions file:"</span>
-<span class="kw">></span> append suggestion to .github/copilot-instructions.md
-<span class="kw">></span> /clear  <span class="cmt"># fresh context with new rules</span></div>
+<span class="kw">&gt;</span> append suggestion to .github/copilot-instructions.md
+<span class="kw">&gt;</span> /chronicle skills create   <span class="cmt"># codify the repeat work</span>
+<span class="kw">&gt;</span> /clear  <span class="cmt"># fresh context with new rules</span></div>
+    </div>
+
+    <div class="pattern-card orange">
+      <h3>Headless / CI Run</h3>
+      <p>Run Copilot non-interactively in scripts and CI. Grant only the tools the job needs, and prefer <code style="color:var(--orange);font-size:0.82rem">--assisted-approval</code> over blanket allow-all.</p>
+      <div class="code-block"><span class="op">copilot -p</span> "Fix the failing spec in spec/models/user_spec.rb" \
+  <span class="kw">--allow-tool</span>='shell(bundle exec rspec)' \
+  <span class="kw">--allow-tool</span>='write' \
+  <span class="kw">--assisted-approval</span> \
+  <span class="kw">--autopilot</span>
+
+<span class="cmt"># Reusable dynamic workflow, no chat prompt:</span>
+<span class="op">copilot workflow run</span> nightly-triage --output-format json</div>
     </div>
 
     <div class="pattern-card orange">
       <h3>PR Evidence Prompt</h3>
-      <p>After making a change, use this prompt to generate a complete PR body with test evidence, rollback instructions, and risk assessment.</p>
+      <p>After a change, use this prompt to generate a complete PR body with test evidence, rollback instructions, and a risk assessment.</p>
       <div class="code-block"><span class="kw">Fill this PR template:</span>
 Summary: what changed and why
 Files touched: &lt;list&gt;
@@ -589,30 +687,39 @@ Files touched: &lt;list&gt;
 
   <!-- INSTALL & AUTH -->
   <div class="section-header">
-    <h2 class="accent">Install &amp; Auth</h2>
+    <h2 class="accent">Install, Auth &amp; Shell Commands</h2>
     <div class="rule"></div>
   </div>
 
   <div class="grid">
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd blue">Install (script)</span><span class="badge prev">setup</span></div>
-      <div class="code-block" style="margin-top:0.5rem"><span class="op">curl -fsSL https://gh.io/copilot-install | bash</span></div>
-    </div>
-    <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd blue">Install (npm)</span><span class="badge prev">setup</span></div>
-      <div class="code-block" style="margin-top:0.5rem"><span class="op">npm install -g @github/copilot</span></div>
+      <div class="cmd-top"><span class="cmd blue">Install</span><span class="badge prev">setup</span></div>
+      <div class="code-block" style="margin-top:0.5rem"><span class="op">curl -fsSL https://gh.io/copilot-install | bash</span>
+<span class="cmt"># or</span>
+<span class="op">npm install -g @github/copilot</span>
+<span class="op">copilot update</span>      <span class="cmt"># or /update in-session</span></div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd blue">Auth</span><span class="badge prev">setup</span></div>
-      <div class="code-block" style="margin-top:0.5rem"><span class="op">copilot auth</span>
-<span class="cmt"># or via GitHub CLI:</span>
-<span class="op">gh auth login</span></div>
+      <div class="code-block" style="margin-top:0.5rem"><span class="op">copilot login</span>               <span class="cmt"># OAuth</span>
+<span class="op">copilot login --device-code</span>  <span class="cmt"># over SSH</span>
+<span class="cmt"># CI: COPILOT_GITHUB_TOKEN / GH_TOKEN</span></div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd blue">Start session</span><span class="badge prev">setup</span></div>
-      <div class="code-block" style="margin-top:0.5rem"><span class="op">copilot</span>               <span class="cmt"># interactive</span>
+      <div class="cmd-top"><span class="cmd blue">Start</span><span class="badge prev">setup</span></div>
+      <div class="code-block" style="margin-top:0.5rem"><span class="op">copilot</span>              <span class="cmt"># interactive</span>
+<span class="op">copilot -i "prompt"</span>  <span class="cmt"># start with a prompt</span>
+<span class="op">copilot --continue</span>   <span class="cmt"># last session</span>
 <span class="op">copilot --remote</span>     <span class="cmt"># + remote control</span>
-<span class="op">copilot -h</span>           <span class="cmt"># help</span></div>
+<span class="op">copilot app</span>          <span class="cmt"># open in Copilot app</span></div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-top"><span class="cmd blue">Manage</span><span class="badge prev">setup</span></div>
+      <div class="code-block" style="margin-top:0.5rem"><span class="op">copilot init</span>              <span class="cmt"># repo instructions</span>
+<span class="op">copilot config --list</span>
+<span class="op">copilot mcp</span> · <span class="op">copilot plugin</span> · <span class="op">copilot skill</span>
+<span class="op">copilot completion zsh</span>
+<span class="op">copilot help commands</span></div>
     </div>
   </div>
 
