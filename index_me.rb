@@ -6,6 +6,12 @@ require 'commonmarker' # For GFM rendering
 
 SITE_BASE_URL = 'https://tp88.us'
 
+# Blog pages listed under "Cheat Sheets" on the index instead of "Blog".
+CHEATSHEET_PATTERNS = %w[cheatsheet -cli-2026 quick-reference].freeze
+def cheatsheet?(file)
+  CHEATSHEET_PATTERNS.any? { |pat| File.basename(file).include?(pat) }
+end
+
 # Generate the CSS for Rouge's syntax highlighting
 def rouge_css
   theme = Rouge::Themes::ThankfulEyes.new # You can choose a different theme if you prefer
@@ -666,7 +672,20 @@ File.open('index.html', 'wt') do |f|
           <div class="list-group mb-3">
   HTML
 
-  Dir["blog/*.html"].reject { |fn| fn.include?('quickstart') }.each do |file|
+  Dir["blog/*.html"].reject { |fn| fn.include?('quickstart') || cheatsheet?(fn) }.each do |file|
+    title = File.read(file)[/<title>(.*?)<\/title>/im, 1] || File.basename(file)
+    f.puts %Q|<a href="#{file}" class="list-group-item list-group-item-action">#{title}</a>|
+  end
+
+  f.puts <<~HTML
+          </div>
+        </details>
+        <details id="cheatsheets" open>
+          <summary>Cheat Sheets</summary>
+          <div class="list-group mb-3">
+  HTML
+
+  Dir["blog/*.html"].select { |fn| cheatsheet?(fn) }.sort.each do |file|
     title = File.read(file)[/<title>(.*?)<\/title>/im, 1] || File.basename(file)
     f.puts %Q|<a href="#{file}" class="list-group-item list-group-item-action">#{title}</a>|
   end

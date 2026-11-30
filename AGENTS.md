@@ -190,6 +190,7 @@ git add -A && git commit -m "..." && git push
 2. Optionally embed `<meta name="description">` and related tags for full SEO control; otherwise `index_me.rb` will auto-inject them from the `<title>`.
 3. Add the file to the hand-authored table in `AGENTS.md`.
 4. Run `index_me.rb` — the file is automatically included in `index.html` and `sitemap.xml`.
+5. Cheat sheets / reference pages: put `cheatsheet` (or `-cli-2026` / `quick-reference`) in the filename and `index_me.rb` lists them under **Cheat Sheets** instead of **Blog** (see `CHEATSHEET_PATTERNS`).
 
 ### New standalone HTML calculator or page
 1. Create the HTML file with full SEO meta tags (see template above).
