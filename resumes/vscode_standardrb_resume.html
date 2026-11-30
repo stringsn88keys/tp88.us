@@ -186,114 +186,145 @@
                 <div>101</div><div>102</div><div>103</div><div>104</div><div>105</div><div>106</div><div>107</div><div>108</div><div>109</div><div>110</div>
                 <div>111</div><div>112</div><div>113</div><div>114</div><div>115</div><div>116</div><div>117</div><div>118</div><div>119</div><div>120</div>
                 <div>121</div><div>122</div><div>123</div><div>124</div><div>125</div><div>126</div><div>127</div><div>128</div><div>129</div><div>130</div>
+                <div>131</div><div>132</div><div>133</div><div>134</div><div>135</div><div>136</div><div>137</div><div>138</div><div>139</div><div>140</div>
+                <div>141</div><div>142</div><div>143</div><div>144</div><div>145</div><div>146</div><div>147</div><div>148</div><div>149</div><div>150</div>
+                <div>151</div><div>152</div><div>153</div><div>154</div><div>155</div><div>156</div><div>157</div><div>158</div><div>159</div><div>160</div>
+                <div>161</div><div>162</div><div>163</div><div>164</div>
             </div>
 
             <div class="code-content">
                 <div class="line"><span class="comment"># frozen_string_literal: true</span></div>
                 <div class="line"></div>
-                <div class="line"><span class="comment"># Senior Principal Engineer Resume</span></div>
+                <div class="line"><span class="comment"># Senior Principal Software Engineer Resume</span></div>
                 <div class="line"><span class="comment"># @author Thomas Powell</span></div>
-                <div class="line"><span class="comment"># @version 2025.06</span></div>
+                <div class="line"><span class="comment"># @version 2026.10</span></div>
                 <div class="line"></div>
                 <div class="line"><span class="keyword">class</span> <span class="class_name">Developer</span></div>
-                <div class="line indent-1"><span class="keyword">attr_reader</span> <span class="symbol">:name</span><span class="operator">,</span> <span class="symbol">:title</span><span class="operator">,</span> <span class="symbol">:website</span><span class="operator">,</span> <span class="symbol">:experience_years</span></div>
+                <div class="line indent-1"><span class="keyword">attr_reader</span> <span class="symbol">:name</span><span class="operator">,</span> <span class="symbol">:title</span><span class="operator">,</span> <span class="symbol">:links</span><span class="operator">,</span> <span class="symbol">:experience_years</span></div>
                 <div class="line"></div>
                 <div class="line indent-1"><span class="keyword">def</span> <span class="method">initialize</span></div>
                 <div class="line indent-2"><span class="instance_var">@name</span> <span class="operator">=</span> <span class="string">"Thomas Powell"</span></div>
-                <div class="line indent-2"><span class="instance_var">@title</span> <span class="operator">=</span> <span class="string">"Senior Technical Leader"</span></div>
-                <div class="line indent-2"><span class="instance_var">@website</span> <span class="operator">=</span> <span class="string">"<a href="https://thomaspowell.com/about">https://thomaspowell.com/about</a>"</span></div>
-                <div class="line indent-2"><span class="instance_var">@experience_years</span> <span class="operator">=</span> <span class="number">20</span></div>
+                <div class="line indent-2"><span class="instance_var">@title</span> <span class="operator">=</span> <span class="string">"Senior Principal Software Engineer"</span></div>
+                <div class="line indent-2"><span class="instance_var">@links</span> <span class="operator">=</span> <span class="bracket">{</span></div>
+                <div class="line indent-3"><span class="symbol">website:</span> <span class="string">"<a href="https://thomaspowell.com/about">https://thomaspowell.com/about</a>"</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">linkedin:</span> <span class="string">"<a href="https://www.linkedin.com/in/twilliampowell">https://www.linkedin.com/in/twilliampowell</a>"</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">github:</span> <span class="string">"<a href="https://github.com/tpowell-progress">https://github.com/tpowell-progress</a>"</span></div>
+                <div class="line indent-2"><span class="bracket">}</span></div>
+                <div class="line indent-2"><span class="instance_var">@experience_years</span> <span class="operator">=</span> <span class="number">28</span></div>
+                <div class="line indent-1"><span class="keyword">end</span></div>
+                <div class="line"></div>
+                <div class="line indent-1"><span class="comment"># Professional summary</span></div>
+                <div class="line indent-1"><span class="keyword">def</span> <span class="method">summary</span></div>
+                <div class="line indent-2"><span class="string">&lt;&lt;~SUMMARY</span></div>
+                <div class="line indent-3"><span class="string">Senior Principal Engineer with 28 years of production software</span></div>
+                <div class="line indent-3"><span class="string">development experience and 13+ years in Ruby and Rails.</span></div>
+                <div class="line indent-3"><span class="string">Currently driving Ruby platform and release engineering for Chef</span></div>
+                <div class="line indent-3"><span class="string">Infra Client at Progress, with 500+ PRs across Chef's open-</span></div>
+                <div class="line indent-3"><span class="string">source repositories since 2022. Deep expertise in Ruby</span></div>
+                <div class="line indent-3"><span class="string">internals, cross-platform build systems (AIX, Solaris, Windows</span></div>
+                <div class="line indent-3"><span class="string">UCRT, macOS, Linux x86_64/aarch64/ARM), native extension</span></div>
+                <div class="line indent-3"><span class="string">debugging, FFI shims, and the unglamorous release-engineering</span></div>
+                <div class="line indent-3"><span class="string">work that keeps long-lived Ruby codebases shipping. AWS</span></div>
+                <div class="line indent-3"><span class="string">Certified Solutions Architect – Professional. Background spans</span></div>
+                <div class="line indent-3"><span class="string">Ruby/Rails healthcare platforms serving 43 state configurations</span></div>
+                <div class="line indent-3"><span class="string">and billions of rows, remote engineering management of</span></div>
+                <div class="line indent-3"><span class="string">distributed teams, and sixteen years across the PepsiCo</span></div>
+                <div class="line indent-3"><span class="string">Restaurants / Tricon / Yum! Brands point-of-sale and EAI</span></div>
+                <div class="line indent-3"><span class="string">ecosystem starting from 16-bit OS/2 in C.</span></div>
+                <div class="line indent-2"><span class="string">SUMMARY</span></div>
                 <div class="line indent-1"><span class="keyword">end</span></div>
                 <div class="line"></div>
                 <div class="line indent-1"><span class="comment"># Core competencies</span></div>
                 <div class="line indent-1"><span class="keyword">def</span> <span class="method">skills</span></div>
-                <div class="line indent-2"><span class="bracket">[</span></div>
-                <div class="line indent-3"><span class="string">"Team Leadership"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"Legacy Apps Support"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"Ruby/Rails (10+ years)"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"AWS Certified Solutions Architect"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"Healthcare Tech"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"Restaurant POS and BOH"</span></div>
-                <div class="line indent-2"><span class="bracket">]</span></div>
-                <div class="line indent-1"><span class="keyword">end</span></div>
-                <div class="line"></div>
-                <div class="line indent-1"><span class="comment"># Professional objective</span></div>
-                <div class="line indent-1"><span class="keyword">def</span> <span class="method">objective</span></div>
-                <div class="line indent-2"><span class="string">&lt;&lt;~OBJECTIVE</span></div>
-                <div class="line indent-3"><span class="string">Dedicated Senior Software Engineering Manager</span></div>
-                <div class="line indent-3"><span class="string">seeking opportunities to leverage </span><span class="interpolation">#{</span><span class="instance_var">@experience_years</span><span class="interpolation">}</span><span class="string">+</span></div>
-                <div class="line indent-3"><span class="string">years of programming, architecture, and leadership</span></div>
-                <div class="line indent-3"><span class="string">experience in a Software Engineering Manager role</span></div>
-                <div class="line indent-2"><span class="string">OBJECTIVE</span></div>
+                <div class="line indent-2"><span class="bracket">{</span></div>
+                <div class="line indent-3"><span class="symbol">languages:</span> <span class="bracket">[</span><span class="string">"Ruby"</span><span class="operator">,</span> <span class="string">"Golang"</span><span class="operator">,</span> <span class="string">"C"</span><span class="operator">,</span> <span class="string">"C++"</span><span class="operator">,</span> <span class="string">"Java"</span><span class="operator">,</span> <span class="string">"JavaScript"</span><span class="operator">,</span> <span class="string">"PowerShell"</span><span class="operator">,</span> <span class="string">"Bash"</span><span class="operator">,</span> <span class="string">"SQL"</span><span class="operator">,</span> <span class="string">"Perl"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">ruby_ecosystem:</span> <span class="bracket">[</span><span class="string">"Rails"</span><span class="operator">,</span> <span class="string">"Bundler"</span><span class="operator">,</span> <span class="string">"Ruby FFI"</span><span class="operator">,</span> <span class="string">"RSpec"</span><span class="operator">,</span> <span class="string">"Rake"</span><span class="operator">,</span> <span class="string">"RubyGems"</span><span class="operator">,</span> <span class="string">"native extension debugging"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">infrastructure_devops:</span> <span class="bracket">[</span><span class="string">"Chef Infra"</span><span class="operator">,</span> <span class="string">"Habitat"</span><span class="operator">,</span> <span class="string">"Omnibus"</span><span class="operator">,</span> <span class="string">"Ohai"</span><span class="operator">,</span> <span class="string">"Berkshelf"</span><span class="operator">,</span> <span class="string">"Buildkite"</span><span class="operator">,</span> <span class="string">"GitHub Actions"</span><span class="operator">,</span> <span class="string">"Helm"</span><span class="operator">,</span> <span class="string">"Kubernetes (EKS, k3s)"</span><span class="operator">,</span> <span class="string">"Docker"</span><span class="operator">,</span> <span class="string">"OpenSSL/FIPS"</span><span class="operator">,</span> <span class="string">"Git"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">platforms:</span> <span class="bracket">[</span><span class="string">"AIX"</span><span class="operator">,</span> <span class="string">"Solaris"</span><span class="operator">,</span> <span class="string">"Windows (UCRT/mingw)"</span><span class="operator">,</span> <span class="string">"macOS"</span><span class="operator">,</span> <span class="string">"Linux (x86_64, aarch64, ARM)"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">cloud:</span> <span class="bracket">[</span><span class="string">"AWS (Solutions Architect Professional)"</span><span class="operator">,</span> <span class="string">"EKS"</span><span class="operator">,</span> <span class="string">"Cognito"</span><span class="operator">,</span> <span class="string">"Performance Insights"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">observability:</span> <span class="bracket">[</span><span class="string">"Datadog"</span><span class="operator">,</span> <span class="string">"New Relic"</span><span class="operator">,</span> <span class="string">"Sumo Logic"</span><span class="operator">,</span> <span class="string">"Statuspage.io"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">data:</span> <span class="bracket">[</span><span class="string">"PostgreSQL (billion-row scale)"</span><span class="operator">,</span> <span class="string">"MySQL"</span><span class="operator">,</span> <span class="string">"SQL Server"</span><span class="operator">,</span> <span class="string">"DB2"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">healthcare:</span> <span class="bracket">[</span><span class="string">"HL7"</span><span class="operator">,</span> <span class="string">"Mirth Connect"</span><span class="operator">,</span> <span class="string">"prescription monitoring systems"</span><span class="bracket">]</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="symbol">leadership:</span> <span class="bracket">[</span><span class="string">"Remote and distributed team management"</span><span class="operator">,</span> <span class="string">"technical mentoring"</span><span class="operator">,</span> <span class="string">"hiring"</span><span class="operator">,</span> <span class="string">"SRE management"</span><span class="operator">,</span> <span class="string">"community engagement (Chef Community Advisory Council)"</span><span class="bracket">]</span></div>
+                <div class="line indent-2"><span class="bracket">}</span></div>
                 <div class="line indent-1"><span class="keyword">end</span></div>
                 <div class="line"></div>
                 <div class="line indent-1"><span class="comment"># Work experience</span></div>
                 <div class="line indent-1"><span class="keyword">def</span> <span class="method">experience</span></div>
                 <div class="line indent-2"><span class="bracket">[</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
-                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"SENIOR PRINCIPAL ENGINEER"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Progress, Chef Infra Client"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"05/2022 - Present"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">achievements:</span> <span class="bracket">[</span></div>
-                <div class="line indent-5"><span class="string">"Troubleshooting Windows builds for Chef 18 release"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Community PR and Issue Triage"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Ad Hoc Jobs architecture and development in Golang"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Complex problem solving across Ruby, packaging, OS"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"AIX libarchive building solutions"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Windows UCRT heap memory error resolution"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"OpenSSL FIPS fingerprint error fixes"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Chinese Windows segmentation fault debugging"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Solaris patch version mismatch solutions"</span></div>
+                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Senior Principal Software Engineer"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Progress · Chef Infra Client"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"Dec 2024 – Present"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">previously:</span> <span class="string">"Principal Software Engineer · May 2022 – Dec 2024"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">highlights:</span> <span class="bracket">[</span></div>
+                <div class="line indent-5"><span class="string">"500+ PRs authored, 330+ merged across Chef repos"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"OpenSSL 1.0.2 → 3.x migration on 7 platform targets"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Landed the Ruby 3.4 upgrade (Oct 2025)"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Ruby gem CVE response (rexml, rack, uri, resolv)"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Leading Buildkite → GitHub Actions migration (2026)"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Jobs Delivery Platform design in Golang"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"chef-powershell-shim FFI / native hardening"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Chef Community Advisory Council"</span></div>
                 <div class="line indent-4"><span class="bracket">]</span></div>
                 <div class="line indent-3"><span class="bracket">}</span><span class="operator">,</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
-                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Sr Software Engineer / Support Team Lead"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Senior Software Engineer / Support Team Lead"</span><span class="operator">,</span></div>
                 <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Everly Health"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"03/2021 - 04/2022"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">achievements:</span> <span class="bracket">[</span></div>
-                <div class="line indent-5"><span class="string">"Mentoring junior engineers in ActiveRecord and DevOps"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Mirth and HL7 messaging support"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Legacy Rails app enhancements and stabilization"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Rack::Middleware for sensitive data filtering"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Datica to LogicWorks (EKS) migration"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Monitoring dashboards and Statuspage.io integration"</span></div>
+                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"Mar 2021 – May 2022"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">highlights:</span> <span class="bracket">[</span></div>
+                <div class="line indent-5"><span class="string">"Datica → LogicWorks (EKS) migration"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Rack::Middleware PII log scrubbing"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Mirth Connect / HL7 lab integration"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Mentoring on ActiveRecord, SQL, DevOps"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Datadog dashboards + Statuspage.io"</span></div>
                 <div class="line indent-4"><span class="bracket">]</span></div>
                 <div class="line indent-3"><span class="bracket">}</span><span class="operator">,</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
-                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"SR Software Engineering Manager"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Senior Software Engineering Manager"</span><span class="operator">,</span></div>
                 <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Appriss Health"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"08/2018 - 03/2021"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">team_size:</span> <span class="number">13</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">achievements:</span> <span class="bracket">[</span></div>
-                <div class="line indent-5"><span class="string">"Remote management of US and Warsaw-based developers"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Architecture Design Sessions for tech debt"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Rails 5 Upgrade leadership"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Technical interviewing for engineering roles"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Legacy monolith to Vue.js migration"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Performance debugging with New Relic and AWS"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Site Reliability Engineering team management"</span></div>
+                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"Aug 2018 – Mar 2021"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">highlights:</span> <span class="bracket">[</span></div>
+                <div class="line indent-5"><span class="string">"Remote manager of up to 13 devs (US + Warsaw)"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Rails 5 upgrade lead"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"PMP monolith → Vue.js migration"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Architecture design sessions for tech debt"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"SRE team management"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Hiring for Director, Manager, Engineer roles"</span></div>
                 <div class="line indent-4"><span class="bracket">]</span></div>
                 <div class="line indent-3"><span class="bracket">}</span><span class="operator">,</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
-                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Software Engineer III-IV"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Software Engineer III–IV"</span><span class="operator">,</span></div>
                 <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Appriss Health"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"07/2012 - 08/2018"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">scale:</span> <span class="string">"43 state configurations, billions of PostgreSQL rows"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">achievements:</span> <span class="bracket">[</span></div>
-                <div class="line indent-5"><span class="string">"Co-developed flagship Prescription Management Program"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"API Gateway for pharmacy/health system integration"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Led Medical Marijuana Registry development for Ohio"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Xamarin mobile app with AWS Cognito backend"</span><span class="operator">,</span></div>
-                <div class="line indent-5"><span class="string">"Technical book club leadership"</span></div>
+                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"Jul 2012 – Aug 2018"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">highlights:</span> <span class="bracket">[</span></div>
+                <div class="line indent-5"><span class="string">"Flagship PMP Rails monolith: 43 states, billions of rows"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"PMP API Gateway for pharmacies and health systems"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Led Ohio Medical Marijuana Registry team"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Xamarin overdose-entry pilot (Cognito, React, .NET Core)"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Team book reads: Exceptional Ruby, POODR"</span></div>
                 <div class="line indent-4"><span class="bracket">]</span></div>
                 <div class="line indent-3"><span class="bracket">}</span><span class="operator">,</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
-                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Intern to Solutions Architect"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Yum! Brands"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"05/1996 - 07/2012"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">progression:</span> <span class="string">"Co-op → Project Lead → Solutions Architect"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">technologies:</span> <span class="bracket">[</span><span class="string">"Java EAI"</span><span class="operator">,</span> <span class="string">"IBM OmniFind"</span><span class="operator">,</span> <span class="string">"C#.NET"</span><span class="operator">,</span> <span class="string">"POS Integration"</span><span class="bracket">]</span></div>
+                <div class="line indent-4"><span class="symbol">position:</span> <span class="string">"Co-op → Senior Application Systems Analyst"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">company:</span> <span class="string">"Yum! Brands (PepsiCo Restaurants → Tricon → Yum!)"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">duration:</span> <span class="string">"1996 – 2012 · 16 years"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">highlights:</span> <span class="bracket">[</span></div>
+                <div class="line indent-5"><span class="string">"Sr App Systems Analyst: Perl, JCAPS 6 EAI, JMS, DB2"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Solutions Architect: J2EE/BI POCs, mobile ordering, OmniFind"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"App Systems Analyst: C#.NET forecasting engine lead"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"Pizza Hut POS: 500K-line C system, card processing"</span><span class="operator">,</span></div>
+                <div class="line indent-5"><span class="string">"KFC co-op: 16-bit OS/2, Microsoft C 5.0, assembly"</span></div>
+                <div class="line indent-4"><span class="bracket">]</span></div>
                 <div class="line indent-3"><span class="bracket">}</span></div>
+                <div class="line indent-2"><span class="bracket">]</span></div>
+                <div class="line indent-1"><span class="keyword">end</span></div>
+                <div class="line"></div>
+                <div class="line indent-1"><span class="comment"># Projects &amp; advisory</span></div>
+                <div class="line indent-1"><span class="keyword">def</span> <span class="method">projects</span></div>
+                <div class="line indent-2"><span class="bracket">[</span></div>
+                <div class="line indent-3"><span class="bracket">{</span> <span class="symbol">name:</span> <span class="string">"Packfiles.io"</span><span class="operator">,</span> <span class="symbol">role:</span> <span class="string">"Advisory"</span><span class="operator">,</span> <span class="symbol">url:</span> <span class="string">"<a href="https://packfiles.io">https://packfiles.io</a>"</span> <span class="bracket">}</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="bracket">{</span> <span class="symbol">name:</span> <span class="string">"Tampa Volunteers"</span><span class="operator">,</span> <span class="symbol">role:</span> <span class="string">"Volunteer Project"</span><span class="operator">,</span> <span class="symbol">url:</span> <span class="string">"<a href="https://github.com/tampavolunteers/prototype">https://github.com/tampavolunteers/prototype</a>"</span> <span class="bracket">}</span></div>
                 <div class="line indent-2"><span class="bracket">]</span></div>
                 <div class="line indent-1"><span class="keyword">end</span></div>
                 <div class="line"></div>
@@ -301,25 +332,25 @@
                 <div class="line indent-1"><span class="keyword">def</span> <span class="method">education</span></div>
                 <div class="line indent-2"><span class="bracket">[</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
-                <div class="line indent-4"><span class="symbol">degree:</span> <span class="string">"Master of Engineering, Computer Engineering"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">degree:</span> <span class="string">"Master of Engineering, Computer Engineering and Computer Science"</span><span class="operator">,</span></div>
                 <div class="line indent-4"><span class="symbol">school:</span> <span class="string">"University of Louisville"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">graduation:</span> <span class="string">"Fall 2003"</span><span class="operator">,</span></div>
+                <div class="line indent-4"><span class="symbol">graduation:</span> <span class="number">2003</span><span class="operator">,</span></div>
                 <div class="line indent-4"><span class="symbol">honors:</span> <span class="keyword">true</span></div>
                 <div class="line indent-3"><span class="bracket">}</span><span class="operator">,</span></div>
                 <div class="line indent-3"><span class="bracket">{</span></div>
                 <div class="line indent-4"><span class="symbol">degree:</span> <span class="string">"Bachelor of Science, Engineering Mathematics and Computer Science"</span><span class="operator">,</span></div>
                 <div class="line indent-4"><span class="symbol">school:</span> <span class="string">"University of Louisville"</span><span class="operator">,</span></div>
-                <div class="line indent-4"><span class="symbol">graduation:</span> <span class="string">"Spring 2000"</span></div>
+                <div class="line indent-4"><span class="symbol">graduation:</span> <span class="number">2000</span></div>
                 <div class="line indent-3"><span class="bracket">}</span></div>
                 <div class="line indent-2"><span class="bracket">]</span></div>
                 <div class="line indent-1"><span class="keyword">end</span></div>
                 <div class="line"></div>
                 <div class="line indent-1"><span class="keyword">def</span> <span class="method">certifications</span></div>
                 <div class="line indent-2"><span class="bracket">[</span></div>
-                <div class="line indent-3"><span class="string">"AWS Certified Solutions Architect Professional (SAP-C01) - 3/21/2022"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"AWS SysOps Administrator Associate (SOA-C01) - 03/23/2021"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"AWS Certified Developer Associate (DVA-C01) - 01/26/2021"</span><span class="operator">,</span></div>
-                <div class="line indent-3"><span class="string">"AWS Certified Solutions Architect Associate (SAA-C02) - 12/1/2020"</span></div>
+                <div class="line indent-3"><span class="string">"AWS Certified Solutions Architect – Professional (SAP-C01) - 3/21/2022"</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="string">"AWS Certified SysOps Administrator – Associate (SOA-C01) - 3/23/2021"</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="string">"AWS Certified Developer – Associate (DVA-C01) - 1/26/2021"</span><span class="operator">,</span></div>
+                <div class="line indent-3"><span class="string">"AWS Certified Solutions Architect – Associate (SAA-C02) - 12/1/2020"</span></div>
                 <div class="line indent-2"><span class="bracket">]</span></div>
                 <div class="line indent-1"><span class="keyword">end</span></div>
                 <div class="line"><span class="keyword">end</span></div>

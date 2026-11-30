@@ -323,6 +323,7 @@
                 <div class="tab sound" onclick="showSection('education')">🎓 Education</div>
                 <div class="tab events" onclick="showSection('skills')">⚡ Skills</div>
                 <div class="tab control" onclick="showSection('certifications')">🏆 Certs</div>
+                <div class="tab operators" onclick="showSection('projects')">🚀 Projects</div>
                 <div class="tab sensing" onclick="showSection('contact')">📞 Contact</div>
             </div>
         </div>
@@ -339,35 +340,37 @@
                 <!-- Header Block -->
                 <div class="block header-block">
                     <h1>Thomas Powell</h1>
-                    <h2>Senior Technical Leader</h2>
-                    <a href="https://thomaspowell.com/about" class="website">thomaspowell.com/about</a>
+                    <h2>Senior Principal Software Engineer</h2>
+                    <a href="https://thomaspowell.com/about" class="website">thomaspowell.com/about</a> · <a href="https://www.linkedin.com/in/twilliampowell" class="website">LinkedIn</a> · <a href="https://github.com/tpowell-progress" class="website">GitHub</a>
                 </div>
 
-                <!-- Objective Block -->
+                <!-- Summary Block -->
                 <div class="block objective">
                     <div class="block-header">
                         <div class="block-icon" style="background: #FFBF00;">🎯</div>
-                        <div class="block-title">Objective</div>
+                        <div class="block-title">Summary</div>
                     </div>
-                    <p>Dedicated and experienced Senior Software Engineering Manager looking for the opportunity to bring 20+ years' experience with programming, architecture, technology engineering, and leadership to a Software Engineering Manager role.</p>
+                    <p>Senior Principal Engineer with 28 years of production software development experience and 13+ years in Ruby and Rails. Currently driving Ruby platform and release engineering for Chef Infra Client at Progress, with 500+ PRs across Chef's open-source repositories since 2022. Deep expertise in Ruby internals, cross-platform build systems (AIX, Solaris, Windows UCRT, macOS, Linux x86_64/aarch64/ARM), native extension debugging, FFI shims, and the unglamorous release-engineering work that keeps long-lived Ruby codebases shipping. AWS Certified Solutions Architect – Professional. Background spans Ruby/Rails healthcare platforms serving 43 state configurations and billions of rows, remote engineering management of distributed teams, and sixteen years across the PepsiCo Restaurants / Tricon / Yum! Brands point-of-sale and EAI ecosystem starting from 16-bit OS/2 in C.</p>
                 </div>
 
                 <!-- Experience Blocks -->
                 <div class="block experience">
                     <div class="block-header">
-                        <div class="block-icon experience">💼</div>
+                        <div class="block-icon experience">🛠️</div>
                         <div class="block-title">Current Role</div>
                     </div>
-                    <div class="job-title">Senior Principal Engineer</div>
-                    <div class="company-period">Progress, Chef Infra Client • 05/2022 - Present</div>
+                    <div class="job-title">Senior Principal Software Engineer</div>
+                    <div class="company-period">Progress · Chef Infra Client • Dec 2024 – Present</div>
+                    <div class="company-period">Principal Software Engineer · May 2022 – Dec 2024</div>
+                    <p style="font-size: 14px; margin-bottom: 8px;">Senior individual contributor on Chef Infra Client's Ruby platform and release engineering. 500+ PRs authored, 330+ merged across Chef repositories.</p>
                     <ul class="achievements">
-                        <li>🔧 Troubleshooting Windows builds for Chef 18 release and stabilizing the build</li>
-                        <li>👥 Community PR and Issue Triage</li>
-                        <li>🏗️ "Ad Hoc" Jobs architecture and development in Golang</li>
-                        <li>🐛 Solve complex setup and trace problems with Ruby, packaging, and target operating systems</li>
-                        <li>💻 AIX: Building of libarchive solutions</li>
-                        <li>🖥️ Windows: Solving heap memory errors, OpenSSL FIPS issues, time zone loading fixes</li>
-                        <li>☀️ Solaris: Resolving patch version mismatches between customer fleets and build systems</li>
+                        <li>Drove Chef Infra Client's OpenSSL 1.0.2 → 3.x migration across AIX, Solaris, Windows (UCRT), macOS, and Linux x86_64/aarch64/ARM, as the prerequisite for the team's Ruby 3.4 upgrade. Integrated and landed the rebased Ruby 3.4 branch (Oct 2025) and owned subsequent CVE response across the Ruby gem dependency tree.</li>
+                        <li>Leading the 2026 Buildkite → GitHub Actions migration for Chef Infra Client's verify, unit, integration, and platform-matrix pipelines.</li>
+                        <li>Owned CVE response across the Ruby gem dependency chain in late 2025, including CVE-2025-58767 (rexml), CVE-2025-61770 (rack), CVE-2025-61594 (uri), and CVE-2025-24294 (resolv); drove bundled-gem removal workflows introduced by Ruby 3.4.</li>
+                        <li>Design and architecture contributor on Chef's Jobs Delivery Platform (Golang).</li>
+                        <li>Community PR reviews and participation in the Chef Community Advisory Council.</li>
+                        <li>Release-engineering critical-path contributions across chef/chef, chef-foundation, omnibus-software, ohai, berkshelf, homebrew-chef, ffi-yajl, and ffi-libarchive.</li>
+                        <li>Native-integration work on chef-powershell-shim, including wcscpy_s bounds-checking hardening and FFI allocation-callback debugging for the Ruby ↔ PowerShell interop layer.</li>
                     </ul>
                 </div>
 
@@ -376,15 +379,12 @@
                         <div class="block-icon experience">🏥</div>
                         <div class="block-title">Healthcare Technology</div>
                     </div>
-                    <div class="job-title">Sr Software Engineer / Support Team Lead</div>
-                    <div class="company-period">Everly Health • 03/2021 - 04/2022</div>
+                    <div class="job-title">Senior Software Engineer / Support Team Lead</div>
+                    <div class="company-period">Everly Health • Mar 2021 – May 2022</div>
                     <ul class="achievements">
-                        <li>👨‍🏫 Mentoring new junior engineers in support, ActiveRecord and SQL queries, and DevOps</li>
-                        <li>🔗 Mirth and HL7 messaging support</li>
-                        <li>📊 Prioritization of support concerns and automation analysis</li>
-                        <li>🚀 Legacy Rails app Labs Module enhancements and build stabilization</li>
-                        <li>🔒 Compass Project: Adding Rack::Middleware and log formatters for sensitive data filtering</li>
-                        <li>☁️ Datica to LogicWorks (EKS) migration with helm charts and Datadog configuration</li>
+                        <li>Contributed to the Datica → LogicWorks (EKS) platform migration: Helm chart troubleshooting, ingress configuration, and Datadog log ingest.</li>
+                        <li>Added Rack::Middleware and custom log formatters to scrub sensitive PII from application logs; Mirth Connect / HL7 messaging support for lab data integration.</li>
+                        <li>Mentored junior engineers on ActiveRecord, SQL query optimization, and DevOps practices; configured monitoring dashboards and Statuspage.io ↔ Datadog integration.</li>
                     </ul>
                 </div>
 
@@ -393,16 +393,14 @@
                         <div class="block-icon experience">👨‍💼</div>
                         <div class="block-title">Management Experience</div>
                     </div>
-                    <div class="job-title">SR Software Engineering Manager</div>
-                    <div class="company-period">Appriss Health • 08/2018 - 03/2021</div>
+                    <div class="job-title">Senior Software Engineering Manager</div>
+                    <div class="company-period">Appriss Health • Aug 2018 – Mar 2021</div>
                     <ul class="achievements">
-                        <li>👥 Remote manager of up to 13 US and Warsaw-based developers</li>
-                        <li>🏛️ Architecture Design Sessions for technical debt management</li>
-                        <li>⬆️ Rails 5 Upgrade leadership</li>
-                        <li>🎯 Interviewing for Director of Engineering, Manager, and Software Engineering roles</li>
-                        <li>🔄 Migration of Legacy Prescription Management Program to Vue.js</li>
-                        <li>📈 Performance debugging with New Relic and AWS Performance Insights</li>
-                        <li>🔧 Site Reliability Engineering team management with Sumologic and New Relic</li>
+                        <li>Remote manager of up to 13 developers across US and Warsaw (Poland) offices.</li>
+                        <li>Led the Rails 5 upgrade across the Prescription Management Program platform.</li>
+                        <li>Drove migration of legacy PMP monolith functionality to Vue.js for new feature development.</li>
+                        <li>Led architecture design sessions for tech debt reduction; debugged platform and performance issues with the Platform team using New Relic and AWS Performance Insights.</li>
+                        <li>Managed the Site Reliability Engineering team (Sumo Logic, New Relic). Conducted hiring for Director of Engineering, Engineering Manager, and Software Engineering roles.</li>
                     </ul>
                 </div>
 
@@ -411,15 +409,14 @@
                         <div class="block-icon experience">⚕️</div>
                         <div class="block-title">Healthcare Development</div>
                     </div>
-                    <div class="job-title">Software Engineer III - IV</div>
-                    <div class="company-period">Appriss Health • 07/2012 - 08/2018</div>
+                    <div class="job-title">Software Engineer III–IV</div>
+                    <div class="company-period">Appriss Health • Jul 2012 – Aug 2018</div>
                     <ul class="achievements">
-                        <li>🏗️ Co-developed flagship Prescription Management Program serving 43 state configurations</li>
-                        <li>📊 Scaled to billions of rows of data in PostgreSQL</li>
-                        <li>🔌 Co-developed PMP API "Gateway" for pharmacy and health system integrations</li>
-                        <li>🌿 Led team developing Medical Marijuana Registry for Ohio</li>
-                        <li>📱 Led Xamarin mobile app development with AWS Cognito and React + .NET core</li>
-                        <li>📚 Led team book reads and discussions (Exceptional Ruby, POODR)</li>
+                        <li>Co-developed the flagship Prescription Management Program monolith in Ruby on Rails, ultimately serving 43 distinct state configurations and scaling to billions of rows in PostgreSQL.</li>
+                        <li>Co-developed the PMP API Gateway, providing integration points for pharmacies and health systems.</li>
+                        <li>Led the team that built Ohio's Medical Marijuana Registry.</li>
+                        <li>Led a 1–3 developer team to launch a Xamarin mobile app pilot for overdose entry, with AWS Cognito authentication, React frontend, and .NET Core backend services.</li>
+                        <li>Ran team book-read discussions, including Exceptional Ruby and Practical Object-Oriented Design in Ruby (POODR).</li>
                     </ul>
                 </div>
 
@@ -428,16 +425,30 @@
                         <div class="block-icon experience">🍕</div>
                         <div class="block-title">Enterprise Experience</div>
                     </div>
-                    <div class="job-title">Intern to Solutions Architect</div>
-                    <div class="company-period">Yum Brands • 05/1996 - 07/2012</div>
+                    <div class="job-title">Co-op → Senior Application Systems Analyst</div>
+                    <div class="company-period">Yum! Brands (PepsiCo Restaurants → Tricon → Yum!) • 1996 – 2012 · 16 years</div>
+                    <p style="font-size: 14px; margin-bottom: 8px;">Progressed from co-op through Application Developer, Applications Analyst, Solutions Architect, and Senior Application Systems Analyst across KFC, Pizza Hut, and Long John Silver's brand systems.</p>
                     <ul class="achievements">
-                        <li>📈 Promoted through multiple roles from co-op student to Solutions Architect</li>
-                        <li>☕ Java developer supporting EAI processes with JCAPS 6/Java Web Services/JMS/DB2</li>
-                        <li>🏗️ Solutions Architecture including social media training and Microsoft BI analysis</li>
-                        <li>🔍 Enterprise Search with IBM OmniFind integration to SharePoint and WebSphere</li>
-                        <li>💳 Credit card and gift card POS integration and business analysis</li>
-                        <li>🎯 Mobile ordering proof of concept with POS integration</li>
+                        <li>Senior Application Systems Analyst (2010–2012): Perl on AIX and Windows ActivePerl for operations monitoring; JCAPS 6 EAI support; Java web services; JMS and DB2 troubleshooting.</li>
+                        <li>Solutions Architect (2008–2010): Led J2EE, web services, BI, and XML POCs. Analyzed Microsoft BI toolset for the China division. Led mobile-ordering POC with POS integration. Coordinated IBM OmniFind enterprise search POC integrating LDAP, SharePoint, and WebSphere.</li>
+                        <li>Application Systems Analyst (2004–2008): C#.NET team lead for the Labor and Sales Forecasting engine, migrating SQL Server queries and stored procedures from KFC to Long John Silver's business rules. Credit-card and gift-card POS integration for Pizza Hut flagship projects.</li>
+                        <li>Application Developer · Pizza Hut POS (1999–2004): Developed and maintained modules in a 500K-line C point-of-sale system, including credit and gift card processing and auditing.</li>
+                        <li>Co-op · KFC (1996–1998): Back-of-house systems in 16-bit OS/2 using Microsoft C 5.0 and Visual C++ 1.5. Wrote C and debugged assembly. First production-shipping software role.</li>
                     </ul>
+                </div>
+
+                <!-- Projects Block -->
+                <div class="block projects" style="border-left-color: #5CB1D6;">
+                    <div class="block-header">
+                        <div class="block-icon" style="background: #5CB1D6;">🚀</div>
+                        <div class="block-title">Projects &amp; Advisory</div>
+                    </div>
+                    <div class="job-title"><a href="https://packfiles.io" style="color: inherit;">Packfiles.io</a></div>
+                    <div class="company-period">Advisory</div>
+                    <p style="font-size: 14px; margin-bottom: 8px;">Enterprise GitHub migration tooling. Packfiles Warp helps organizations plan, execute, and de-risk repository migrations from Azure DevOps, Bitbucket Server, and GitHub Enterprise Server to GitHub Cloud platforms, with GitHub Copilot integration. GitHub Technology Partner and Microsoft AI Cloud Partner.</p>
+                    <div class="job-title"><a href="https://github.com/tampavolunteers/prototype" style="color: inherit;">Tampa Volunteers</a></div>
+                    <div class="company-period">Volunteer Project</div>
+                    <p style="font-size: 14px; margin-bottom: 8px;">Worked with my son to spin up a Spring + Vite volunteer site as a showcase for the Tampa Devs OpenShift cloud. Configured data / OpenShift / OAuth. Migrated to Fly.io due to Tampa Devs cloud shutdown.</p>
                 </div>
 
                 <!-- Education Block -->
@@ -446,10 +457,10 @@
                         <div class="block-icon education">🎓</div>
                         <div class="block-title">Education</div>
                     </div>
-                    <div class="job-title">Master of Engineering, Computer Engineering & Computer Science</div>
-                    <div class="company-period">University of Louisville • Fall 2003 • Graduated with Honors</div>
-                    <div class="job-title">Bachelor of Science, Engineering Mathematics & Computer Science</div>
-                    <div class="company-period">University of Louisville • Spring 2000</div>
+                    <div class="job-title">Master of Engineering, Computer Engineering and Computer Science</div>
+                    <div class="company-period">University of Louisville • 2003 • Graduated with Honors</div>
+                    <div class="job-title">Bachelor of Science, Engineering Mathematics and Computer Science</div>
+                    <div class="company-period">University of Louisville • 2000</div>
                 </div>
 
                 <!-- Skills Block -->
@@ -459,18 +470,20 @@
                         <div class="block-title">Technical Skills</div>
                     </div>
                     <div class="skill-grid">
-                        <div class="skill-item">Team Leadership</div>
-                        <div class="skill-item">Legacy Apps Support</div>
-                        <div class="skill-item">Ruby/Rails (10+ years)</div>
-                        <div class="skill-item">AWS Certified 4X</div>
-                        <div class="skill-item">Healthcare Tech</div>
-                        <div class="skill-item">Restaurant POS & BOH</div>
+                        <div class="skill-item">Ruby &amp; Rails (13+ years)</div>
                         <div class="skill-item">Golang</div>
-                        <div class="skill-item">PostgreSQL</div>
-                        <div class="skill-item">Vue.js</div>
-                        <div class="skill-item">Docker/Kubernetes</div>
-                        <div class="skill-item">DevOps</div>
-                        <div class="skill-item">Architecture Design</div>
+                        <div class="skill-item">C / C++</div>
+                        <div class="skill-item">Ruby FFI &amp; native extensions</div>
+                        <div class="skill-item">Chef Infra / Omnibus / Habitat</div>
+                        <div class="skill-item">Buildkite → GitHub Actions</div>
+                        <div class="skill-item">OpenSSL / FIPS</div>
+                        <div class="skill-item">AIX · Solaris · Windows UCRT</div>
+                        <div class="skill-item">AWS SA Professional</div>
+                        <div class="skill-item">Kubernetes / Helm</div>
+                        <div class="skill-item">PostgreSQL (billion-row)</div>
+                        <div class="skill-item">Datadog / New Relic</div>
+                        <div class="skill-item">HL7 / Mirth</div>
+                        <div class="skill-item">Remote team leadership</div>
                     </div>
                 </div>
 
@@ -481,10 +494,10 @@
                         <div class="block-title">AWS Certifications</div>
                     </div>
                     <ul class="achievements">
-                        <li>🏅 AWS Certified Solutions Architect Professional (SAP-C01) - 03/21/2022</li>
-                        <li>🔧 AWS SysOps Administrator Associate (SOA-C01) - 03/23/2021</li>
-                        <li>👨‍💻 AWS Certified Developer Associate (DVA-C01) - 01/26/2021</li>
-                        <li>🏗️ AWS Certified Solutions Architect Associate (SAA-C02) - 12/01/2020</li>
+                        <li>AWS Certified Solutions Architect – Professional (SAP-C01) - 3/21/2022</li>
+                        <li>AWS Certified SysOps Administrator – Associate (SOA-C01) - 3/23/2021</li>
+                        <li>AWS Certified Developer – Associate (DVA-C01) - 1/26/2021</li>
+                        <li>AWS Certified Solutions Architect – Associate (SAA-C02) - 12/1/2020</li>
                     </ul>
                 </div>
             </div>

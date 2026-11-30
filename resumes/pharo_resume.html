@@ -197,6 +197,7 @@
                     <li class="list-item selected" data-target="resume">Resume-Core</li>
                     <li class="list-item" data-target="skills">Resume-Skills</li>
                     <li class="list-item" data-target="experience">Resume-Experience</li>
+                    <li class="list-item" data-target="projects">Resume-Projects</li>
                     <li class="list-item" data-target="education">Resume-Education</li>
                 </ul>
             </div>
@@ -225,13 +226,14 @@
             <div class="methods-pane">
                 <div class="pane-header">Methods</div>
                 <ul class="item-list" id="methodsList">
-                    <li class="list-item selected" data-target="objective">objective</li>
+                    <li class="list-item selected" data-target="objective">summary</li>
                     <li class="list-item" data-target="skills">skills</li>
                     <li class="list-item" data-target="currentPosition">currentPosition</li>
                     <li class="list-item" data-target="everlyHealth">everlyHealth</li>
                     <li class="list-item" data-target="apprissManager">apprissManager</li>
                     <li class="list-item" data-target="apprissEngineer">apprissEngineer</li>
                     <li class="list-item" data-target="yumBrands">yumBrands</li>
+                    <li class="list-item" data-target="projects">projects</li>
                     <li class="list-item" data-target="education">education</li>
                     <li class="list-item" data-target="certifications">certifications</li>
                 </ul>
@@ -240,145 +242,205 @@
             <div class="code-pane" id="codePane">
                 <div class="class-definition">
                     <span class="keyword">Object</span> <span class="variable">subclass:</span> <span class="string">#ThomasPowell</span>
-                    <span class="variable">instanceVariableNames:</span> <span class="string">'name position website skills experience education certifications'</span>
+                    <span class="variable">instanceVariableNames:</span> <span class="string">'name position website skills experience projects education certifications'</span>
                     <span class="variable">classVariableNames:</span> <span class="string">''</span>
                     <span class="variable">package:</span> <span class="string">'Resume-Core'</span>
                 </div>
 
                 <div id="objective" class="content-section">
-                    <div class="method-header">objective</div>
-                    <div class="method-body"><span class="comment">"Return career objective and current professional summary"</span>
+                    <div class="method-header">summary</div>
+                    <div class="method-body"><span class="comment">"Return professional summary and contact points"</span>
 
 <span class="keyword">^ Dictionary</span> <span class="keyword">new</span>
-    <span class="variable">at:</span> <span class="string">'summary'</span> <span class="variable">put:</span> <span class="string">'Dedicated and experienced Senior Software
-    Engineering Manager looking for the opportunity to bring 20+ years
-    experience with programming, architecture, technology engineering,
-    and leadership to a Software Engineering Manager role.'</span>;
-    <span class="variable">at:</span> <span class="string">'position'</span> <span class="variable">put:</span> <span class="string">'Senior Technical Leader'</span>;
+    <span class="variable">at:</span> <span class="string">'summary'</span> <span class="variable">put:</span> <span class="string">'Senior Principal Engineer with 28 years of production software development
+    experience and 13+ years in Ruby and Rails. Currently driving Ruby platform and
+    release engineering for Chef Infra Client at Progress, with 500+ PRs across Chef''s
+    open-source repositories since 2022. Deep expertise in Ruby internals, cross-
+    platform build systems (AIX, Solaris, Windows UCRT, macOS, Linux
+    x86_64/aarch64/ARM), native extension debugging, FFI shims, and the unglamorous
+    release-engineering work that keeps long-lived Ruby codebases shipping. AWS
+    Certified Solutions Architect – Professional. Background spans Ruby/Rails healthcare
+    platforms serving 43 state configurations and billions of rows, remote engineering
+    management of distributed teams, and sixteen years across the PepsiCo Restaurants /
+    Tricon / Yum! Brands point-of-sale and EAI ecosystem starting from 16-bit OS/2 in C.'</span>;
+    <span class="variable">at:</span> <span class="string">'position'</span> <span class="variable">put:</span> <span class="string">'Senior Principal Software Engineer'</span>;
+    <span class="variable">at:</span> <span class="string">'yearsOfExperience'</span> <span class="variable">put:</span> <span class="number">28</span>;
     <span class="variable">at:</span> <span class="string">'website'</span> <span class="variable">put:</span> <span class="string url">'https://thomaspowell.com/about'</span>;
+    <span class="variable">at:</span> <span class="string">'linkedin'</span> <span class="variable">put:</span> <span class="string url">'https://www.linkedin.com/in/twilliampowell'</span>;
+    <span class="variable">at:</span> <span class="string">'github'</span> <span class="variable">put:</span> <span class="string url">'https://github.com/tpowell-progress'</span>;
     <span class="variable">yourself</span></div>
                 </div>
 
                 <div id="skills" class="content-section" style="display: none;">
                     <div class="method-header">skills</div>
-                    <div class="method-body"><span class="comment">"Return collection of core technical and leadership competencies"</span>
+                    <div class="method-body"><span class="comment">"Return technical skills grouped by category"</span>
 
-<span class="keyword">^ OrderedCollection</span> <span class="keyword">new</span>
-    <span class="variable">add:</span> <span class="string">'Team Leadership'</span>;
-    <span class="variable">add:</span> <span class="string">'Legacy Apps Support'</span>;
-    <span class="variable">add:</span> <span class="string">'Ruby/Rails 10 years'</span>;
-    <span class="variable">add:</span> <span class="string">'AWS Certified Solutions Architect -- Professional and 4X certified'</span>;
-    <span class="variable">add:</span> <span class="string">'Healthcare Tech'</span>;
-    <span class="variable">add:</span> <span class="string">'Restaurant POS and BOH'</span>;
+<span class="keyword">^ Dictionary</span> <span class="keyword">new</span>
+    <span class="variable">at:</span> <span class="string">'Languages'</span> <span class="variable">put:</span> <span class="string">'Ruby, Golang, C, C++, Java, JavaScript, PowerShell, Bash, SQL, Perl'</span>;
+    <span class="variable">at:</span> <span class="string">'Ruby ecosystem'</span> <span class="variable">put:</span> <span class="string">'Rails, Bundler, Ruby FFI, RSpec, Rake, RubyGems, native extension debugging'</span>;
+    <span class="variable">at:</span> <span class="string">'Infrastructure &amp; DevOps'</span> <span class="variable">put:</span> <span class="string">'Chef Infra, Habitat, Omnibus, Ohai, Berkshelf, Buildkite, GitHub Actions, Helm,
+        Kubernetes (EKS, k3s), Docker, OpenSSL/FIPS, Git'</span>;
+    <span class="variable">at:</span> <span class="string">'Platforms'</span> <span class="variable">put:</span> <span class="string">'AIX, Solaris, Windows (UCRT/mingw), macOS, Linux (x86_64, aarch64, ARM)'</span>;
+    <span class="variable">at:</span> <span class="string">'Cloud'</span> <span class="variable">put:</span> <span class="string">'AWS (Solutions Architect Professional), EKS, Cognito, Performance Insights'</span>;
+    <span class="variable">at:</span> <span class="string">'Observability'</span> <span class="variable">put:</span> <span class="string">'Datadog, New Relic, Sumo Logic, Statuspage.io'</span>;
+    <span class="variable">at:</span> <span class="string">'Data'</span> <span class="variable">put:</span> <span class="string">'PostgreSQL (billion-row scale), MySQL, SQL Server, DB2'</span>;
+    <span class="variable">at:</span> <span class="string">'Healthcare'</span> <span class="variable">put:</span> <span class="string">'HL7, Mirth Connect, prescription monitoring systems'</span>;
+    <span class="variable">at:</span> <span class="string">'Leadership'</span> <span class="variable">put:</span> <span class="string">'Remote and distributed team management, technical mentoring, hiring, SRE management,
+        community engagement (Chef Community Advisory Council)'</span>;
     <span class="variable">yourself</span></div>
                 </div>
 
                 <div id="currentPosition" class="content-section" style="display: none;">
                     <div class="method-header">currentPosition</div>
-                    <div class="method-body"><span class="comment">"Return current role at Progress, Chef Infra Client"</span>
+                    <div class="method-body"><span class="comment">"Return Senior Principal Software Engineer position at Progress · Chef Infra Client"</span>
 
 <span class="keyword">^ Position</span> <span class="keyword">new</span>
-    <span class="variable">title:</span> <span class="string">'SENIOR PRINCIPAL ENGINEER'</span>;
-    <span class="variable">company:</span> <span class="string">'Progress, Chef Infra Client'</span>;
-    <span class="variable">duration:</span> <span class="date">'05/2022 - Present'</span>;
-    <span class="variable">responsibilities:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
-        <span class="variable">add:</span> <span class="string">'Troubleshooting Windows builds for Chef 18 release and stabilizing the build'</span>;
-        <span class="variable">add:</span> <span class="string">'Community PR and Issue Triage'</span>;
-        <span class="variable">add:</span> <span class="string">'Ad Hoc Jobs architecture and development in Golang'</span>;
-        <span class="variable">add:</span> <span class="string">'Solve complex setup and trace problems with Ruby, packaging, and target operating systems'</span>;
-        <span class="variable">yourself</span>);
-    <span class="variable">platformWork:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
-        <span class="variable">at:</span> <span class="string">'AIX'</span> <span class="variable">put:</span> <span class="string">'building of libarchive'</span>;
-        <span class="variable">at:</span> <span class="string">'Windows'</span> <span class="variable">put:</span> <span class="string">'Heap memory errors, OpenSSL FIPS, time zone loading, Chinese Windows segfaults'</span>;
-        <span class="variable">at:</span> <span class="string">'Solaris'</span> <span class="variable">put:</span> <span class="string">'Patch version mismatch solutions with pkgmogrify'</span>;
+    <span class="variable">title:</span> <span class="string">'Senior Principal Software Engineer'</span>;
+    <span class="variable">company:</span> <span class="string">'Progress · Chef Infra Client'</span>;
+    <span class="variable">duration:</span> <span class="date">'Dec 2024 – Present'</span>;
+    <span class="variable">previously:</span> <span class="string">'Principal Software Engineer · May 2022 – Dec 2024'</span>;
+    <span class="variable">summary:</span> <span class="string">'Senior individual contributor on Chef Infra Client''s Ruby platform and release
+        engineering. 500+ PRs authored, 330+ merged across Chef repositories.'</span>;
+    <span class="variable">highlights:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
+        <span class="variable">add:</span> <span class="string">'Drove Chef Infra Client''s OpenSSL 1.0.2 → 3.x migration across AIX, Solaris,
+        Windows (UCRT), macOS, and Linux x86_64/aarch64/ARM, as the prerequisite for the
+        team''s Ruby 3.4 upgrade. Integrated and landed the rebased Ruby 3.4 branch (Oct
+        2025) and owned subsequent CVE response across the Ruby gem dependency tree.'</span>;
+        <span class="variable">add:</span> <span class="string">'Leading the 2026 Buildkite → GitHub Actions migration for Chef Infra Client''s
+        verify, unit, integration, and platform-matrix pipelines.'</span>;
+        <span class="variable">add:</span> <span class="string">'Owned CVE response across the Ruby gem dependency chain in late 2025, including
+        CVE-2025-58767 (rexml), CVE-2025-61770 (rack), CVE-2025-61594 (uri), and
+        CVE-2025-24294 (resolv); drove bundled-gem removal workflows introduced by Ruby 3.4.'</span>;
+        <span class="variable">add:</span> <span class="string">'Design and architecture contributor on Chef''s Jobs Delivery Platform (Golang).'</span>;
+        <span class="variable">add:</span> <span class="string">'Community PR reviews and participation in the Chef Community Advisory Council.'</span>;
+        <span class="variable">add:</span> <span class="string">'Release-engineering critical-path contributions across chef/chef, chef-foundation,
+        omnibus-software, ohai, berkshelf, homebrew-chef, ffi-yajl, and ffi-libarchive.'</span>;
+        <span class="variable">add:</span> <span class="string">'Native-integration work on chef-powershell-shim, including wcscpy_s bounds-checking
+        hardening and FFI allocation-callback debugging for the Ruby ↔ PowerShell interop
+        layer.'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
                 </div>
 
                 <div id="everlyHealth" class="content-section" style="display: none;">
                     <div class="method-header">everlyHealth</div>
-                    <div class="method-body"><span class="comment">"Return Sr Software Engineer / Support Team Lead position at Everly Health"</span>
+                    <div class="method-body"><span class="comment">"Return Senior Software Engineer / Support Team Lead position at Everly Health"</span>
 
 <span class="keyword">^ Position</span> <span class="keyword">new</span>
-    <span class="variable">title:</span> <span class="string">'Sr Software Engineer / Support Team Lead'</span>;
+    <span class="variable">title:</span> <span class="string">'Senior Software Engineer / Support Team Lead'</span>;
     <span class="variable">company:</span> <span class="string">'Everly Health'</span>;
-    <span class="variable">duration:</span> <span class="date">'03/2021 -- 04/2022'</span>;
-    <span class="variable">keyContributions:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
-        <span class="variable">add:</span> <span class="string">'Mentoring new junior engineers in support, ActiveRecord and SQL queries, and DevOps'</span>;
-        <span class="variable">add:</span> <span class="string">'Mirth and HL7 messaging support'</span>;
-        <span class="variable">add:</span> <span class="string">'Prioritization of support concerns and analysis of top candidates for automation'</span>;
-        <span class="variable">add:</span> <span class="string">'Legacy Rails app Labs Module enhancements and build stabilization'</span>;
-        <span class="variable">add:</span> <span class="string">'Compass Project adding Rack::Middleware and log formatters to filter sensitive data'</span>;
-        <span class="variable">add:</span> <span class="string">'Datica to LogicWorks (on EKS) migration, focusing on helm charts and configuration'</span>;
-        <span class="variable">add:</span> <span class="string">'Configuring monitoring dashboards and improvements to Statuspage.io integration'</span>;
+    <span class="variable">duration:</span> <span class="date">'Mar 2021 – May 2022'</span>;
+    <span class="variable">highlights:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
+        <span class="variable">add:</span> <span class="string">'Contributed to the Datica → LogicWorks (EKS) platform migration: Helm chart
+        troubleshooting, ingress configuration, and Datadog log ingest.'</span>;
+        <span class="variable">add:</span> <span class="string">'Added Rack::Middleware and custom log formatters to scrub sensitive PII from
+        application logs; Mirth Connect / HL7 messaging support for lab data integration.'</span>;
+        <span class="variable">add:</span> <span class="string">'Mentored junior engineers on ActiveRecord, SQL query optimization, and DevOps
+        practices; configured monitoring dashboards and Statuspage.io ↔ Datadog integration.'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
                 </div>
 
                 <div id="apprissManager" class="content-section" style="display: none;">
                     <div class="method-header">apprissManager</div>
-                    <div class="method-body"><span class="comment">"Return SR Software Engineering Manager position at Appriss Health"</span>
+                    <div class="method-body"><span class="comment">"Return Senior Software Engineering Manager position at Appriss Health"</span>
 
 <span class="keyword">^ Position</span> <span class="keyword">new</span>
-    <span class="variable">title:</span> <span class="string">'SR Software Engineering Manager'</span>;
+    <span class="variable">title:</span> <span class="string">'Senior Software Engineering Manager'</span>;
     <span class="variable">company:</span> <span class="string">'Appriss Health'</span>;
-    <span class="variable">duration:</span> <span class="date">'08/2018 -- 03/2021'</span>;
-    <span class="variable">teamSize:</span> <span class="string">'Remote manager of a team of up to 13 remote US and Warsaw-based developers'</span>;
-    <span class="variable">managementResponsibilities:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
-        <span class="variable">add:</span> <span class="string">'Architecture Design Sessions for tech debt'</span>;
-        <span class="variable">add:</span> <span class="string">'Rails 5 Upgrade'</span>;
-        <span class="variable">add:</span> <span class="string">'Interviewing of Director of Engineering, Manager, and Software Engineering candidates'</span>;
-        <span class="variable">add:</span> <span class="string">'Migration of Legacy Prescription Management Program monolith new functionality to Vue.js'</span>;
-        <span class="variable">add:</span> <span class="string">'Debugged platform/performance issues with Platform team, utilizing New Relic and AWS Performance Insights'</span>;
-        <span class="variable">add:</span> <span class="string">'Conduct 1:1 with direct reports and manage performance and career development'</span>;
-        <span class="variable">add:</span> <span class="string">'Manager of Site Reliability Engineering team, tuning alerting with Sumologic and New Relic'</span>;
+    <span class="variable">duration:</span> <span class="date">'Aug 2018 – Mar 2021'</span>;
+    <span class="variable">highlights:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
+        <span class="variable">add:</span> <span class="string">'Remote manager of up to 13 developers across US and Warsaw (Poland) offices.'</span>;
+        <span class="variable">add:</span> <span class="string">'Led the Rails 5 upgrade across the Prescription Management Program platform.'</span>;
+        <span class="variable">add:</span> <span class="string">'Drove migration of legacy PMP monolith functionality to Vue.js for new feature
+        development.'</span>;
+        <span class="variable">add:</span> <span class="string">'Led architecture design sessions for tech debt reduction; debugged platform and
+        performance issues with the Platform team using New Relic and AWS Performance
+        Insights.'</span>;
+        <span class="variable">add:</span> <span class="string">'Managed the Site Reliability Engineering team (Sumo Logic, New Relic). Conducted
+        hiring for Director of Engineering, Engineering Manager, and Software Engineering
+        roles.'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
                 </div>
 
                 <div id="apprissEngineer" class="content-section" style="display: none;">
                     <div class="method-header">apprissEngineer</div>
-                    <div class="method-body"><span class="comment">"Return Software Engineer III -- IV position at Appriss Health"</span>
+                    <div class="method-body"><span class="comment">"Return Software Engineer III–IV position at Appriss Health"</span>
 
 <span class="keyword">^ Position</span> <span class="keyword">new</span>
-    <span class="variable">title:</span> <span class="string">'Software Engineer III -- IV'</span>;
+    <span class="variable">title:</span> <span class="string">'Software Engineer III–IV'</span>;
     <span class="variable">company:</span> <span class="string">'Appriss Health'</span>;
-    <span class="variable">duration:</span> <span class="date">'07/2012 -- 08/2018'</span>;
-    <span class="variable">majorProjects:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
-        <span class="variable">add:</span> <span class="string">'Co-developed flagship Prescription Management Program monolith in Ruby on Rails
-        that ultimately served 43 distinct state configurations, scaling to billions of rows
-        of data in PostgreSQL'</span>;
-        <span class="variable">add:</span> <span class="string">'Co-developed Prescription Management Program API Gateway that provided integration
-        points for pharmacies and health systems'</span>;
-        <span class="variable">add:</span> <span class="string">'Led team that developed a Medical Marijuana Registry for Ohio'</span>;
-        <span class="variable">add:</span> <span class="string">'Led team of 1-3 developers to launch a pilot of a Xamarin mobile app for overdose
-        entry + accompanying backend utilizing AWS Cognito and React + .NET core frontend'</span>;
-        <span class="variable">add:</span> <span class="string">'Led team book reads and discussions of books such as Exceptional Ruby and POODR'</span>;
+    <span class="variable">duration:</span> <span class="date">'Jul 2012 – Aug 2018'</span>;
+    <span class="variable">highlights:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
+        <span class="variable">add:</span> <span class="string">'Co-developed the flagship Prescription Management Program monolith in Ruby on Rails,
+        ultimately serving 43 distinct state configurations and scaling to billions of rows
+        in PostgreSQL.'</span>;
+        <span class="variable">add:</span> <span class="string">'Co-developed the PMP API Gateway, providing integration points for pharmacies and
+        health systems.'</span>;
+        <span class="variable">add:</span> <span class="string">'Led the team that built Ohio''s Medical Marijuana Registry.'</span>;
+        <span class="variable">add:</span> <span class="string">'Led a 1–3 developer team to launch a Xamarin mobile app pilot for overdose entry,
+        with AWS Cognito authentication, React frontend, and .NET Core backend services.'</span>;
+        <span class="variable">add:</span> <span class="string">'Ran team book-read discussions, including Exceptional Ruby and Practical Object-
+        Oriented Design in Ruby (POODR).'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
                 </div>
 
                 <div id="yumBrands" class="content-section" style="display: none;">
                     <div class="method-header">yumBrands</div>
-                    <div class="method-body"><span class="comment">"Return career progression from Intern to Solutions Architect at Yum Brands"</span>
+                    <div class="method-body"><span class="comment">"Return Co-op → Senior Application Systems Analyst position at Yum! Brands (PepsiCo Restaurants → Tricon → Yum!)"</span>
 
 <span class="keyword">^ Position</span> <span class="keyword">new</span>
-    <span class="variable">title:</span> <span class="string">'Intern to Solutions Architect'</span>;
-    <span class="variable">company:</span> <span class="string">'Yum Brands'</span>;
-    <span class="variable">duration:</span> <span class="date">'05/1996 -- 07/2012'</span>;
-    <span class="variable">careerProgression:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
-        <span class="variable">add:</span> <span class="string">'Promoted to multiple roles; from co-op student writing C and debugging assembly
-        to Project Lead, Applications Analyst, and Solutions Architect'</span>;
-        <span class="variable">add:</span> <span class="string">'Java developer supporting EAI processes built on JCAPS 6/Java Web Services/JMS/DB2,
-        some Spring MVC POC'</span>;
-        <span class="variable">add:</span> <span class="string">'Solutions Architecture, including: training leadership teams on use of social media
-        platforms and concepts'</span>;
-        <span class="variable">add:</span> <span class="string">'Analysis of Microsoft BI toolset for China division, Lead on Mobile ordering proof
-        of concept with POS integration'</span>;
-        <span class="variable">add:</span> <span class="string">'Enterprise Search with IBM OmniFind integration to SharePoint and WebSphere'</span>;
-        <span class="variable">add:</span> <span class="string">'C#.NET team lead for Labor and Sales Forecasting engine migration'</span>;
-        <span class="variable">add:</span> <span class="string">'Credit card and gift card POS integration and business analyst for flagship
-        projects with Pizza Hut division'</span>;
+    <span class="variable">title:</span> <span class="string">'Co-op → Senior Application Systems Analyst'</span>;
+    <span class="variable">company:</span> <span class="string">'Yum! Brands (PepsiCo Restaurants → Tricon → Yum!)'</span>;
+    <span class="variable">duration:</span> <span class="date">'1996 – 2012 · 16 years'</span>;
+    <span class="variable">summary:</span> <span class="string">'Progressed from co-op through Application Developer, Applications Analyst, Solutions
+        Architect, and Senior Application Systems Analyst across KFC, Pizza Hut, and Long
+        John Silver''s brand systems.'</span>;
+    <span class="variable">highlights:</span> (<span class="keyword">OrderedCollection</span> <span class="keyword">new</span>
+        <span class="variable">add:</span> <span class="string">'Senior Application Systems Analyst (2010–2012): Perl on AIX and Windows ActivePerl
+        for operations monitoring; JCAPS 6 EAI support; Java web services; JMS and DB2
+        troubleshooting.'</span>;
+        <span class="variable">add:</span> <span class="string">'Solutions Architect (2008–2010): Led J2EE, web services, BI, and XML POCs. Analyzed
+        Microsoft BI toolset for the China division. Led mobile-ordering POC with POS
+        integration. Coordinated IBM OmniFind enterprise search POC integrating LDAP,
+        SharePoint, and WebSphere.'</span>;
+        <span class="variable">add:</span> <span class="string">'Application Systems Analyst (2004–2008): C#.NET team lead for the Labor and Sales
+        Forecasting engine, migrating SQL Server queries and stored procedures from KFC to
+        Long John Silver''s business rules. Credit-card and gift-card POS integration for
+        Pizza Hut flagship projects.'</span>;
+        <span class="variable">add:</span> <span class="string">'Application Developer · Pizza Hut POS (1999–2004): Developed and maintained modules
+        in a 500K-line C point-of-sale system, including credit and gift card processing and
+        auditing.'</span>;
+        <span class="variable">add:</span> <span class="string">'Co-op · KFC (1996–1998): Back-of-house systems in 16-bit OS/2 using Microsoft C 5.0
+        and Visual C++ 1.5. Wrote C and debugged assembly. First production-shipping
+        software role.'</span>;
+        <span class="variable">yourself</span>);
+    <span class="variable">yourself</span></div>
+                </div>
+
+                <div id="projects" class="content-section" style="display: none;">
+                    <div class="method-header">projects</div>
+                    <div class="method-body"><span class="comment">"Return projects and advisory roles"</span>
+
+<span class="keyword">^ OrderedCollection</span> <span class="keyword">new</span>
+    <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
+        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'Packfiles.io'</span>;
+        <span class="variable">at:</span> <span class="string">'role'</span> <span class="variable">put:</span> <span class="string">'Advisory'</span>;
+        <span class="variable">at:</span> <span class="string">'url'</span> <span class="variable">put:</span> <span class="string url">'https://packfiles.io'</span>;
+        <span class="variable">at:</span> <span class="string">'description'</span> <span class="variable">put:</span> <span class="string">'Enterprise GitHub migration tooling. Packfiles Warp helps organizations plan,
+        execute, and de-risk repository migrations from Azure DevOps, Bitbucket Server, and
+        GitHub Enterprise Server to GitHub Cloud platforms, with GitHub Copilot integration.
+        GitHub Technology Partner and Microsoft AI Cloud Partner.'</span>;
+        <span class="variable">yourself</span>);
+    <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
+        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'Tampa Volunteers'</span>;
+        <span class="variable">at:</span> <span class="string">'role'</span> <span class="variable">put:</span> <span class="string">'Volunteer Project'</span>;
+        <span class="variable">at:</span> <span class="string">'url'</span> <span class="variable">put:</span> <span class="string url">'https://github.com/tampavolunteers/prototype'</span>;
+        <span class="variable">at:</span> <span class="string">'description'</span> <span class="variable">put:</span> <span class="string">'Worked with my son to spin up a Spring + Vite volunteer site as a showcase for the
+        Tampa Devs OpenShift cloud. Configured data / OpenShift / OAuth. Migrated to Fly.io
+        due to Tampa Devs cloud shutdown.'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
                 </div>
@@ -389,14 +451,14 @@
 
 <span class="keyword">^ OrderedCollection</span> <span class="keyword">new</span>
     <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
-        <span class="variable">at:</span> <span class="string">'degree'</span> <span class="variable">put:</span> <span class="string">'Master of Engineering, Computer Engineering Computer Science'</span>;
-        <span class="variable">at:</span> <span class="string">'date'</span> <span class="variable">put:</span> <span class="date">'Fall 2003'</span>;
+        <span class="variable">at:</span> <span class="string">'degree'</span> <span class="variable">put:</span> <span class="string">'Master of Engineering, Computer Engineering and Computer Science'</span>;
+        <span class="variable">at:</span> <span class="string">'date'</span> <span class="variable">put:</span> <span class="date">'2003'</span>;
         <span class="variable">at:</span> <span class="string">'institution'</span> <span class="variable">put:</span> <span class="string">'University of Louisville'</span>;
         <span class="variable">at:</span> <span class="string">'honors'</span> <span class="variable">put:</span> <span class="string">'Graduated with Honors'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
         <span class="variable">at:</span> <span class="string">'degree'</span> <span class="variable">put:</span> <span class="string">'Bachelor of Science, Engineering Mathematics and Computer Science'</span>;
-        <span class="variable">at:</span> <span class="string">'date'</span> <span class="variable">put:</span> <span class="date">'Spring 2000'</span>;
+        <span class="variable">at:</span> <span class="string">'date'</span> <span class="variable">put:</span> <span class="date">'2000'</span>;
         <span class="variable">at:</span> <span class="string">'institution'</span> <span class="variable">put:</span> <span class="string">'University of Louisville'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
@@ -404,32 +466,33 @@
 
                 <div id="certifications" class="content-section" style="display: none;">
                     <div class="method-header">certifications</div>
-                    <div class="method-body"><span class="comment">"Return AWS certifications and professional achievements"</span>
+                    <div class="method-body"><span class="comment">"Return AWS certifications"</span>
 
 <span class="keyword">^ OrderedCollection</span> <span class="keyword">new</span>
     <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
-        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS Certified Solutions Architect Professional (SAP-C01)'</span>;
+        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS Certified Solutions Architect – Professional (SAP-C01)'</span>;
         <span class="variable">at:</span> <span class="string">'achieved'</span> <span class="variable">put:</span> <span class="date">'3/21/2022'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
-        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS SysOps Administrator Associate (SOA-C01)'</span>;
-        <span class="variable">at:</span> <span class="string">'achieved'</span> <span class="variable">put:</span> <span class="date">'03/23/2021'</span>;
+        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS Certified SysOps Administrator – Associate (SOA-C01)'</span>;
+        <span class="variable">at:</span> <span class="string">'achieved'</span> <span class="variable">put:</span> <span class="date">'3/23/2021'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
-        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="date">'AWS Certified Developer Associate (DVA-C01)'</span>;
-        <span class="variable">at:</span> <span class="string">'achieved'</span> <span class="variable">put:</span> <span class="date">'01/26/2021'</span>;
+        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS Certified Developer – Associate (DVA-C01)'</span>;
+        <span class="variable">at:</span> <span class="string">'achieved'</span> <span class="variable">put:</span> <span class="date">'1/26/2021'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">add:</span> (<span class="keyword">Dictionary</span> <span class="keyword">new</span>
-        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS Certified Solutions Architect Associate (SAA-C02)'</span>;
+        <span class="variable">at:</span> <span class="string">'name'</span> <span class="variable">put:</span> <span class="string">'AWS Certified Solutions Architect – Associate (SAA-C02)'</span>;
         <span class="variable">at:</span> <span class="string">'achieved'</span> <span class="variable">put:</span> <span class="date">'12/1/2020'</span>;
         <span class="variable">yourself</span>);
     <span class="variable">yourself</span></div>
                 </div>
+
             </div>
         </div>
 
         <div class="status-bar">
-            ThomasPowell class selected | accessing protocol | objective method | 20+ years experience | AWS 4X Certified
+            ThomasPowell class selected | accessing protocol | summary method | 28 years experience | AWS 4X Certified
         </div>
     </div>
 
@@ -495,7 +558,7 @@
             const selectedMethod = document.querySelector('#methodsList .selected')?.textContent;
             
             const statusBar = document.querySelector('.status-bar');
-            statusBar.textContent = `${selectedClass} class selected | ${selectedProtocol} protocol | ${selectedMethod} method | 20+ years experience | AWS 4X Certified`;
+            statusBar.textContent = `${selectedClass} class selected | ${selectedProtocol} protocol | ${selectedMethod} method | 28 years experience | AWS 4X Certified`;
         }
     </script>
 
