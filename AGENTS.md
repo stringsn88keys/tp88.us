@@ -28,6 +28,7 @@ These files are **not** overwritten by `index_me.rb`. Edit them directly.
 | `blog/llm-quick-reference-march-2026.html` | LLM performance/deployment reference (hand-authored HTML only) |
 | `blog/terraform-cheatsheet.html` | Terraform highlights & best practices cheat sheet |
 | `blog/k8s-cheatsheet.html` | Kubernetes highlights & best practices cheat sheet |
+| `blog/k8s-ecosystem-cheatsheet.html` | k3s vs k8s, k3s ops, Helm 4, Argo CD, Flux and add-on ecosystem cheat sheet (Dec 2026) |
 | `blog/copilot-cli-2026.html` | GitHub Copilot CLI power reference (updated Nov 2026) |
 | `blog/claude-code-cli-2026.html` | Claude Code CLI power reference (Nov 2026) |
 | `blog/agentic-ai-cheatsheet.html` | Agentic AI concepts (MCP, skills, hooks, subagents) mapped across Claude Code, Copilot, Codex, Gemini/Antigravity, Cursor |
