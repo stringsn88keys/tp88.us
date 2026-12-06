@@ -245,10 +245,19 @@
   listening_length: 5 hours and 31 minutes
 - title: Fallen Founder
   subtitle: The Life of Aaron Burr
+  author: Nancy Isenberg
   date_started: 2026-11-29
   format_read: Audible
   print_length: 560 pages
   listening_length: 19 hours and 48 minutes
   time_left: 19 hours and 3 minutes
   associates_link: https://link.amazon/B07MIxBLy
-
+- title: Kubernetes
+  subtitle: Up and Running
+  edition: 3rd edition
+  date_started: 2026-12-01
+  format_read: O'Reilly Ebook
+  print_length: 326 pages
+  position: 149 of 438
+  author: Brendan Burns, Joe Beda, Kelsey Hightower, Lachlan Evenson
+  associates_link: https://link.amazon/B0gIGJRvr

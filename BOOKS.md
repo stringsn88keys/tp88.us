@@ -27,6 +27,7 @@ Provide **one** of the following to track partial progress:
 | Field | Format | Example |
 |---|---|---|
 | `pages_read` | `"N pages"` | `26 pages` |
+| `position` | `"current / total"` or `"current of total"` — ratio (float) × `print_length` | `117 / 438` |
 | `percent_complete` | `"N%"` | `55%` |
 | `time_left` | `"H hours and M minutes"` (requires `listening_length`) | `3 hours and 20 minutes` |
 

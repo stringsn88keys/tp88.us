@@ -74,6 +74,17 @@ def parse_percent(percent_str)
   match ? match[1].to_f / 100.0 : nil
 end
 
+# Helper to parse position like "117 / 438" or "117 of 438" into a ratio (Float)
+def parse_position(position_str)
+  return nil unless position_str
+  match = position_str.to_s.match(/(\d+(?:\.\d+)?)\s*(?:\/|of)\s*(\d+(?:\.\d+)?)/i)
+  return nil unless match
+  current = match[1].to_f
+  total = match[2].to_f
+  return nil unless total > 0
+  [current / total, 1.0].min
+end
+
 # Normalize free-text format_read values into a small set of categories
 def normalize_format(raw)
   return 'Unknown' if raw.nil? || raw.to_s.strip.empty?
@@ -114,6 +125,12 @@ def calculate_pages_read(book)
   if book['pages_read']
     explicit = parse_pages(book['pages_read'].to_s)
     return explicit if explicit > 0
+  end
+
+  # Check for position (e.g. "117 / 438" or "117 of 438"), scaled to print_length
+  if book['position']
+    ratio = parse_position(book['position'])
+    return (ratio * total_pages).round if ratio
   end
 
   # Check for percent_complete
