@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Searchable, copy-paste LaTeX math cheat sheet: Greek letters, operators, relations, arrows, fractions, sums and integrals, delimiters, accents, fonts, spacing, matrices, cases and aligned environments, each rendered live with KaTeX beside its source.">
+    <meta name="keywords" content="Thomas Powell, latex cheat sheet, latex math symbols, katex, mathjax, amsmath, latex matrix, latex fraction, latex integral, latex greek letters, tp88.us">
+    <meta name="author" content="Thomas Powell">
+    <meta property="og:title" content="LaTeX Math Cheat Sheet — Symbols, Environments, Copy-Paste Snippets">
+    <meta property="og:description" content="Every common LaTeX math command rendered live beside its source. Click to copy, press / to filter.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tp88.us/blog/latex-cheatsheet.html">
+    <link rel="canonical" href="https://tp88.us/blog/latex-cheatsheet.html">
+<title>LaTeX Math Cheat Sheet — Symbols, Environments, Copy-Paste Snippets</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Barlow+Condensed:wght@300;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --black: #0a0a0c;
+    --dark: #111116;
+    --panel: #16161c;
+    --border: #25253a;
+    --border-bright: #3a3a52;
+    --accent: #db2777;
+    --accent-bright: #f472b6;
+    --yellow: #f5c518;
+    --green: #39d98a;
+    --blue: #4fa3ff;
+    --red: #ff4d6a;
+    --text: #d4d4e0;
+    --text-dim: #8080a0;
+    --text-bright: #f2f0ff;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Barlow Condensed', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 64px; }
+  body { background: var(--black); color: var(--text); font-family: var(--mono); font-size: 12px; line-height: 1.55; }
+  a { color: var(--blue); }
+  .page { max-width: 1440px; margin: 0 auto; padding: 24px; }
+
+  .header { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 20px; }
+  .header h1 { font-family: var(--display); font-size: 68px; font-weight: 900; color: var(--text-bright); line-height: 1; text-transform: uppercase; letter-spacing: -1px; }
+  .header h1 span { color: var(--accent-bright); }
+  .header .subtitle { font-family: var(--display); font-size: 16px; font-weight: 300; color: var(--text-dim); letter-spacing: 6px; text-transform: uppercase; margin-top: 4px; }
+  .header-meta { text-align: right; color: var(--text-dim); font-size: 11px; line-height: 1.8; }
+  .header-meta .version { font-size: 13px; color: var(--accent-bright); font-weight: 600; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--black); padding: 8px 0; margin-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .bar label { position: absolute; left: -9999px; }
+  #q { flex: 1 1 280px; min-width: 0; font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--border-bright); border-radius: 2px; background: var(--panel); color: var(--text-bright); }
+  #q::placeholder { color: var(--text-dim); }
+  #q:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+  #count { color: var(--text-dim); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  kbd { font-family: var(--mono); font-size: 10px; color: var(--yellow); border: 1px solid var(--border-bright); padding: 0 4px; }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .toc a { font-size: 10px; color: var(--blue); text-decoration: none; padding: 3px 8px; border: 1px solid var(--border); letter-spacing: 1px; text-transform: uppercase; }
+  .toc a:hover { border-color: var(--accent-bright); color: var(--text-bright); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; align-items: start; }
+  #top, #sheet, #bottom { display: contents; }
+  .wide { grid-column: 1 / -1; }
+
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; min-width: 0; }
+  .panel-header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--dark); }
+  .panel-header .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-bright); flex: none; }
+  .panel-header h2 { font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--text-bright); }
+  .panel-header .tag { margin-left: auto; font-size: 9px; padding: 2px 6px; border: 1px solid var(--border-bright); color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  .panel-body { padding: 14px; }
+
+  .label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .label:first-child { margin-top: 0; }
+  .label::before { content: '// '; color: var(--border-bright); }
+  .note { color: var(--text-dim); font-size: 11px; margin-bottom: 10px; }
+  .note code { color: var(--yellow); }
+
+  /* symbol chips */
+  .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+  .chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 64px; padding: 6px 4px; background: var(--dark); color: var(--text-bright); border: 1px solid var(--border); border-radius: 2px; cursor: pointer; font: inherit; min-width: 0; }
+  .chip:hover { border-color: var(--accent-bright); }
+  .chip .sym { font-size: 20px; line-height: 1.2; }
+  .chip code { font-size: 10px; color: var(--yellow); max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+
+  /* rendered rows */
+  .row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.035); }
+  .row:last-child { border-bottom: none; }
+  .out { overflow-x: auto; overflow-y: hidden; cursor: pointer; padding: 2px 0; color: var(--text-bright); font-family: initial; font-size: 15px; }
+  .out .katex-display { margin: 0; text-align: left; }
+  .out .katex-display > .katex { text-align: left; }
+  .meta { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; min-width: 0; }
+  .lab { font-size: 11px; color: var(--text-dim); }
+  .src { font-family: var(--mono); font-size: 11px; color: var(--yellow); background: var(--dark); border: 1px solid var(--border); border-radius: 2px; padding: 3px 7px; text-align: left; cursor: pointer; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+  .src:hover { border-color: var(--accent-bright); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); padding: 6px 8px; background: var(--dark); border-bottom: 1px solid var(--border-bright); }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 11px; }
+  td:first-child { color: var(--text-bright); }
+  td code { color: var(--yellow); }
+
+  pre { background: var(--dark); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 10px 12px; overflow-x: auto; font-size: 11px; line-height: 1.5; color: var(--text-bright); margin: 6px 0 0; }
+  .c { color: var(--text-dim); font-style: italic; }
+  .k { color: var(--accent-bright); }
+
+  ul.bp { list-style: none; }
+  ul.bp li { padding: 5px 0 5px 22px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.035); }
+  ul.bp li:last-child { border-bottom: none; }
+  ul.bp li::before { content: '✔'; position: absolute; left: 2px; color: var(--green); }
+  ul.bp.dont li::before { content: '✘'; color: var(--red); }
+  ul.bp li b { color: var(--text-bright); }
+  ul.bp li code { color: var(--yellow); }
+
+  .story p { max-width: 90ch; margin: 8px 0; }
+  .story p b { color: var(--text-bright); }
+  .story code { color: var(--yellow); }
+  .eq { margin: 6px 0 12px; padding: 8px 12px; background: var(--dark); border: 1px solid var(--border); border-left: 3px solid var(--accent); overflow-x: auto; }
+  .eq .src { margin-top: 6px; }
+  .fine { color: var(--text-dim); font-size: 11px; }
+
+  #empty { grid-column: 1 / -1; text-align: center; color: var(--text-dim); padding: 32px 0; }
+  #empty code { color: var(--yellow); }
+
+  .footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .footer .logo-text { font-family: var(--display); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-bright); }
+
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--panel); color: var(--text-bright); border: 1px solid var(--accent); padding: 7px 14px; border-radius: 2px; font-size: 11px; transition: opacity .15s, transform .15s; max-width: 90vw; z-index: 20; }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .header h1 { font-size: 46px; }
+    .header-meta { text-align: left; }
+  }
+
+  @media print {
+    html { scroll-padding-top: 0; }
+    body { background: #fff; color: #000; font-size: 8pt; }
+    .page { padding: 0; }
+    .bar, .toc, #toast, .story, .noprint { display: none !important; }
+    .header { border-color: #000; }
+    .header h1, .header h1 span, .header-meta .version { color: #000; font-size: 28pt; }
+    .header-meta .version { font-size: 9pt; }
+    .grid { display: block; column-count: 3; column-gap: 12px; }
+    .panel { break-inside: avoid; margin: 0 0 8px; background: #fff; border-color: #bbb; }
+    .panel-header { background: #eee; padding: 3px 8px; }
+    .panel-header h2, .out { color: #000; }
+    .panel-body { padding: 6px 8px; }
+    .chips { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+    .chip { min-height: 0; background: #fff; border-color: #ddd; color: #000; }
+    .src, .chip code, code, td:first-child { color: #000 !important; background: #fff; }
+    pre { background: #fff; color: #000; }
+    .row { break-inside: avoid; padding: 2px 0; grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div>
+      <h1>LaTeX <span>Math</span></h1>
+      <div class="subtitle">symbols · environments · copy-paste</div>
+    </div>
+    <div class="header-meta">
+      <div class="version">KaTeX 0.19 · amsmath · amssymb</div>
+      <div>click any symbol or snippet to copy · press <kbd>/</kbd> to filter</div>
+      <div>tp88.us · Thomas Powell · Dec 2026</div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <label for="q">Filter snippets</label>
+    <input id="q" type="search" placeholder="Filter: integral, \frac, arrow, matrix…" autocomplete="off" spellcheck="false">
+    <span id="count" aria-live="polite"></span>
+  </div>
+
+  <nav class="toc" id="nav" aria-label="Sections"></nav>
+
+  <div class="grid">
+    <div id="top">
+      <div class="panel wide static" id="basics">
+        <div class="panel-header"><span class="dot"></span><h2>Basics</h2><span class="tag">delimiters by destination</span></div>
+        <div class="panel-body">
+          <p class="note">The same math, wrapped differently depending on where it will live.</p>
+          <table>
+            <tr><th>Where</th><th>Inline</th><th>Display (its own line)</th></tr>
+            <tr><td>Markdown, GitHub, Jupyter, KaTeX, MathJax</td><td><code>$x^2$</code></td><td><code>$$x^2$$</code></td></tr>
+            <tr><td>Real LaTeX (pdflatex, Overleaf)</td><td><code>\(x^2\)</code></td><td><code>\[ x^2 \]</code> or <code>\begin{equation}</code></td></tr>
+            <tr><td>WordPress.com, the 2011 way</td><td><code>$latex x^2$</code></td><td><code>$latex \displaystyle x^2$</code></td></tr>
+          </table>
+          <div class="label">Minimal document</div>
+<pre><span class="k">\documentclass</span>[11pt]{article}
+<span class="k">\usepackage</span>{amsmath, amssymb}   <span class="c">% align, cases, \mathbb, extra symbols</span>
+
+<span class="k">\begin</span>{document}
+Inline math: $E = mc^2$.
+
+<span class="k">\begin</span>{equation}
+  \frac{dS}{dt} \ge 0
+<span class="k">\end</span>{equation}
+<span class="k">\end</span>{document}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div id="sheet"></div>
+    <p id="empty" hidden>No snippets match. Try a shorter word, or a command name like <code>\sum</code>.</p>
+
+    <div id="bottom">
+      <div class="panel wide static" id="gotchas">
+        <div class="panel-header"><span class="dot"></span><h2>Gotchas</h2><span class="tag">things that bite</span></div>
+        <div class="panel-body">
+          <ul class="bp">
+            <li><b>Words inside math go in <code>\text{…}</code>.</b> Bare letters are italic variables multiplied together, and spaces vanish.</li>
+            <li><b>Special characters need a backslash:</b> <code>\# \$ \% \&amp; \_ \{ \}</code>. Use <code>\backslash</code> for a literal backslash.</li>
+            <li><b><code>\left</code> and <code>\right</code> must come in pairs.</b> Use <code>\left.</code> or <code>\right.</code> for an invisible side.</li>
+            <li><b>Name your own functions</b> with <code>\operatorname{sgn}</code> so they come out upright with correct spacing.</li>
+            <li><b>Write the differential as <code>\,\mathrm{d}x</code>:</b> a thin space, and an upright d.</li>
+            <li><b><code>\\</code> only breaks lines inside an environment</b> (<code>aligned</code>, <code>cases</code>, <code>matrix</code>…). In real LaTeX a blank line inside math is an error.</li>
+            <li><b>In real LaTeX, prefer <code>\[ … \]</code> to <code>$$ … $$</code></b>, and load <code>amsmath</code> and <code>amssymb</code> for most of the commands on this page.</li>
+            <li><b>This page renders with KaTeX</b>, which covers most of math-mode LaTeX but not packages like TikZ or <code>mhchem</code>. If something compiles in pdflatex but not here, that's why.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel wide static story" id="example">
+        <div class="panel-header"><span class="dot"></span><h2>Worked Example: The Entropy of Earbuds</h2><span class="tag">not peer-reviewed</span></div>
+        <div class="panel-body">
+          <p class="note">What this page replaces. The 2011 post was a one-line joke and an excuse to try WP-LaTeX. Here is the joke, fixed up and expanded. Click any equation to copy its source.</p>
+
+          <p><b>2011.</b> Why do iPhone earbuds tangle worse than other cables? The post's answer was one inequality, rendered by WordPress as an image:</p>
+          <div class="eq" data-eq="orig2011"></div>
+
+          <p><b>A typesetting bug.</b> In math mode, <code>iPhoneCable</code> is eleven separate italic variables, spaced like a product. Wrapping the words in <code>\text{}</code> fixes it:</p>
+          <div class="eq" data-eq="orig2026"></div>
+
+          <p><b>Expanding the joke.</b> Count the configurations Ω a cable can be in and use Boltzmann's definition:</p>
+          <div class="eq" data-eq="boltz"></div>
+          <p>A cable laid straight has one boring arrangement. A cable that has lived in a pocket has a vast number of them:</p>
+          <div class="eq" data-eq="tangle"></div>
+          <p>Tangling is a process. Pocket jostles happen at rate λ, and each can create a crossing that goes over or under, giving b choices. Each crossing adds ln b to the entropy:</p>
+          <div class="eq" data-eq="rate"></div>
+          <p>So the original claim is really a claim about the product of jostle rate and branching:</p>
+          <div class="eq" data-eq="cond"></div>
+          <p>A hand-wave for why earbuds win: jostle rate grows with length L and shrinks with bending stiffness EI (Young's modulus times the second moment of area). Long and floppy means more crossings.</p>
+          <div class="eq" data-eq="floppy"></div>
+          <p>The second law then has the last word. Untangling is you paying the entropy bill:</p>
+          <div class="eq" data-eq="second"></div>
+          <p class="fine">Caveat: this is the configurational entropy of a piece of string, not heat, so k<sub>B</sub> ln Ω is a metaphor with good manners. The original post is at <a href="https://thomaspowell.com/2011/06/02/entropy-of-iphone-headphone-cables-an-excuse-to-experiment-with-wp-latex/">thomaspowell.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="logo-text">LaTeX Math Cheat Sheet</div>
+    <div><span class="noprint">Formulas render with <a href="https://katex.org">KaTeX</a> 0.19.1, so this page needs JavaScript. </span>Ctrl/Cmd+P prints a compact three-column version.</div>
+    <div>replaces the 2011 cheat sheet link on thomaspowell.com</div>
+  </div>
+
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="page"><p>This cheat sheet needs JavaScript to render its formulas.</p></div></noscript>
+
+<script id="data" type="text/plain">
+## greek-lower ;; Greek letters, lowercase ;; chips ;; There is no \omicron, so type o. The var- forms are the curly alternates.
+\alpha
+\beta
+\gamma
+\delta
+\epsilon
+\varepsilon
+\zeta
+\eta
+\theta
+\vartheta
+\iota
+\kappa
+\lambda
+\mu
+\nu
+\xi
+\pi
+\varpi
+\rho
+\varrho
+\sigma
+\varsigma
+\tau
+\upsilon
+\phi
+\varphi
+\chi
+\psi
+\omega
+
+## greek-upper ;; Greek letters, uppercase ;; chips ;; Capitals that look like Latin letters (A, B, E, H, Z…) have no command.
+\Gamma
+\Delta
+\Theta
+\Lambda
+\Xi
+\Pi
+\Sigma
+\Upsilon
+\Phi
+\Psi
+\Omega
+
+## operators ;; Operators ;; chips
+\pm
+\mp
+\times
+\div
+\cdot
+\ast
+\star
+\circ
+\bullet
+\oplus
+\ominus
+\otimes
+\odot
+\cup
+\cap
+\setminus
+\wedge
+\vee
+
+## relations ;; Relations ;; chips ;; Put \not in front of most of these to negate them, as in \not\equiv.
+\leq
+\geq
+\neq
+\approx
+\sim
+\simeq
+\cong
+\equiv
+\propto
+\ll
+\gg
+\prec
+\succ
+\subset
+\supset
+\subseteq
+\supseteq
+\in
+\notin
+\ni
+\mid
+\parallel
+\perp
+
+## arrows ;; Arrows ;; chips
+\to
+\leftarrow
+\leftrightarrow
+\Rightarrow
+\Leftarrow
+\Leftrightarrow
+\implies
+\iff
+\mapsto
+\longrightarrow
+\Longrightarrow
+\uparrow
+\downarrow
+\updownarrow
+\nearrow
+\searrow
+\hookrightarrow
+\rightleftharpoons
+
+## symbols ;; Miscellaneous symbols ;; chips
+\infty
+\partial
+\nabla
+\forall
+\exists
+\nexists
+\neg
+\emptyset
+\varnothing
+\hbar
+\ell
+\Re
+\Im
+\aleph
+\angle
+\degree
+\prime
+\therefore
+\because
+\top
+\bot
+\dots
+\cdots
+\vdots
+\ddots
+\checkmark
+\dagger
+\S
+\P
+
+## functions ;; Named functions ;; chips ;; Upright, with correct spacing. For your own, use \operatorname{name}.
+\sin
+\cos
+\tan
+\cot
+\sec
+\csc
+\arcsin
+\arccos
+\arctan
+\sinh
+\cosh
+\tanh
+\log
+\ln
+\exp
+\min
+\max
+\sup
+\inf
+\lim
+\limsup
+\liminf
+\det
+\dim
+\ker
+\deg
+\gcd
+\Pr
+\arg
+
+## escapes ;; Escaping special characters ;; chips ;; These nine characters mean something to LaTeX, so they need a backslash.
+\%
+\$
+\&
+\#
+\_
+\{
+\}
+\backslash
+
+## frac ;; Fractions, roots, binomials ;; rows
+\frac{a}{b} ;; fraction
+\dfrac{a}{b} \quad \tfrac{a}{b} ;; forced display and text size
+\cfrac{1}{1 + \cfrac{1}{x}} ;; continued fraction
+\binom{n}{k} = \frac{n!}{k!\,(n-k)!} ;; binomial coefficient
+\sqrt{x} \quad \sqrt[3]{x} ;; square root and nth root
+\frac{-b \pm \sqrt{b^2 - 4ac}}{2a} ;; nested
+
+## scripts ;; Superscripts and subscripts ;; rows
+x^2 \quad x_i \quad x_i^2 ;; one character needs no braces
+x^{2n} \quad x_{i,j} ;; more than one character needs braces
+a^{b^c} ;; nested exponent
+{}^{14}_{6}\mathrm{C} ;; prescripts, using an empty group
+f'(x) \quad f''(x) ;; primes
+
+## bigops ;; Sums, products, integrals, limits ;; rows
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2} ;; sum
+\prod_{i=1}^{n} i = n! ;; product
+\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2} ;; integral
+\iint_D f\,dA ;; double integral
+\oint_C \mathbf{F} \cdot d\mathbf{r} ;; contour integral
+\lim_{x \to 0} \frac{\sin x}{x} = 1 ;; limit
+\bigcup_{i=1}^{n} A_i \quad \bigcap_{i=1}^{n} A_i ;; big union and intersection
+\max_{x \in S} f(x) ;; limits sit below in display style
+\operatorname*{arg\,min}_{\theta} L(\theta) ;; operatorname* puts limits underneath
+\frac{\partial^2 f}{\partial x\,\partial y} ;; mixed partial
+\nabla f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right) ;; gradient
+
+## delims ;; Brackets and sizing ;; rows
+\left( \frac{a}{b} \right) ;; auto-sized parentheses
+\left[ \sum_i x_i \right] ;; auto-sized brackets
+\left\{ \frac{a}{b} \right\} ;; literal braces need a backslash
+\left| \frac{a}{b} \right| ;; absolute value
+\lVert \mathbf{v} \rVert ;; norm
+\langle u, v \rangle ;; inner product
+\lfloor x \rfloor \quad \lceil x \rceil ;; floor and ceiling
+\left. \frac{df}{dx} \right|_{x=0} ;; evaluated at, with an invisible left delimiter
+\bigl( x \bigr) \Bigl( x \Bigr) \biggl( x \biggr) \Biggl( x \Biggr) ;; manual sizes, small to large
+
+## accents ;; Accents and over/under decoration ;; rows
+\hat{x} \quad \widehat{xy} ;; hat
+\bar{x} \quad \overline{xy} ;; bar
+\vec{v} \quad \overrightarrow{AB} ;; vector arrows
+\dot{x} \quad \ddot{x} ;; time derivatives
+\tilde{x} \quad \widetilde{xy} ;; tilde
+\underline{text} ;; underline
+\underbrace{a + b + c}_{3\text{ terms}} ;; underbrace with a label
+\overbrace{a + b + c}^{n} ;; overbrace with a label
+\overset{!}{=} \quad \stackrel{\text{def}}{=} ;; symbol on top of a symbol
+\underset{x}{\min} ;; symbol under a symbol
+\xrightarrow{f} \quad \xrightarrow[n \to \infty]{} L ;; arrow with labels
+
+## fonts ;; Fonts and text ;; rows
+\mathbf{v} ;; bold, upright
+\boldsymbol{\alpha} ;; bold Greek
+\mathrm{d}x ;; upright, used for the differential
+\mathsf{A} \quad \mathtt{x} ;; sans-serif and monospace
+\mathcal{L} \quad \mathfrak{g} ;; calligraphic and fraktur
+\mathbb{R} \quad \mathbb{C} ;; blackboard bold, needs amssymb in real LaTeX
+\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C} ;; number sets
+\mathbf{A}^{\mathsf{T}} \mathbf{x} = \mathbf{b} ;; transpose
+x \text{ if } y > 0 ;; words between math
+\operatorname{sgn}(x) ;; your own function name
+
+## spacing ;; Spacing ;; rows
+a\,b ;; thin space (\,)
+a\:b ;; medium space (\:)
+a\;b ;; thick space (\;)
+a\ b ;; one normal space (backslash, space)
+a\quad b ;; 1 em
+a\qquad b ;; 2 em
+a\!b ;; negative thin space, to tighten
+a\hspace{2em}b ;; any width you like
+
+## matrices ;; Matrices and arrays ;; rows
+\begin{pmatrix} a & b \\ c & d \end{pmatrix} ;; parentheses
+\begin{bmatrix} a & b \\ c & d \end{bmatrix} ;; square brackets
+\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc ;; determinant
+\begin{Bmatrix} a & b \\ c & d \end{Bmatrix} ;; braces
+\begin{Vmatrix} a & b \\ c & d \end{Vmatrix} ;; double bars
+\left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) ;; small, fits in running text
+\left[\begin{array}{cc|c} 1 & 0 & 2 \\ 0 & 1 & 3 \end{array}\right] ;; augmented, | draws a column rule
+\begin{pmatrix} 1 & \cdots & n \\ \vdots & \ddots & \vdots \\ n & \cdots & 1 \end{pmatrix} ;; with dots
+\begin{array}{r|l} x & x^2 \\ \hline 1 & 1 \\ 2 & 4 \end{array} ;; table with rules
+
+## envs ;; Multi-line, conditional, decorated ;; rows
+f(x) = \begin{cases} x^2 & x \ge 0 \\ -x & x < 0 \end{cases} ;; piecewise
+\begin{aligned} y &= mx + b \\ &= 2x + 1 \end{aligned} ;; aligned at the &
+\begin{gathered} a = 1 \\ bcd = 2 \end{gathered} ;; centered lines
+E = mc^2 \tag{1} ;; equation number
+\boxed{E = mc^2} ;; box
+\cancel{x} \quad \bcancel{y} \quad \xcancel{z} ;; cancel strokes
+{\color{red} x} + \textcolor{blue}{y} ;; color
+\sum_{\substack{0 < i < n \\ j \ne i}} a_{ij} ;; stacked limits
+
+## logic ;; Logic and sets ;; rows
+\forall x \in \mathbb{R},\ \exists y : y > x ;; quantifiers
+\{ x \in \mathbb{Z} \mid x \text{ is even} \} ;; set-builder notation
+A \subseteq B \iff \forall x\,(x \in A \Rightarrow x \in B) ;; subset, spelled out
+P \land Q \implies R ;; and, implies
+\neg(P \lor Q) \equiv \neg P \land \neg Q ;; De Morgan
+|A \cup B| = |A| + |B| - |A \cap B| ;; inclusion and exclusion
+A \setminus B \quad A^{c} \quad \emptyset ;; difference, complement, empty set
+
+## hits ;; Greatest hits, to copy and tweak ;; rows
+e^{i\pi} + 1 = 0 ;; Euler's identity
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} ;; quadratic formula
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi} ;; Gaussian integral
+\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} ;; Basel problem
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} ;; derivative
+P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)} ;; Bayes' theorem
+\mathcal{N}(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left( -\frac{(x-\mu)^2}{2\sigma^2} \right) ;; normal density
+\hat{f}(\xi) = \int_{-\infty}^{\infty} f(x)\, e^{-2\pi i x \xi}\,dx ;; Fourier transform
+i\hbar \frac{\partial}{\partial t} \Psi = \hat{H} \Psi ;; Schrödinger equation
+\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0} ;; Gauss's law
+T(n) = 2\,T(n/2) + O(n) \in O(n \log n) ;; merge sort recurrence
+S = k_B \ln \Omega ;; Boltzmann entropy
+
+## eqs ;; Worked example equations ;; eq
+orig2011 ;; \frac{dS_{iPhoneCable}}{dt} \gg \frac{dS_{genericCables}}{dt}
+orig2026 ;; \frac{dS_{\text{iPhone}}}{dt} \gg \frac{dS_{\text{generic}}}{dt}
+boltz ;; S = k_B \ln \Omega
+tangle ;; \Delta S = k_B \ln \frac{\Omega_{\text{tangled}}}{\Omega_{\text{straight}}} \gg 0
+rate ;; \frac{dS}{dt} \approx k_B\,\lambda\,\ln b
+cond ;; \lambda_{\text{iPhone}} \ln b_{\text{iPhone}} \gg \lambda_{\text{generic}} \ln b_{\text{generic}}
+floppy ;; \lambda \propto \frac{L}{EI}
+second ;; \Delta S_{\text{universe}} \ge 0
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+
+  function h(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function render(el, src, display) {
+    if (window.katex) {
+      try {
+        window.katex.render(src, el, { displayMode: !!display, throwOnError: false, trust: false });
+        return;
+      } catch (e) { /* fall through to plain text */ }
+    }
+    el.textContent = src;
+  }
+
+  // ---- parse the plain-text data block ------------------------------------
+  var sections = [], eqs = {}, cur = null;
+  $('#data').textContent.split('\n').forEach(function (line) {
+    line = line.trim();
+    if (!line) return;
+    if (line.indexOf('## ') === 0) {
+      var p = line.slice(3).split(' ;; ');
+      cur = { id: p[0], title: p[1] || '', kind: p[2] || 'rows', note: p[3] || '', items: [] };
+      if (cur.kind !== 'eq') sections.push(cur);
+      return;
+    }
+    if (!cur) return;
+    var i = line.indexOf(' ;; ');
+    var left = i < 0 ? line : line.slice(0, i);
+    var right = i < 0 ? '' : line.slice(i + 4);
+    if (cur.kind === 'eq') eqs[left] = right;
+    else cur.items.push({ src: left, label: right });
+  });
+
+  // ---- build the sheet ----------------------------------------------------
+  var sheet = $('#sheet'), entries = [];
+  sections.forEach(function (s) {
+    var sec = h('div', 'panel');
+    sec.id = s.id;
+    var head = h('div', 'panel-header');
+    head.appendChild(h('span', 'dot'));
+    head.appendChild(h('h2', '', s.title));
+    head.appendChild(h('span', 'tag', s.items.length + (s.kind === 'chips' ? ' symbols' : ' snippets')));
+    sec.appendChild(head);
+    var body = h('div', 'panel-body');
+    if (s.note) body.appendChild(h('p', 'note', s.note));
+    var wrap = h('div', s.kind === 'chips' ? 'chips' : 'rows');
+    s.items.forEach(function (it) {
+      var el;
+      if (s.kind === 'chips') {
+        el = h('button', 'chip');
+        el.type = 'button';
+        el.title = 'Copy ' + it.src;
+        var sym = h('span', 'sym');
+        render(sym, it.src, false);
+        el.appendChild(sym);
+        el.appendChild(h('code', '', it.src));
+      } else {
+        el = h('div', 'row');
+        var out = h('div', 'out');
+        render(out, it.src, true);
+        var meta = h('div', 'meta');
+        if (it.label) meta.appendChild(h('span', 'lab', it.label));
+        var b = h('button', 'src', it.src);
+        b.type = 'button';
+        b.title = 'Copy';
+        meta.appendChild(b);
+        el.appendChild(out);
+        el.appendChild(meta);
+      }
+      el.setAttribute('data-src', it.src);
+      el.setAttribute('data-hay', (it.src + ' ' + it.label + ' ' + s.title).toLowerCase());
+      wrap.appendChild(el);
+      entries.push(el);
+    });
+    body.appendChild(wrap);
+    sec.appendChild(body);
+    sheet.appendChild(sec);
+  });
+
+  // ---- worked-example equations -------------------------------------------
+  document.querySelectorAll('[data-eq]').forEach(function (box) {
+    var tex = eqs[box.getAttribute('data-eq')];
+    if (!tex) return;
+    box.setAttribute('data-src', tex);
+    var m = h('div', 'out');
+    render(m, tex, true);
+    var b = h('button', 'src', tex);
+    b.type = 'button';
+    b.title = 'Copy';
+    box.appendChild(m);
+    box.appendChild(b);
+  });
+
+  // ---- nav ----------------------------------------------------------------
+  var nav = $('#nav');
+  [{ id: 'basics', title: 'Basics' }]
+    .concat(sections.map(function (s) { return { id: s.id, title: s.title.replace(/^Greek letters, /, 'Greek ').replace(/,.*$/, '') }; }))
+    .concat([{ id: 'gotchas', title: 'Gotchas' }, { id: 'example', title: 'Worked example' }])
+    .forEach(function (n) {
+      var a = h('a', '', n.title);
+      a.href = '#' + n.id;
+      nav.appendChild(a);
+    });
+
+  // ---- copy to clipboard --------------------------------------------------
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1400);
+  }
+  function copy(text) {
+    var short = text.length > 48 ? text.slice(0, 45) + '…' : text;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('Copied: ' + short); }
+      catch (e) { toast('Copy failed. Select the code instead.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Copied: ' + short); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var hit = e.target.closest('.chip, .src, .out');
+    if (!hit) return;
+    var holder = hit.closest('[data-src]');
+    if (holder) copy(holder.getAttribute('data-src'));
+  });
+
+  // ---- filter -------------------------------------------------------------
+  var q = $('#q'), empty = $('#empty'), count = $('#count');
+  function filter() {
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    entries.forEach(function (el) {
+      var ok = !v || el.getAttribute('data-hay').indexOf(v) > -1;
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.querySelectorAll('#sheet > .panel').forEach(function (sec) {
+      sec.hidden = !sec.querySelector('[data-src]:not([hidden])');
+    });
+    document.querySelectorAll('.static').forEach(function (el) { el.hidden = !!v; });
+    empty.hidden = !(v && shown === 0);
+    count.textContent = v ? shown + (shown === 1 ? ' match' : ' matches') : entries.length + ' snippets';
+  }
+  q.addEventListener('input', filter);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    else if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; filter(); q.blur(); }
+  });
+  filter();
+});
+</script>
+</body>
+</html>

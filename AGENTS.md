@@ -33,6 +33,7 @@ These files are **not** overwritten by `index_me.rb`. Edit them directly.
 | `blog/claude-code-cli-2026.html` | Claude Code CLI power reference (Nov 2026) |
 | `blog/agentic-ai-cheatsheet.html` | Agentic AI concepts (MCP, skills, hooks, subagents) mapped across Claude Code, Copilot, Codex, Gemini/Antigravity, Cursor |
 | `blog/open-ai-stack-cheatsheet.html` | Open-source agents, inference software and open-weight models (Nov 2026) |
+| `blog/latex-cheatsheet.html` | LaTeX math cheat sheet, rendered live with KaTeX (snippets live in the `<script id="data">` block) |
 | `calculators/annuity_calculator.html` | Standalone calculator |
 | `calculators/apple-voicemail-transcriber.html` | Standalone calculator (uses `voicemailBotcher.js`) |
 | `calculators/camera-sensor.html` | Standalone calculator |
