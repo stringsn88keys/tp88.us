@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Open-source AI cheat sheet, November 2026: open-source coding agents (OpenCode, Pi, Aider, OpenHands, Cline, Goose), inference software (Ollama, LM Studio, llama.cpp, MLX, vLLM, SGLang) and open-weight models (Kimi, DeepSeek, Qwen, GLM, MiniMax, Gemma, gpt-oss) with licenses and hardware sizing.">
-    <meta name="keywords" content="Thomas Powell, open source AI cheat sheet, open-weight models, OpenCode, Pi coding agent, Aider, Ollama, LM Studio, llama.cpp, vLLM, SGLang, MLX, Kimi K3, DeepSeek V4, Qwen3.8, GLM-5.3, Gemma 4, gpt-oss, local LLM, tp88.us">
+    <meta name="description" content="Open-source AI cheat sheet, December 2026: open-source coding agents (OpenCode, Pi, Aider, OpenHands, Cline, Goose), inference software (Ollama, LM Studio, llama.cpp, MLX, vLLM, SGLang) and open-weight models (Kimi, DeepSeek, Qwen4, GLM, MiniMax, Gemma, gpt-oss) with licenses and hardware sizing.">
+    <meta name="keywords" content="Thomas Powell, open source AI cheat sheet, open-weight models, OpenCode, Pi coding agent, Aider, Ollama, LM Studio, llama.cpp, vLLM, SGLang, MLX, Kimi K3, DeepSeek V4, Qwen4, Qwen3.8, GLM-5.3, Gemma 4, gpt-oss, local LLM, tp88.us">
     <meta name="author" content="Thomas Powell">
     <meta property="og:title" content="Open AI Stack Cheat Sheet — Agents, Inference &amp; Open-Weight Models">
-    <meta property="og:description" content="Open-source AI cheat sheet, November 2026: open-source coding agents (OpenCode, Pi, Aider, OpenHands, Cline, Goose), inference software (Ollama, LM Studio, llama.cpp, MLX, vLLM, SGLang) and open-weight models (Kimi, DeepSeek, Qwen, GLM, MiniMax, Gemma, gpt-oss) with licenses and hardware sizing.">
+    <meta property="og:description" content="Open-source AI cheat sheet, December 2026: open-source coding agents (OpenCode, Pi, Aider, OpenHands, Cline, Goose), inference software (Ollama, LM Studio, llama.cpp, MLX, vLLM, SGLang) and open-weight models (Kimi, DeepSeek, Qwen4, GLM, MiniMax, Gemma, gpt-oss) with licenses and hardware sizing.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/open-ai-stack-cheatsheet.html">
     <link rel="canonical" href="https://tp88.us/blog/open-ai-stack-cheatsheet.html">
-<title>Open AI Stack Cheat Sheet — Agents, Inference &amp; Open-Weight Models (Nov 2026)</title>
+<title>Open AI Stack Cheat Sheet — Agents, Inference &amp; Open-Weight Models (Dec 2026)</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Barlow+Condensed:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -131,7 +131,7 @@
       <div class="subtitle">Open-Source Agents · Inference · Open-Weight Models</div>
     </div>
     <div class="header-meta">
-      <div class="version">November 30, 2026</div>
+      <div class="version">December 7, 2026</div>
       <div>Stars, licenses &amp; dates checked against GitHub / Hugging Face</div>
       <div>OpenCode · Pi · Aider · Ollama · llama.cpp · vLLM · Kimi · DeepSeek · Qwen</div>
     </div>
@@ -295,14 +295,14 @@ A ChatGPT-style web UI? ────────► Open WebUI</pre>
 
     <!-- MODELS -->
     <div class="panel wide" id="models">
-      <div class="panel-header"><span class="dot"></span><h2>Open-Weight Models — Nov 2026</h2><span class="tag">latest per family on Hugging Face</span></div>
+      <div class="panel-header"><span class="dot"></span><h2>Open-Weight Models — Dec 2026</h2><span class="tag">latest per family on Hugging Face</span></div>
       <div class="panel-body scroll">
         <table class="xmap">
           <thead><tr><th>Family</th><th>Maker</th><th>Latest open release</th><th>Sizes (total params)</th><th>License</th><th>Notes</th></tr></thead>
           <tbody>
             <tr><td>Kimi K3 / K3.1</td><td>Moonshot AI</td><td>K3.1 Pro — Nov 2, 2026</td><td>~2.8T MoE; K2.7-Code ~1T</td><td>Kimi license (custom); K2.7-Code modified MIT</td><td>Widely rated the top open model; long agentic runs. Vision input</td></tr>
             <tr><td>DeepSeek V4 / V4.1</td><td>DeepSeek</td><td>V4.1 Flash-1017 — Oct 17, 2026</td><td>V4.1 Flash ~763B MoE; V4 Pro ~1.65T</td><td>MIT</td><td>Most permissive frontier-class weights; multimodal Flash</td></tr>
-            <tr><td>Qwen3.8</td><td>Alibaba Qwen</td><td>Aug 2026</td><td>27B dense · Flash-Next ~180B · 2.4T-A95B</td><td>27B: Apache-2.0; larger tiers: Qwen community / Max licenses</td><td>27B is the local sweet spot. Qwen3.5 (Feb 2026, Apache) covers 0.8B–35B-A3B</td></tr>
+            <tr><td>Qwen4 / Qwen3.8</td><td>Alibaba Qwen</td><td>Qwen4-35B-A3B — Dec 3, 2026</td><td>Qwen4 35B-A3B (+20B n-gram embeddings, ~57B weights) · Qwen3.8 27B dense · Flash-Next ~180B · 2.4T-A95B</td><td>Qwen4-35B-A3B and Qwen3.8-27B: Apache-2.0; larger 3.8 tiers: Qwen community / Max licenses</td><td>Qwen4 opens with a 1M-context vision MoE; more Qwen4 sizes announced. Qwen3.8-27B is still the dense local sweet spot</td></tr>
             <tr><td>GLM-5.3</td><td>Z.ai (Zhipu)</td><td>Aug 25, 2026</td><td>GLM-5.3 ~753B · Flash ~321B</td><td>GLM-5.3: custom; Flash: MIT</td><td>Strong agentic coding; Flash is multimodal</td></tr>
             <tr><td>MiniMax M3</td><td>MiniMax</td><td>M3.1 Flash — Oct 17, 2026</td><td>M3 ~427B · M3.1 Flash ~220B MoE</td><td>MiniMax community</td><td>Agent and coding focused, multimodal</td></tr>
             <tr><td>Inkling</td><td>Thinking Machines</td><td>Inkling-2-Mini — Nov 17, 2026</td><td>Inkling ~952B · 2-Small ~594B · 2-Mini ~26B</td><td>Apache-2.0</td><td>New family in 2026; 2-Mini is the month's breakout local model</td></tr>
@@ -352,6 +352,7 @@ A ChatGPT-style web UI? ────────► Open WebUI</pre>
           <tbody>
             <tr><td>8–16 GB</td><td>Gemma 4 E4B / 12B · Qwen3.5 4B / 9B · LFM3 · Phi-4-mini</td></tr>
             <tr><td>24–32 GB</td><td>Qwen3.8-27B · Inkling-2-Mini · Gemma 4 26B-A4B / 31B · Devstral Small 2 · gpt-oss-20b · Qwen3.5-35B-A3B</td></tr>
+            <tr><td>32–48 GB</td><td>Qwen4-35B-A3B @ Q4 (~57B weights incl. n-gram embeddings)</td></tr>
             <tr><td>64–128 GB<br>(Mac, Strix Halo, DGX Spark)</td><td>gpt-oss-120b · Nemotron 3 Super 120B-A12B · Mistral Small 4 119B · Devstral 2 (tight)</td></tr>
             <tr><td>256–512 GB<br>(Mac Studio, 4–8 GPUs)</td><td>MiniMax M3.1 Flash · Qwen3.8 Flash-Next · GLM-5.3 Flash · MiMo V2.6 Flash · M3</td></tr>
             <tr><td>Multi-node / 8×H200+</td><td>Kimi K3.1 Pro · DeepSeek V4.1 Flash / V4 Pro · GLM-5.3 · Mistral Large 4 · Qwen3.8 2.4T</td></tr>

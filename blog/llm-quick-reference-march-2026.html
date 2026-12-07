@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="LLM performance and deployment quick reference, updated November 2026: TTFT/TPOT metrics, MoE, quantization, current Claude/GPT/Gemini/Grok API pricing, open-weight models, local runtimes, hardware and gateways.">
+    <meta name="description" content="LLM performance and deployment quick reference, updated December 2026: TTFT/TPOT metrics, MoE, quantization, current Claude/GPT/Gemini/Grok API pricing, open-weight models, local runtimes, hardware and gateways.">
     <meta name="keywords" content="Thomas Powell, LLM quick reference, LLM API pricing November 2026, Claude Opus 5.5, GPT-6.2, Gemini 4, open-weight models, quantization, TTFT, TPOT, MoE, tp88.us">
     <meta name="author" content="Thomas Powell">
-    <meta property="og:title" content="LLM Quick Reference — November 2026">
-    <meta property="og:description" content="LLM performance and deployment quick reference, updated November 2026: metrics, MoE, quantization, current API pricing, open-weight models, runtimes, hardware and gateways.">
+    <meta property="og:title" content="LLM Quick Reference — December 2026">
+    <meta property="og:description" content="LLM performance and deployment quick reference, updated December 2026: metrics, MoE, quantization, current API pricing, open-weight models, runtimes, hardware and gateways.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/llm-quick-reference-march-2026.html">
     <link rel="canonical" href="https://tp88.us/blog/llm-quick-reference-march-2026.html">
-<title>LLM Quick Reference — November 2026</title>
+<title>LLM Quick Reference — December 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -345,7 +345,7 @@
 
 <header>
   <h1>LLM Performance &amp; Deployment<br>Quick Reference</h1>
-  <div class="subtitle">November 2026 (first published March 2026) · TPOT / TTFT / MoE / Quantization / Providers / Gateways</div>
+  <div class="subtitle">December 2026 (first published March 2026) · TPOT / TTFT / MoE / Quantization / Providers / Gateways</div>
 </header>
 
 <nav class="toc">
@@ -460,6 +460,7 @@
         <tr><td class="mono white">MiniMax M3</td><td>~427B</td><td>—</td><td>Jun 2026</td><td>MiniMax community</td><td>Agent/coding focus; M3.1 Flash (~220B) Oct 2026</td></tr>
         <tr><td class="mono white">Llama 4 Maverick</td><td>400B</td><td>17B</td><td>Apr 2025</td><td>Llama 4 community</td><td>Meta's latest open model; 128 experts</td></tr>
         <tr><td class="mono white">gpt-oss-120b</td><td>117B</td><td>5.1B</td><td>Aug 2025</td><td>Apache-2.0</td><td>Native MXFP4, fits 1× 80 GB GPU; still OpenAI's latest open model</td></tr>
+        <tr><td class="mono white">Qwen4-35B-A3B</td><td>35B (+20B n-gram emb.)</td><td>3B</td><td>Dec 2026</td><td>Apache-2.0</td><td>First Qwen4 open model; 1M native context, vision; ~57B weights on disk</td></tr>
         <tr><td class="mono white">Qwen3.5-35B-A3B</td><td>35B</td><td>3B</td><td>Feb 2026</td><td>Apache-2.0</td><td>Fast local MoE; runs in ~24 GB at Q4</td></tr>
         <tr><td class="mono white">Gemma 4 26B-A4B</td><td>26B</td><td>4B</td><td>Mar 2026</td><td>Apache-2.0</td><td>Google; official QAT Q4 GGUFs</td></tr>
       </tbody>
@@ -605,6 +606,7 @@
         <tr><td class="mono white">Qwen3.8-27B</td><td>Dense</td><td>27B</td><td>Apache-2.0</td><td>24 GB GPU @ Q4</td><td>Local sweet spot for code and agents; vision</td></tr>
         <tr><td class="mono white">Inkling-2-Mini</td><td>—</td><td>~26B</td><td>Apache-2.0</td><td>24 GB GPU @ Q4</td><td>Thinking Machines; November 2026's breakout local model</td></tr>
         <tr><td class="mono white">Gemma 4 31B / 26B-A4B</td><td>Dense / MoE</td><td>31B · 26B / 4B</td><td>Apache-2.0</td><td>24–32 GB @ QAT Q4</td><td>Google; best small and edge family (E2B–31B)</td></tr>
+        <tr><td class="mono white">Qwen4-35B-A3B</td><td>MoE</td><td>35B / 3B (+20B emb.)</td><td>Apache-2.0</td><td>32–48 GB @ Q4</td><td>Newest Qwen (Dec 3, 2026); 1M context, vision</td></tr>
         <tr><td class="mono white">Qwen3.5-35B-A3B</td><td>MoE</td><td>35B / 3B</td><td>Apache-2.0</td><td>M-series 36 GB @ Q4</td><td>Fast MoE for lightweight local work</td></tr>
       </tbody>
     </table>
