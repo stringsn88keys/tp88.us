@@ -17,13 +17,24 @@ OptionParser.new do |opts|
   opts.on("-h", "--help", "Show this help message") { puts opts; exit }
 end.parse!
 
-def parse_date(str)
-  return nil if str.nil? || str.strip.empty?
-  s = str.strip.tr('/', '-')
-  # Bare "M-D" (no year) confuses Ruby's Date.parse — e.g. "4-13" → May 13 instead of April 13.
-  # Prepend the current year so "4-13" becomes "2026-4-13" → 2026-04-13.
-  s = "#{Date.today.year}-#{s}" if s.match?(/^\d{1,2}-\d{1,2}$/)
-  Date.parse(s)
+# Parse the sheet's mixed date formats explicitly (Date.parse reads "1-7-2026" as July 1
+# and rejects "11-24-2025"):
+#   YYYY/M/D or YYYY-M-D, M/D/YYYY or M/D/YY, and bare M/D.
+# A bare M/D takes its year from `ref` (e.g. the purchase date) and rolls into the next
+# year if that would put it before `ref`; with no ref it uses the current year.
+def parse_date(str, ref = nil)
+  s = str.to_s.strip
+  return nil if s.empty?
+  parts = s.split(%r{[/-]}).map(&:to_i)
+  case s
+  when %r{\A\d{4}[/-]\d{1,2}[/-]\d{1,2}\z}       then Date.new(parts[0], parts[1], parts[2])
+  when %r{\A\d{1,2}[/-]\d{1,2}[/-]\d{4}\z}       then Date.new(parts[2], parts[0], parts[1])
+  when %r{\A\d{1,2}[/-]\d{1,2}[/-]\d{2}\z}       then Date.new(2000 + parts[2], parts[0], parts[1])
+  when %r{\A\d{1,2}[/-]\d{1,2}\z}
+    d = Date.new(ref&.year || Date.today.year, parts[0], parts[1])
+    ref && d < ref ? d.next_year : d
+  else Date.parse(s)
+  end
 end
 
 # Convert a size like "12 oz", "2 lbs", "1.5 lb", "907g" or "1kg" to ounces.
@@ -42,9 +53,10 @@ end
 # Load coffee data
 csv_file = File.join(__dir__, 'data', 'coffee.csv')
 bags = CSV.read(csv_file, headers: true).map do |row|
-  opened    = parse_date(row['Start Date'])
-  purchased = parse_date(row['Purchased']) || opened
-  finished  = parse_date(row['End Date'])
+  bought    = parse_date(row['Purchased'])
+  opened    = parse_date(row['Start Date'], bought)
+  purchased = bought || opened
+  finished  = parse_date(row['End Date'], opened || bought)
   {
     date:     purchased,
     opened:   opened,

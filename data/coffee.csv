@@ -1,27 +1,27 @@
 Purchased,Start Date,End Date,Cost,Store,Name,Size,Rating
-,2025/11/24,2025-12-13,38,Sunergos,Ethiopia Wush Wush,16oz,5
-,2025-12-13,2026/01/07,33,Sunergos,Papua New Guinea Kindeng Mill,16oz,5
-,2025/12/16,2026/01/07,7,Aldi,Breakfast Blend,12oz,3
-,2026/01/07,2026/01/24,35,Sunergos,Guatemala Ixlama,16oz,5
-,2026/01/24,2026/02/09,18,Just Creations,Guatemala,16oz,4
-,2026/02/09,2026/02/19,0,Starbucks,Espresso Roast,16oz,3
-,2026/1/20,2026/03/16,7.5,Lavazza,Espresso Roast,8oz,5
-,2026/2/20,2026/3/2,18,Just Creations,Mind Body Soul,16 oz,4
-2026/2/21,2026/2/28,2026/5/25,10.62,Walmart,Dunkin Mint Chip,11 oz,3
-2026/2/21,2026/3/3,2026/03/08,8.88,Walmart,BG Colombian,10 oz,3
-2026/2/21,2026/3/9,2026/03/16,8.88,Walmart,BG Costa Rica,10 oz,3
-2026/2/28,2026/03/17,2026/03/24,7.99,Ross,Starbucks Pike Place,12 oz,3
-2026/3/15,2026/04/03,4/13,9.96,Walmart,Gevalia House,12 oz,4
-2026/3/15,2026/03/25,2026/04/02,9.96,Walmart,Gevalia Traditional,12 oz,4
-2026/4/6,2026-04-13,2026-04-29,16.12,Walmart,Gevalia Colombia,20 oz,5
-2026/4/18,2026-04-29,2026-5-4,7.5,Publix,Gevalia Costa Rica Coarse Ground,10 oz,4
-2026/4/18,2026-05-04,2026-05-12,7.5,Publix,Gevalia Costa Rica,10 oz,4
-2026/5/9,2026/5/12,5/25,14.46,Walmart,Gevalia House,20 oz,4
-2026/5/8,5/26,6/6,45,Sunergos,Ecuador Juan Mayo,16 oz,4.5
-2026/5/8,6/6,6/27,41,Sunergos,Uganda Kigezi Valley,16 oz,5
-2026/05/31,2026/05/31,6/12,7.99,Ross,Starbucks Breakfast Blend,12 oz,3
-2026/06/06,7/28,8/12,9.99,HomeGoods,BKG Hue,12 oz,5
-2026/06/06,6/27,7/15,9.99,HomeGoods,BKG Bluebar,12 oz,4
-2026/06/13,7/15,7/28,9.99,HomeGoods,BKG Waves,12 oz,5
-2026/06/11,8/12,2026-12-7,65.99,Woot,Five Star Coffee Ethiopian Yirgacheffe,5 lbs,5
-2026/8/16,,,"",Costco,Magnum Blue Mountain Blend,2 lbs,
+,11/24/2025,12/13/2025,38.00,Sunergos,Ethiopia Wush Wush,16oz,5
+,12/13/2025,1/7/2026,33.00,Sunergos,Papua New Guinea Kindeng Mill,16oz,5
+,12/16/2025,1/7/2026,7.00,Aldi,Breakfast Blend,12oz,3
+,1/7/2026,1/24/2026,35.00,Sunergos,Guatemala Ixlama,16oz,5
+,1/24/2026,2/9/2026,18.00,Just Creations,Guatemala,16oz,4
+,2/9/2026,2/19/2026,0.00,Starbucks,Espresso Roast,16oz,3
+,1/20/2026,3/16/2026,7.50,Lavazza,Espresso Roast,8oz,5
+,2/20/2026,3/2/2026,18.00,Just Creations,Mind Body Soul,16 oz,4
+2026/2/21,2/28/2026,5/25/2026,10.62,Walmart,Dunkin Mint Chip,11 oz,3
+2026/2/21,3/3/2026,3/8/2026,8.88,Walmart,BG Colombian,10 oz,3
+2026/2/21,3/9/2026,3/16/2026,8.88,Walmart,BG Costa Rica,10 oz,3
+2026/2/28,3/17/2026,3/24/2026,7.99,Ross,Starbucks Pike Place,12 oz,3
+2026/3/15,4/3/2026,4/13/2026,9.96,Walmart,Gevalia House,12 oz,4
+2026/3/15,3/25/2026,4/2/2026,9.96,Walmart,Gevalia Traditional,12 oz,4
+2026/4/6,4/13/2026,4/29/2026,16.12,Walmart,Gevalia Colombia,20 oz,5
+2026/4/18,4/29/2026,5/4/2026,7.50,Publix,Gevalia Costa Rica Coarse Ground,10 oz,4
+2026/4/18,5/4/2026,5/12/2026,7.50,Publix,Gevalia Costa Rica,10 oz,4
+2026/5/9,5/12/2026,5/25/2026,14.46,Walmart,Gevalia House,20 oz,4
+2026/5/8,5/26/2026,6/6/2026,45.00,Sunergos,Ecuador Juan Mayo,16 oz,4.5
+2026/5/8,6/6/2026,6/27/2026,41.00,Sunergos,Uganda Kigezi Valley,16 oz,5
+2026/05/31,5/31/2026,6/12/2026,7.99,Ross,Starbucks Breakfast Blend,12 oz,3
+2026/06/06,7/28/2026,8/12/2026,9.99,HomeGoods,BKG Hue,12 oz,5
+2026/06/06,6/27/2026,7/15/2026,9.99,HomeGoods,BKG Bluebar,12 oz,4
+2026/06/13,7/15/2026,7/28/2026,9.99,HomeGoods,BKG Waves,12 oz,5
+2026/06/11,8/12/2026,12/7/2026,65.99,Woot,Five Star Coffee Ethiopian Yirgacheffe,5 lbs,5
+2026/8/16,12/8/2026,,28.99,Costco,Magnum Blue Mountain Blend,2 lbs,
