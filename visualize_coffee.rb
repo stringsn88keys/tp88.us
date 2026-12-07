@@ -26,6 +26,19 @@ def parse_date(str)
   Date.parse(s)
 end
 
+# Convert a size like "12 oz", "2 lbs", "1.5 lb", "907g" or "1kg" to ounces.
+# A bare number is treated as ounces.
+def parse_size_oz(str)
+  s = str.to_s.strip.downcase
+  qty = s[/\d+(?:\.\d+)?/].to_f
+  case s
+  when /\b(lbs?|pounds?)\b/ then qty * 16.0
+  when /\d\s*kg\b|kilo/     then qty * 1000.0 / OZ_TO_GRAMS
+  when /\d\s*g\b|gram/      then qty / OZ_TO_GRAMS
+  else qty
+  end.round(1)
+end
+
 # Load coffee data
 csv_file = File.join(__dir__, 'data', 'coffee.csv')
 bags = CSV.read(csv_file, headers: true).map do |row|
@@ -39,7 +52,7 @@ bags = CSV.read(csv_file, headers: true).map do |row|
     cost:     row['Cost'].to_s.gsub(/[^0-9.]/, '').to_f,
     store:    row['Store'].to_s.strip,
     name:     row['Name'].to_s.strip,
-    size_oz:  row['Size'].to_s.gsub(/[^0-9.]/, '').to_f,
+    size_oz:  parse_size_oz(row['Size']),
     rating:   row['Rating'].to_s.strip.empty? ? nil : row['Rating'].to_i
   }
 end.sort_by { |b| b[:opened] || Date.new(9999) }
