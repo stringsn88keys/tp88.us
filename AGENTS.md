@@ -206,3 +206,44 @@ git add -A && git commit -m "..." && git push
 ## Automated cheat-sheet freshness job
 
 A daily local launchd job (`com.stringsn88keys.tp88-cheatsheet-freshness`, ~6:47am) runs `claude -p` to check the cheat sheets (files matching `CHEATSHEET_PATTERNS` in `index_me.rb`) against primary sources. If it edits any, it runs `index_me.rb` and pushes a commit titled **"Refresh cheat sheets (automated freshness check)"**. The job lives outside this repo (`~/.local/share/tp88-freshness/`) because the whole repo directory is synced to S3. It skips any day the working tree has uncommitted changes. **Pull before editing.**
+
+---
+
+## Keep the WordPress books pages in sync (use a subagent)
+
+The books data is also published as WordPress pages on thomaspowell.com: a parent page **Books** (`/books/`, page id 29634) with one child page per year, `/books/YYYY-books/` (2010 to now). They are a static copy of the data behind `books_all.html`, so they go stale whenever the data changes.
+
+**Whenever Claude works in this repo**, and the work changes or regenerates books data (`data/books.yml`, `data/books_goodreads.yml`, `visualize_books.rb`, `books_*.html`), or when a session ends having touched anything in this repo, **check the WP pages against the data and sync them by launching a subagent** (Agent tool, so the browser work and the 600-row payload stay out of the main context). Skip the sync when the data didn't change and the cheap check below shows the pages are current.
+
+### Cheap staleness check (do this first, no browser needed)
+
+Regenerate `books_all.html` (`ruby visualize_books.rb`, or `ruby index_me.rb`), then compare each year's `N books · M pages` line in its `<summary class="year-summary">` with the first paragraph of `https://thomaspowell.com/books/YYYY-books/` (`curl -sL`). Also compare the bullet count in each page's first list with N. Any difference, or a year missing in WP, means sync.
+
+### What the subagent does
+
+Source of truth: the generated `books_all.html` (`<details class="year-section">` blocks, one table row per book; this is what already has the derived status/progress). Run `visualize_books.rb` first so it reflects `data/books.yml`.
+
+Target format, per year page. Keep the exact wording so diffs stay small:
+
+- Intro paragraph: `N books &middot; M pages. Book list for YYYY; links marked as affiliate links earn a small commission. See the <a href="/books/">Books overview</a> for all years or the <a href="https://tp88.us/books_all.html">interactive reading charts</a>.`
+- Then one `wp:list` (`<ul class="wp-block-list">` of `wp:list-item`s), same order as the source (newest first). **No tables and no wide alignment** (the owner asked for plain bullets).
+- Bullet text: `Title, by Author. Rated S/5: commentary. N pages. Completed YYYY-MM-DD.`
+  - Title links to the affiliate URL when there is one (`target="_blank" rel="noreferrer noopener sponsored"`).
+  - Leave out the `, by Author`, the `Rated` sentence or the pages sentence when that value is blank or 0. The rating cell can hold `5/5 — commentary`; split on ` — ` and keep the commentary, adding a final period if it has no end punctuation.
+  - Completed books: `N pages. Completed DATE.` In-progress books: `In progress: READ of TOTAL pages (P%), as of DATE.` (the date is the last-updated date).
+- HTML-escape everything (`&`, quotes).
+- The **Books** parent page lists every year as `<li><a href="/books/YYYY-books/">YYYY</a> &ndash; N books &middot; M pages</li>` (newest first) after an intro paragraph with the total book count. Update it when counts change or a year is added.
+- A **new year** gets a new child page: title `Books Read YYYY`, slug `YYYY-books` (WordPress refuses a bare year as a slug: it collides with date archives), parent 29634, `menu_order` = 3000 - year, published.
+- **Preserve hand-written content.** The 2025 and 2023 pages have a "Notes and reviews" section after the list. Replace only the generated intro and list (everything before that heading, or the whole page when there is no such heading); keep everything after it untouched. Never delete pages, and never touch other pages (About, Resume, etc.).
+
+### How to write to WordPress
+
+There is no API credential on disk. Use Claude in Chrome on the owner's logged-in wp-admin session:
+
+1. Open `https://thomaspowell.com/wp-admin/edit.php?post_type=page`. If it asks for a login, stop and tell the owner; never enter credentials.
+2. In the page's JS get a REST nonce: `await (await fetch('/wp-admin/admin-ajax.php?action=rest-nonce',{credentials:'same-origin'})).text()`, then call `/wp-json/wp/v2/pages` with `credentials:'same-origin'` and header `X-WP-Nonce`. Use `?context=edit` to read `content.raw`, and `status=publish` when listing children (`?parent=29634&per_page=50`).
+3. Browser JS can't fetch tp88.us (CORS). Build the page HTML locally into a JSON file in the scratchpad, inject an `<input type=file>` into the WP tab, load it with the `file_upload` tool, and read it with `FileReader`/`file.text()`. Don't paste hundreds of rows into a tool call.
+4. A page navigation wipes `window.*` state: do fetch, transform and POST in one `javascript_exec` call.
+5. Update only the pages whose content changed (compare before POSTing), then verify from outside the browser with `curl`: HTTP 200 and bullet counts equal to the source counts for every changed year.
+
+Report which years changed (and the before/after counts). Rank Math handles redirects; if a slug ever changes, add a 301 (Rank Math, Redirections) from the old URL.
