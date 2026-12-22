@@ -739,6 +739,7 @@ File.open('index.html', 'wt') do |f|
             <a href="https://makemequit.work" class="list-group-item list-group-item-action">MakeMeQuit.work: skills- and salary-based recruiting</a>
             <a href="https://accompanists.org" class="list-group-item list-group-item-action">Accompanists.org: accompanist directory with location search</a>
             <a href="https://self-journal.me" class="list-group-item list-group-item-action">Self Journal (self-journal.me): daily microjournal with ratings</a>
+            <a href="https://sprint-poker.thomaspowell.com" class="list-group-item list-group-item-action">Sprint Poker (sprint-poker.thomaspowell.com): planning poker for distributed teams, with GitHub sign-in</a>
             <a href="https://tvmenu.store" class="list-group-item list-group-item-action">Menu Board (tvmenu.store): digital menu boards for Roku TVs</a>
           </div>
         </details>
