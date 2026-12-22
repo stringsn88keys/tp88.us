@@ -732,6 +732,12 @@ File.open('index.html', 'wt') do |f|
             <a href="coffee.html" class="list-group-item list-group-item-action">Coffee Consumption Visualization</a>
           </div>
         </details>
+        <details id="projects" open>
+          <summary>Projects</summary>
+          <div class="list-group mb-3">
+            <a href="https://tvmenu.store" class="list-group-item list-group-item-action">Menu Board (tvmenu.store): digital menu boards for Roku TVs</a>
+          </div>
+        </details>
         <details id="calculators" open>
           <summary>Calculators</summary>
           <div class="list-group mb-3">
