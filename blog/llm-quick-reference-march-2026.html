@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="LLM performance and deployment quick reference, updated December 2026: TTFT/TPOT metrics, MoE, quantization, current Claude/GPT/Gemini/Grok API pricing, open-weight models, local runtimes, hardware and gateways.">
-    <meta name="keywords" content="Thomas Powell, LLM quick reference, LLM API pricing December 2026, Claude Opus 5.6, GPT-6.2, Gemini 4, open-weight models, quantization, TTFT, TPOT, MoE, tp88.us">
+    <meta name="keywords" content="Thomas Powell, LLM quick reference, LLM API pricing December 2026, Claude Opus 5.6, GPT-6.3, Gemini 4, open-weight models, quantization, TTFT, TPOT, MoE, tp88.us">
     <meta name="author" content="Thomas Powell">
     <meta property="og:title" content="LLM Quick Reference — December 2026">
     <meta property="og:description" content="LLM performance and deployment quick reference, updated December 2026: metrics, MoE, quantization, current API pricing, open-weight models, runtimes, hardware and gateways.">
@@ -454,12 +454,14 @@
         <tr><td class="mono white">Qwen3.8-2.4T-A95B</td><td>2.4T</td><td>95B</td><td>Aug 2026</td><td>Qwen3.8-Max license</td><td>Largest open Qwen; the 27B dense sibling is Apache-2.0</td></tr>
         <tr><td class="mono white">DeepSeek V4 Pro</td><td>~1.65T</td><td>—</td><td>Aug 2026</td><td>MIT</td><td>Most permissive frontier-class weights</td></tr>
         <tr><td class="mono white">Mistral Large 4</td><td>1T</td><td>52B</td><td>Sep 2026</td><td>Mistral (custom)</td><td>1M context via API; NVFP4 build available</td></tr>
-        <tr><td class="mono white">DeepSeek V4.1 Flash</td><td>~763B</td><td>—</td><td>Sep–Oct 2026</td><td>MIT</td><td>Multimodal; API alias <span class="mono">deepseek-flash</span></td></tr>
-        <tr><td class="mono white">GLM-5.3</td><td>~753B</td><td>—</td><td>Aug 2026</td><td>GLM-5.3 license</td><td>Z.ai; strong agentic coding. GLM-5.3 Flash (~321B) is MIT</td></tr>
+        <tr><td class="mono white">DeepSeek V4.1 Flash</td><td>~763B</td><td>—</td><td>Sep–Dec 2026</td><td>MIT</td><td>Multimodal; API alias <span class="mono">deepseek-flash</span></td></tr>
+        <tr><td class="mono white">GLM-5.4</td><td>~754B</td><td>—</td><td>Dec 2026</td><td>Custom</td><td>Z.ai; strong agentic coding. GLM-5.3 Flash (~321B) is MIT</td></tr>
         <tr><td class="mono white">Nemotron 3 Ultra</td><td>550B</td><td>55B</td><td>Jun 2026</td><td>OpenMDW</td><td>NVIDIA; open data and recipes. Super 120B-A12B, Nano 30B-A3B</td></tr>
         <tr><td class="mono white">MiniMax M3</td><td>~427B</td><td>—</td><td>Jun 2026</td><td>MiniMax community</td><td>Agent/coding focus; M3.1 Flash (~220B) Oct 2026</td></tr>
         <tr><td class="mono white">Llama 4 Maverick</td><td>400B</td><td>17B</td><td>Apr 2025</td><td>Llama 4 community</td><td>Meta's latest open model; 128 experts</td></tr>
         <tr><td class="mono white">gpt-oss-120b</td><td>117B</td><td>5.1B</td><td>Aug 2025</td><td>Apache-2.0</td><td>Native MXFP4, fits 1× 80 GB GPU; still OpenAI's latest open model</td></tr>
+        <tr><td class="mono white">Mistral 5 Flash (preview)</td><td>422B</td><td>24B</td><td>Dec 2026</td><td>Modified MIT</td><td>Multimodal, 1M context; large-business limits in the license</td></tr>
+        <tr><td class="mono white">Mistral 5 Nano (preview)</td><td>95B</td><td>7B</td><td>Dec 2026</td><td>Modified MIT</td><td>Multimodal, 1M context; runs on one H100</td></tr>
         <tr><td class="mono white">Qwen4-35B-A3B</td><td>35B (+20B n-gram emb.)</td><td>3B</td><td>Dec 2026</td><td>Apache-2.0</td><td>First Qwen4 open model; 1M native context, vision; ~57B weights on disk</td></tr>
         <tr><td class="mono white">Qwen3.5-35B-A3B</td><td>35B</td><td>3B</td><td>Feb 2026</td><td>Apache-2.0</td><td>Fast local MoE; runs in ~24 GB at Q4</td></tr>
         <tr><td class="mono white">Gemma 4 26B-A4B</td><td>26B</td><td>4B</td><td>Mar 2026</td><td>Apache-2.0</td><td>Google; official QAT Q4 GGUFs</td></tr>
@@ -575,11 +577,11 @@
         <tr><td class="mono white">Claude Haiku 5.5</td><td>Anthropic</td><td class="mono">claude-haiku-5-5</td><td>1M</td><td>$0.10</td><td>$0.50</td><td>Cheapest Claude; prompts over 100K billed at $0.50/$2.50</td></tr>
         <tr><td class="mono white">Claude Opus 5.5 <span class="badge badge-yellow">prev gen</span></td><td>Anthropic</td><td class="mono">claude-opus-5-5</td><td>1M</td><td>$4</td><td>$20</td><td>Superseded by Opus 5.6 (and Sonnet 5.5 by Sonnet 5.6, same prices)</td></tr>
         <tr><td class="mono white">Claude Opus 4.6 <span class="badge badge-yellow">prev gen</span></td><td>Anthropic</td><td class="mono">claude-opus-4-6</td><td>1M</td><td>$5</td><td>$25</td><td>Still served; corrected from this page's March figures</td></tr>
-        <tr><td class="mono white">GPT-6.2 Astra</td><td>OpenAI</td><td class="mono">gpt-6.2-astra</td><td>1.05M</td><td>$8</td><td>$40</td><td>OpenAI flagship; prompts over 272K: $16/$60</td></tr>
+        <tr><td class="mono white">GPT-6.3 Astra</td><td>OpenAI</td><td class="mono">gpt-6.3-astra</td><td>1.05M</td><td>$8</td><td>$40</td><td>OpenAI flagship; prompts over 272K: $16/$60</td></tr>
         <tr><td class="mono white">GPT-6.2 Sol</td><td>OpenAI</td><td class="mono">gpt-6.2-sol</td><td>1.05M</td><td>$2</td><td>$10</td><td>Recommended everyday model; over 272K: $4/$15</td></tr>
         <tr><td class="mono white">GPT-6 Luna</td><td>OpenAI</td><td class="mono">gpt-6-luna</td><td>1.05M</td><td>$0.10</td><td>$0.50</td><td>High-volume tier</td></tr>
-        <tr><td class="mono white">Gemini 4 Carbon</td><td>Google</td><td class="mono">gemini-4-carbon</td><td>1M</td><td>$4</td><td>$20</td><td>Google flagship; intro $2/$10 ended Nov 30, 2026</td></tr>
-        <tr><td class="mono white">Gemini 4 Hydrogen</td><td>Google</td><td class="mono">gemini-4-hydrogen</td><td>1M</td><td>$1.50</td><td>$7.50</td><td>Gemini 4 value tier</td></tr>
+        <tr><td class="mono white">Gemini 4 Carbon</td><td>Google</td><td class="mono">gemini-4-carbon</td><td>1M</td><td>$4</td><td>$20</td><td>Google flagship; intro $2/$10 ended Nov 30, 2026. <span class="mono">gemini-4-argon</span> routes here since Dec 15</td></tr>
+        <tr><td class="mono white">Gemini Helium</td><td>Google</td><td class="mono">gemini-helium</td><td>1M</td><td>$1.50</td><td>$7.50</td><td>Value tier; succeeds Gemini 4 Hydrogen (GA Dec 18)</td></tr>
         <tr><td class="mono white">Gemini 3.8 Flash</td><td>Google</td><td class="mono">gemini-3.8-flash</td><td>—</td><td>$0.75</td><td>$3.75</td><td>Intro price through Dec 31, 2026, then $1.50/$7.50</td></tr>
         <tr><td class="mono white">Grok 4.7</td><td>xAI</td><td class="mono">grok-4.7</td><td>500K</td><td>$2</td><td>$6</td><td>xAI's most capable; prompts of 200K+: $4/$12</td></tr>
         <tr><td class="mono white">Grok 4.3</td><td>xAI</td><td class="mono">grok-4.3</td><td>1M</td><td>$1.25</td><td>$2.50</td><td>Cheaper long-context Grok</td></tr>
@@ -589,7 +591,7 @@
       </tbody>
     </table>
   </div>
-  <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem">Standard-tier list prices from each provider's pricing page, Nov 30, 2026. Batch APIs are typically 50% off, and cached input is 90%+ off. Prices change often, so check the pricing page before you budget.</p>
+  <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem">Standard-tier list prices from each provider's pricing page, Nov 30, 2026 (OpenAI, Google and xAI rechecked Dec 24). Batch APIs are typically 50% off, and cached input is 90%+ off. Prices change often, so check the pricing page before you budget.</p>
 
   <h3>Open-Weight Models (Self-Hostable)</h3>
   <div class="scroll-table">
@@ -719,21 +721,21 @@
         <tr>
           <td class="mono white">Anthropic</td>
           <td><span class="badge badge-green">Frontier</span></td>
-          <td>Claude Fable 5.2, Opus/Sonnet/Haiku 5.5</td>
+          <td>Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5</td>
           <td>Strong agentic coding, 1M context on all current models, fast mode, safety-focused</td>
           <td>$0.10–$8/M input</td>
         </tr>
         <tr>
           <td class="mono white">OpenAI</td>
           <td><span class="badge badge-green">Frontier</span></td>
-          <td>GPT-6.2 Astra/Sol, GPT-6 Luna, GPT-5.x</td>
+          <td>GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna, GPT-5.x</td>
           <td>Largest ecosystem, 1.05M context, long-prompt surcharge over 272K, batch API 50% off</td>
           <td>$0.10–$8/M input</td>
         </tr>
         <tr>
           <td class="mono white">Google</td>
           <td><span class="badge badge-green">Frontier</span></td>
-          <td>Gemini 4 Carbon/Argon/Neon/Hydrogen, 3.8 Flash, 3.5 Flash-Lite</td>
+          <td>Gemini 4 Carbon/Neon, Gemini Helium, 3.8 Flash, 3.5 Flash-Lite</td>
           <td>1M context, multimodal native. Gemini 2.5 Pro/Flash reroute to 3.8 Flash / 3.5 Flash-Lite from Dec 1, 2026</td>
           <td>$0.30–$4/M input</td>
         </tr>
@@ -754,7 +756,7 @@
         <tr>
           <td class="mono white">Mistral AI</td>
           <td><span class="badge badge-blue">Value</span></td>
-          <td>Mistral Large 4, Small 4</td>
+          <td>Mistral Large 4, Small 4, Mistral 5 Nano/Flash (preview)</td>
           <td>Strong European option, open weights; Codestral retiring Dec 31, 2026</td>
           <td>$0.15–$0.70/M input</td>
         </tr>
@@ -831,7 +833,7 @@
         <tr><td class="mono white">96 GB Mac/PC</td><td>96 GB</td><td>varies</td><td>~120B Q4</td><td>gpt-oss-120b, Nemotron 3 Super, Mistral Small 4 119B</td></tr>
         <tr><td class="mono white">128 GB unified (DGX Spark, Ryzen AI Max+ 395)</td><td>128 GB</td><td>~256–273 GB/s</td><td>~200B MoE Q4</td><td>Big MoEs fit, but low bandwidth means slow decode; best with low-active-param MoEs</td></tr>
         <tr><td class="mono white">H100 (80 GB)</td><td>80 GB HBM3</td><td>3,350 GB/s</td><td>~120B</td><td>Production serving, gpt-oss-120b @ MXFP4</td></tr>
-        <tr><td class="mono white">H200 (141 GB)</td><td>141 GB HBM3e</td><td>4,800 GB/s</td><td>~200B+</td><td>8× H200 node fits DeepSeek V4.1 Flash, GLM-5.3 at FP8</td></tr>
+        <tr><td class="mono white">H200 (141 GB)</td><td>141 GB HBM3e</td><td>4,800 GB/s</td><td>~200B+</td><td>8× H200 node fits DeepSeek V4.1 Flash, GLM-5.4 at FP8</td></tr>
       </tbody>
     </table>
   </div>

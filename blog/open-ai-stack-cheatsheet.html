@@ -131,7 +131,7 @@
       <div class="subtitle">Open-Source Agents · Inference · Open-Weight Models</div>
     </div>
     <div class="header-meta">
-      <div class="version">December 7, 2026</div>
+      <div class="version">December 24, 2026</div>
       <div>Stars, licenses &amp; dates checked against GitHub / Hugging Face</div>
       <div>OpenCode · Pi · Aider · Ollama · llama.cpp · vLLM · Kimi · DeepSeek · Qwen</div>
     </div>
@@ -161,7 +161,7 @@
           <div class="concept"><b>Source-available</b><div>You can read the code but the license restricts use. Example: Crush's FSL-1.1-MIT, which bars competing uses and converts to MIT after two years.</div></div>
           <div class="concept"><b>Open weights</b><div>Downloadable model weights, usually without training data or code. "Open-weight" is the accurate term for almost every LLM below.</div></div>
           <div class="concept"><b>Permissive weights</b><div>Apache-2.0 or MIT weights (DeepSeek, Gemma 4, Qwen3.8-27B, gpt-oss, Inkling): use commercially, fine-tune, redistribute.</div></div>
-          <div class="concept"><b>Community / custom licenses</b><div>Kimi, GLM-5.3, MiniMax, Llama 4, the larger Qwen3.8 tiers, Nemotron: often fine, but check attribution rules, user caps, and acceptable-use terms.</div></div>
+          <div class="concept"><b>Community / custom licenses</b><div>Kimi, GLM-5.4, MiniMax, Llama 4, the larger Qwen3.8 tiers, Nemotron: often fine, but check attribution rules, user caps, and acceptable-use terms.</div></div>
           <div class="concept"><b>Fully open</b><div>Weights, data, and training code all released (AI2's Olmo). The only kind you can truly audit or reproduce.</div></div>
         </div>
       </div>
@@ -301,13 +301,13 @@ A ChatGPT-style web UI? ────────► Open WebUI</pre>
           <thead><tr><th>Family</th><th>Maker</th><th>Latest open release</th><th>Sizes (total params)</th><th>License</th><th>Notes</th></tr></thead>
           <tbody>
             <tr><td>Kimi K3 / K3.1</td><td>Moonshot AI</td><td>K3.1 Pro — Nov 2, 2026</td><td>~2.8T MoE; K2.7-Code ~1T</td><td>Kimi license (custom); K2.7-Code modified MIT</td><td>Widely rated the top open model; long agentic runs. Vision input</td></tr>
-            <tr><td>DeepSeek V4 / V4.1</td><td>DeepSeek</td><td>V4.1 Flash-1017 — Oct 17, 2026</td><td>V4.1 Flash ~763B MoE; V4 Pro ~1.65T</td><td>MIT</td><td>Most permissive frontier-class weights; multimodal Flash</td></tr>
+            <tr><td>DeepSeek V4 / V4.1</td><td>DeepSeek</td><td>V4.1 Flash-1214 — Dec 12, 2026</td><td>V4.1 Flash ~763B MoE; V4 Pro ~1.65T</td><td>MIT</td><td>Most permissive frontier-class weights; multimodal Flash</td></tr>
             <tr><td>Qwen4 / Qwen3.8</td><td>Alibaba Qwen</td><td>Qwen4-35B-A3B — Dec 3, 2026</td><td>Qwen4 35B-A3B (+20B n-gram embeddings, ~57B weights) · Qwen3.8 27B dense · Flash-Next ~180B · 2.4T-A95B</td><td>Qwen4-35B-A3B and Qwen3.8-27B: Apache-2.0; larger 3.8 tiers: Qwen community / Max licenses</td><td>Qwen4 opens with a 1M-context vision MoE; more Qwen4 sizes announced. Qwen3.8-27B is still the dense local sweet spot</td></tr>
-            <tr><td>GLM-5.3</td><td>Z.ai (Zhipu)</td><td>Aug 25, 2026</td><td>GLM-5.3 ~753B · Flash ~321B</td><td>GLM-5.3: custom; Flash: MIT</td><td>Strong agentic coding; Flash is multimodal</td></tr>
+            <tr><td>GLM-5.4 / 5.3</td><td>Z.ai (Zhipu)</td><td>GLM-5.4 — Dec 2026</td><td>GLM-5.4 ~754B · 5.3-Flash ~321B</td><td>GLM-5.4: custom; 5.3-Flash: MIT</td><td>Strong agentic coding; 5.4 moves to a "Loop Transformer" architecture. 5.3-Flash is multimodal</td></tr>
             <tr><td>MiniMax M3</td><td>MiniMax</td><td>M3.1 Flash — Oct 17, 2026</td><td>M3 ~427B · M3.1 Flash ~220B MoE</td><td>MiniMax community</td><td>Agent and coding focused, multimodal</td></tr>
             <tr><td>Inkling</td><td>Thinking Machines</td><td>Inkling-2-Mini — Nov 17, 2026</td><td>Inkling ~952B · 2-Small ~594B · 2-Mini ~26B</td><td>Apache-2.0</td><td>New family in 2026; 2-Mini is the month's breakout local model</td></tr>
             <tr><td>Gemma 4</td><td>Google</td><td>Mar–Jun 2026 (QAT drops)</td><td>E2B · E4B · 12B · 26B-A4B · 31B</td><td>Apache-2.0</td><td>Best small/edge models; official QAT Q4 GGUFs</td></tr>
-            <tr><td>Mistral</td><td>Mistral AI</td><td>Large 4 — Sep 30, 2026</td><td>Large 4 1T-A52B · Small 4 119B · Devstral 2 123B / Small 2 24B</td><td>Small 4 and Devstral Small 2: Apache-2.0; Large 4 and Devstral 2: custom</td><td>Devstral is the coding line, paired with Mistral Vibe</td></tr>
+            <tr><td>Mistral</td><td>Mistral AI</td><td>Mistral 5 Nano / Flash previews — Dec 2026</td><td>5 Nano 95B-A7B · 5 Flash 422B-A24B · Large 4 1T-A52B · Small 4 119B · Devstral 2 123B / Small 2 24B</td><td>Small 4 and Devstral Small 2: Apache-2.0; Mistral 5: modified MIT (limits on model-as-a-service and $1B+ revenue); Large 4 and Devstral 2: custom</td><td>5 previews are multimodal with 1M context (repo names start "NemoChonk"). Devstral is the coding line, paired with Mistral Vibe</td></tr>
             <tr><td>MiMo V2.6</td><td>Xiaomi</td><td>Sep 2026</td><td>Flash ~311B · Pro ~1T</td><td>MIT</td><td>RL-tuned reasoning and agent models</td></tr>
             <tr><td>Nemotron 3 / 3.5</td><td>NVIDIA</td><td>3.5 Lightning — Aug 2026</td><td>Nano 30B-A3B · Super 120B-A12B · Ultra 550B-A55B</td><td>NVIDIA open model license / OpenMDW</td><td>Open training data and recipes; NVFP4 builds</td></tr>
             <tr><td>gpt-oss</td><td>OpenAI</td><td>Aug 2025 (no newer)</td><td>120b (~117B, 5B active) · 20b</td><td>Apache-2.0</td><td>Still a solid 64–128 GB pick; native MXFP4</td></tr>
@@ -353,9 +353,9 @@ A ChatGPT-style web UI? ────────► Open WebUI</pre>
             <tr><td>8–16 GB</td><td>Gemma 4 E4B / 12B · Qwen3.5 4B / 9B · LFM3 · Phi-4-mini</td></tr>
             <tr><td>24–32 GB</td><td>Qwen3.8-27B · Inkling-2-Mini · Gemma 4 26B-A4B / 31B · Devstral Small 2 · gpt-oss-20b · Qwen3.5-35B-A3B</td></tr>
             <tr><td>32–48 GB</td><td>Qwen4-35B-A3B @ Q4 (~57B weights incl. n-gram embeddings)</td></tr>
-            <tr><td>64–128 GB<br>(Mac, Strix Halo, DGX Spark)</td><td>gpt-oss-120b · Nemotron 3 Super 120B-A12B · Mistral Small 4 119B · Devstral 2 (tight)</td></tr>
-            <tr><td>256–512 GB<br>(Mac Studio, 4–8 GPUs)</td><td>MiniMax M3.1 Flash · Qwen3.8 Flash-Next · GLM-5.3 Flash · MiMo V2.6 Flash · M3</td></tr>
-            <tr><td>Multi-node / 8×H200+</td><td>Kimi K3.1 Pro · DeepSeek V4.1 Flash / V4 Pro · GLM-5.3 · Mistral Large 4 · Qwen3.8 2.4T</td></tr>
+            <tr><td>64–128 GB<br>(Mac, Strix Halo, DGX Spark)</td><td>gpt-oss-120b · Nemotron 3 Super 120B-A12B · Mistral Small 4 119B · Mistral 5 Nano preview · Devstral 2 (tight)</td></tr>
+            <tr><td>256–512 GB<br>(Mac Studio, 4–8 GPUs)</td><td>MiniMax M3.1 Flash · Qwen3.8 Flash-Next · GLM-5.3 Flash · MiMo V2.6 Flash · Mistral 5 Flash preview · M3</td></tr>
+            <tr><td>Multi-node / 8×H200+</td><td>Kimi K3.1 Pro · DeepSeek V4.1 Flash / V4 Pro · GLM-5.4 · Mistral Large 4 · Qwen3.8 2.4T</td></tr>
           </tbody>
         </table>
         <ul class="bp">
@@ -419,7 +419,7 @@ aider --model ollama_chat/&lt;model&gt;</pre>
   <div class="footer">
     <div class="logo-text">Open AI Stack Cheat Sheet</div>
     <div>see also <a href="agentic-ai-cheatsheet.html" style="color:var(--blue)">Agentic AI concepts</a> · <a href="llm-quick-reference-march-2026.html" style="color:var(--blue)">LLM Quick Reference</a> · <a href="claude-code-cli-2026.html" style="color:var(--blue)">Claude Code</a></div>
-    <div>Nov 30, 2026 · stars/dates from GitHub &amp; Hugging Face APIs</div>
+    <div>Dec 24, 2026 · stars/dates from GitHub &amp; Hugging Face APIs</div>
   </div>
 
 </div>

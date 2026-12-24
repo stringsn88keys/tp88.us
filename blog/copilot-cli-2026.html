@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GitHub Copilot CLI power reference, November 2026: slash commands, autopilot, /fleet, /rubber-duck, prompt scheduling, AI Credits limits, MCP, skills, plugins and keyboard shortcuts.">
-    <meta name="keywords" content="Thomas Powell, GitHub Copilot CLI, copilot cli cheat sheet, slash commands, autopilot, fleet, AI Credits, November 2026, tp88.us">
+    <meta name="description" content="GitHub Copilot CLI power reference, December 2026: slash commands, autopilot, /fleet, /rubber-duck, prompt scheduling, AI Credits limits, MCP, skills, plugins and keyboard shortcuts.">
+    <meta name="keywords" content="Thomas Powell, GitHub Copilot CLI, copilot cli cheat sheet, slash commands, autopilot, fleet, AI Credits, December 2026, tp88.us">
     <meta name="author" content="Thomas Powell">
-    <meta property="og:title" content="GitHub Copilot CLI — Power Reference — November 2026">
-    <meta property="og:description" content="GitHub Copilot CLI power reference, November 2026: slash commands, autopilot, /fleet, /rubber-duck, prompt scheduling, AI Credits limits, MCP, skills, plugins and keyboard shortcuts.">
+    <meta property="og:title" content="GitHub Copilot CLI — Power Reference — December 2026">
+    <meta property="og:description" content="GitHub Copilot CLI power reference, December 2026: slash commands, autopilot, /fleet, /rubber-duck, prompt scheduling, AI Credits limits, MCP, skills, plugins and keyboard shortcuts.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/copilot-cli-2026.html">
     <link rel="canonical" href="https://tp88.us/blog/copilot-cli-2026.html">
-<title>GitHub Copilot CLI — Power Reference — November 2026</title>
+<title>GitHub Copilot CLI — Power Reference — December 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap');
 
@@ -308,7 +308,7 @@ footer a:hover {
 
 <header>
   <div class="header-inner">
-    <div class="stamp">GitHub Copilot — CLI Reference — Nov 30, 2026</div>
+    <div class="stamp">GitHub Copilot — CLI Reference — Dec 24, 2026</div>
     <h1>Copilot <span>CLI</span><br>Power Reference</h1>
     <p class="tagline">Slash commands, agentic workflow, model &amp; MCP control, scheduling, and /chronicle. Terminal-native; everything here runs outside the IDE.</p>
     <div class="header-meta">
@@ -352,8 +352,8 @@ footer a:hover {
       <div class="cmd-desc">Show or change the working directory. In multi-repo setups, confirm scope before letting Copilot modify files.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/add-dir · /list-dirs</span><span class="badge prev">context</span></div>
-      <div class="cmd-desc">Grant access to another directory (its <code>.github/</code>, <code>.agents/</code>, <code>.claude/</code> skills and agents load too), and audit everything Copilot can reach.</div>
+      <div class="cmd-top"><span class="cmd">/add-dir · /list-dirs · /remove-dir</span><span class="badge prev">context</span></div>
+      <div class="cmd-desc">Grant access to another directory (its <code>.github/</code>, <code>.agents/</code>, <code>.claude/</code> skills and agents load too), and audit everything Copilot can reach. <code>/add-dir &lt;dir&gt; --save</code> remembers access for future sessions in the same repo; <code>/remove-dir</code> revokes it.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd">/resume · /continue</span><span class="badge prev">session</span></div>
@@ -510,7 +510,7 @@ footer a:hover {
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd orange">/mcp [list|add|edit|auth|search…]</span><span class="badge agent">mcp</span></div>
-      <div class="cmd-desc">Manage MCP servers in-session; the GitHub MCP server is built in. Config lives in <code>~/.copilot/mcp-config.json</code>; <code>--additional-mcp-config</code> adds one for a single run.</div>
+      <div class="cmd-desc">Manage MCP servers in-session; the GitHub MCP server is built in. Config lives in <code>~/.copilot/mcp-config.json</code>, plus <code>.copilot/mcp-config.json</code> in trusted workspaces; <code>--additional-mcp-config</code> adds one for a single run.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd orange">/agent</span><span class="badge agent">agentic</span></div>
@@ -518,7 +518,7 @@ footer a:hover {
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd orange">/skills [list|info|add|remove|reload]</span><span class="badge new">new</span></div>
-      <div class="cmd-desc">Skills are reusable <code>SKILL.md</code> capability folders. <code>add --project</code> registers one for the repo; invoke as <code>/skill-name</code> or let the agent pick.</div>
+      <div class="cmd-desc">Skills are reusable <code>SKILL.md</code> capability folders. <code>add --project</code> registers one for the repo, and project skills also load from <code>.copilot/skills/</code>; invoke as <code>/skill-name</code> or let the agent pick.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd orange">/plugin [install|list|marketplace…]</span><span class="badge new">new</span></div>

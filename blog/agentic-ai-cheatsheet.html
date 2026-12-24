@@ -132,7 +132,7 @@
       <div class="subtitle">Concepts &amp; Cross-Tool Map</div>
     </div>
     <div class="header-meta">
-      <div class="version">November 2026</div>
+      <div class="version">December 2026</div>
       <div>MCP · skills · subagents · hooks · plugins · modes</div>
       <div>Claude Code · Copilot CLI · Codex · Gemini/Antigravity · Cursor</div>
     </div>
@@ -345,10 +345,10 @@ enabled_tools = ["get_issue", "list_pull_requests"]
           <thead><tr><th>Concept</th><th>Claude Code</th><th>GitHub Copilot CLI</th><th>OpenAI Codex CLI</th><th>Gemini CLI / Antigravity</th><th>Cursor<sup>†</sup></th></tr></thead>
           <tbody>
             <tr><td>Instructions</td><td><code>CLAUDE.md</code>, <code>.claude/rules/</code>, <code>@AGENTS.md</code></td><td><code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code>, <code>.github/instructions/</code></td><td><code>AGENTS.md</code>, <code>AGENTS.override.md</code>, <code>~/.codex/AGENTS.md</code></td><td><code>GEMINI.md</code>, <code>~/.gemini/GEMINI.md</code></td><td><code>.cursor/rules/*.mdc</code>, <code>AGENTS.md</code></td></tr>
-            <tr><td>Skills</td><td><code>.claude/skills/&lt;n&gt;/SKILL.md</code>, <code>~/.claude/skills/</code></td><td><code>.github/skills/</code>, <code>.agents/skills/</code>, <code>.claude/skills/</code></td><td><code>.agents/skills/</code>, <code>~/.agents/skills/</code></td><td><code>.gemini/skills/</code>, <code>.agents/skills/</code></td><td><code>.cursor/skills/</code>, <code>.agents/skills/</code></td></tr>
+            <tr><td>Skills</td><td><code>.claude/skills/&lt;n&gt;/SKILL.md</code>, <code>~/.claude/skills/</code></td><td><code>.github/skills/</code>, <code>.copilot/skills/</code>, <code>.agents/skills/</code>, <code>.claude/skills/</code></td><td><code>.agents/skills/</code>, <code>~/.agents/skills/</code></td><td><code>.gemini/skills/</code>, <code>.agents/skills/</code></td><td><code>.cursor/skills/</code>, <code>.agents/skills/</code></td></tr>
             <tr><td>Subagents / custom agents</td><td><code>.claude/agents/*.md</code>; <code>/subtask</code></td><td><code>.github/agents/*.agent.md</code>, <code>~/.copilot/agents/</code>; <code>/agent</code>, <code>/fleet</code></td><td><code>.codex/agents/*.toml</code> (name, description, developer_instructions)</td><td><code>.gemini/agents/*.md</code>; <code>@name</code>, <code>/agents</code></td><td><code>.cursor/agents/*.md</code></td></tr>
             <tr><td>Hooks</td><td><code>"hooks"</code> in <code>.claude/settings.json</code>; PreToolUse, PostToolUse, UserPromptSubmit, Stop…</td><td><code>.github/hooks/*.json</code></td><td><code>~/.codex/hooks.json</code>, <code>.codex/hooks.json</code>; PreToolUse, PostToolUse, Stop…</td><td><code>"hooks"</code> in <code>settings.json</code>; BeforeTool, AfterTool, BeforeModel…</td><td><code>.cursor/hooks.json</code></td></tr>
-            <tr><td>MCP config</td><td><code>.mcp.json</code>, <code>claude mcp add</code>, <code>/mcp</code></td><td><code>~/.copilot/mcp-config.json</code>, <code>.mcp.json</code>, <code>/mcp</code></td><td><code>[mcp_servers.x]</code> in <code>config.toml</code>, <code>codex mcp add</code></td><td><code>mcpServers</code> in <code>settings.json</code></td><td><code>.cursor/mcp.json</code></td></tr>
+            <tr><td>MCP config</td><td><code>.mcp.json</code>, <code>claude mcp add</code>, <code>/mcp</code></td><td><code>~/.copilot/mcp-config.json</code>, <code>.copilot/mcp-config.json</code>, <code>.mcp.json</code>, <code>/mcp</code></td><td><code>[mcp_servers.x]</code> in <code>config.toml</code>, <code>codex mcp add</code></td><td><code>mcpServers</code> in <code>settings.json</code></td><td><code>.cursor/mcp.json</code></td></tr>
             <tr><td>Plugins</td><td><code>/plugin</code>, <code>.claude-plugin/plugin.json</code></td><td><code>/plugin</code>, <code>copilot plugin</code></td><td><code>/plugins</code>, <code>codex plugin</code>, <code>.codex-plugin/plugin.json</code></td><td>Extensions (<code>gemini-extension.json</code>) → Antigravity plugins</td><td><code>.cursor-plugin/plugin.json</code></td></tr>
             <tr><td>Plan mode</td><td><code>/plan</code>, Shift+Tab</td><td><code>/plan</code>, Shift+Tab</td><td><code>/plan</code></td><td><code>--approval-mode plan</code></td><td>Plan mode in the agent UI</td></tr>
             <tr><td>Context</td><td><code>/compact</code>, <code>/context</code>, <code>/clear</code></td><td><code>/compact</code>, <code>/context</code>, <code>/clear</code></td><td><code>/compact</code>, <code>/status</code></td><td><code>/compress</code>, <code>/memory</code></td><td>Automatic summarization</td></tr>
@@ -468,7 +468,7 @@ cursor-agent -p "fix the failing test" --output-format json</pre>
   <div class="footer">
     <div class="logo-text">Agentic AI Cheat Sheet</div>
     <div>see also <a href="claude-code-cli-2026.html" style="color:var(--blue)">Claude Code</a> · <a href="copilot-cli-2026.html" style="color:var(--blue)">Copilot CLI</a> · <a href="llm-quick-reference-march-2026.html" style="color:var(--blue)">LLM Quick Reference</a></div>
-    <div>Nov 2026 · these tools ship weekly; check each vendor's docs</div>
+    <div>Dec 2026 · these tools ship weekly; check each vendor's docs</div>
   </div>
 
 </div>

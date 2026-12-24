@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Claude Code CLI power reference, November 2026: slash commands, permission modes, subagents, background sessions, skills, hooks, MCP, plugins, headless flags and keyboard shortcuts.">
-    <meta name="keywords" content="Thomas Powell, Claude Code, Claude Code cheat sheet, slash commands, CLAUDE.md, skills, hooks, MCP, subagents, Anthropic, November 2026, tp88.us">
+    <meta name="description" content="Claude Code CLI power reference, December 2026: slash commands, permission modes, subagents, background sessions, skills, hooks, MCP, plugins, headless flags and keyboard shortcuts.">
+    <meta name="keywords" content="Thomas Powell, Claude Code, Claude Code cheat sheet, slash commands, CLAUDE.md, skills, hooks, MCP, subagents, Anthropic, December 2026, tp88.us">
     <meta name="author" content="Thomas Powell">
-    <meta property="og:title" content="Claude Code — Power Reference — November 2026">
-    <meta property="og:description" content="Claude Code CLI power reference, November 2026: slash commands, permission modes, subagents, background sessions, skills, hooks, MCP, plugins, headless flags and keyboard shortcuts.">
+    <meta property="og:title" content="Claude Code — Power Reference — December 2026">
+    <meta property="og:description" content="Claude Code CLI power reference, December 2026: slash commands, permission modes, subagents, background sessions, skills, hooks, MCP, plugins, headless flags and keyboard shortcuts.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tp88.us/blog/claude-code-cli-2026.html">
     <link rel="canonical" href="https://tp88.us/blog/claude-code-cli-2026.html">
-<title>Claude Code — Power Reference — November 2026</title>
+<title>Claude Code — Power Reference — December 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap');
 
@@ -308,11 +308,11 @@ footer a:hover {
 
 <header>
   <div class="header-inner">
-    <div class="stamp">Anthropic Claude Code — CLI Reference — Nov 30, 2026</div>
+    <div class="stamp">Anthropic Claude Code — CLI Reference — Dec 24, 2026</div>
     <h1>Claude <span>Code</span><br>Power Reference</h1>
     <p class="tagline">Slash commands, permission modes, subagents and background sessions, skills, hooks, MCP, and headless runs. Terminal-first, and the same harness powers the desktop app, the IDE extensions, and the Agent SDK.</p>
     <div class="header-meta">
-      <span class="pill green">v2.1.3xx</span>
+      <span class="pill green">v2.1.35x · Opus 5.6 · Sonnet 5.6</span>
       <span class="pill cyan">Agent view · background sessions</span>
       <span class="pill orange">/goal · /code-review · /ship</span>
       <span class="pill">Skills · Hooks · Plugins · MCP</span>
@@ -398,7 +398,7 @@ footer a:hover {
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd cyan">/model · Option+P</span><span class="badge">must-know</span></div>
-      <div class="cmd-desc">Switch models with aliases such as <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, or <code>fable</code>, or a full ID. Arrow keys in the picker adjust effort. <code>--fallback-model</code> chains backups.</div>
+      <div class="cmd-desc">Switch models with aliases such as <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, or <code>fable</code>, or a full ID. <code>opus</code> and <code>sonnet</code> now mean 5.6 on most plans and providers (both start at medium effort). Arrow keys in the picker adjust effort. <code>--fallback-model</code> chains backups.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd cyan">/effort [level|auto]</span><span class="badge new">new</span></div>
@@ -413,8 +413,8 @@ footer a:hover {
       <div class="cmd-desc">Claude keeps working across turns until the condition is met, e.g. <code>/goal all specs pass and rubocop is clean</code>. Pair it with a sandbox or auto mode.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd cyan">/advisor [model|off]</span><span class="badge new">new</span></div>
-      <div class="cmd-desc">Consult a second, stronger model at key moments: a built-in second opinion while a cheaper model does the typing.</div>
+      <div class="cmd-top"><span class="cmd cyan">/advisor [model|off]</span><span class="badge prev">deprecated</span></div>
+      <div class="cmd-desc">Consults a second model at key moments. Deprecated: turns off January 5, 2027 (later for some enterprise and cloud accounts). Anthropic recommends picking a single strong model with <code>/model</code>.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd cyan">/permissions · /sandbox</span><span class="badge">safety</span></div>
@@ -495,8 +495,8 @@ footer a:hover {
       <div class="cmd-desc">Correctness review of the diff, a PR, a branch, or a path at <code>low</code>…<code>max</code> effort. <code>--fix</code> applies the findings and <code>--comment</code> posts them inline on the PR. Alias <code>/review</code>.</div>
     </div>
     <div class="cmd-card">
-      <div class="cmd-top"><span class="cmd">/ultrareview [PR]</span><span class="badge agent">cloud</span></div>
-      <div class="cmd-desc">Deep multi-agent review in a cloud sandbox; billed, and you trigger it yourself. <code>claude ultrareview</code> runs it non-interactively for CI.</div>
+      <div class="cmd-top"><span class="cmd">/code-review ultra [PR]</span><span class="badge agent">cloud</span></div>
+      <div class="cmd-desc">Deep multi-agent review in a cloud sandbox; billed, and you trigger it yourself (<code>/ultrareview</code> is an alias). <code>claude ultrareview</code> runs it non-interactively for CI.</div>
     </div>
     <div class="cmd-card">
       <div class="cmd-top"><span class="cmd">/security-review · /simplify</span><span class="badge">quality</span></div>
@@ -678,7 +678,7 @@ Current branch: !`git branch --show-current`</div>
         <tr><td>/fleet</td><td>/batch · subagents · claude --bg</td><td>Fan-out within a session, or separate background sessions</td></tr>
         <tr><td>/delegate</td><td>claude --cloud · /autofix-pr</td><td>Cloud sessions; /teleport to pull back</td></tr>
         <tr><td>/remote</td><td>/remote-control (--rc)</td><td>Steer from claude.ai or the mobile app</td></tr>
-        <tr><td>/rubber-duck</td><td>/advisor · /code-review</td><td>Second opinion during work vs. after it</td></tr>
+        <tr><td>/rubber-duck</td><td>/code-review</td><td>Second opinion on the diff; /advisor is deprecated</td></tr>
         <tr><td>/chronicle tips|improve</td><td>/insights · /doctor prompt-audit</td><td>Usage report; audit instruction files</td></tr>
         <tr><td>/every · /after</td><td>/loop · /schedule</td><td>In-session vs. cloud scheduled tasks</td></tr>
         <tr><td>/undo · /rewind</td><td>/rewind · Esc Esc</td><td>Claude can restore code, conversation, or both</td></tr>
@@ -729,7 +729,7 @@ Current branch: !`git branch --show-current`</div>
 </main>
 
 <footer>
-  <span>Claude Code reference · tp88.us · Nov 2026 · Verify against <a href="https://code.claude.com/docs/en/commands">code.claude.com/docs</a>; the CLI ships updates frequently.</span>
+  <span>Claude Code reference · tp88.us · Dec 2026 · Verify against <a href="https://code.claude.com/docs/en/commands">code.claude.com/docs</a>; the CLI ships updates frequently.</span>
   <a href="copilot-cli-2026.html">→ GitHub Copilot CLI reference</a>
 </footer>
 
