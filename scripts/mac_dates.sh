@@ -4,8 +4,10 @@
 # macOS only. Usage: ./mac_dates.sh
 #
 # Notes:
-#  - Battery: older Macs expose "ManufactureDate" in ioreg (packed int).
-#    Newer Apple Silicon Macs often don't; we then show serial, cycles and health.
+#  - Battery: older Macs expose a top-level 16-bit packed "ManufactureDate" int.
+#    Apple Silicon Macs nest "ManufactureDate" inside "BatteryData" (often under
+#    the child AppleSmartBatteryPack node) as a 48-bit int holding reversed
+#    ASCII YYMMDD with year = 1992 + YY, or as a hex byte blob.
 #  - Mac: serials before ~2021 (12 chars) encode year/week. Newer randomized
 #    serials can't be decoded; we fall back to the earliest OS install date,
 #    which is only an upper bound on when the Mac was first set up.
@@ -13,16 +15,79 @@
 set -u
 [ "$(uname)" = "Darwin" ] || { echo "macOS only" >&2; exit 1; }
 
-batt=$(ioreg -rn AppleSmartBattery)
+decode_mfg_date() {
+  local raw="$1" hex="" ascii="" rev="" i byte y m d s
+  case "$raw" in
+    ""|*[!0-9]*)
+      case "$raw" in
+        \<*\>)
+          hex=${raw#<}; hex=${hex%>}
+          case "$hex" in ""|*[!0-9a-fA-F]*) return 1 ;; esac
+          ;;
+        *) return 1 ;;
+      esac
+      ;;
+    *)
+      if [ "$raw" -eq 0 ]; then
+        return 1
+      elif [ "$raw" -le 65535 ]; then
+        # Legacy SMBus 16-bit packed: day (bits 0-4) | month (bits 5-8) | (year-1980) (bits 9-15)
+        y=$(( (raw >> 9) + 1980 ))
+        m=$(( (raw >> 5) & 15 ))
+        d=$(( raw & 31 ))
+        if [ "$m" -ge 1 ] && [ "$m" -le 12 ] && [ "$d" -ge 1 ] && [ "$d" -le 31 ]; then
+          printf "%04d-%02d-%02d\n" "$y" "$m" "$d"
+          return 0
+        fi
+        return 1
+      fi
+      # Modern Apple Silicon BatteryData: integer holding reversed ASCII YYMMDD
+      hex=$(printf '%x' "$raw")
+      ;;
+  esac
+
+  [ $(( ${#hex} % 2 )) -eq 1 ] && hex="0$hex"
+  for (( i = 0; i < ${#hex}; i += 2 )); do
+    byte=$(( 0x${hex:i:2} ))
+    [ "$byte" -ge 48 ] && [ "$byte" -le 57 ] || return 1
+    ascii+="$(( byte - 48 ))"
+  done
+
+  if [ "${#ascii}" -eq 8 ]; then
+    rev=$(printf '%s' "$ascii" | rev)
+    for s in "$ascii" "$rev"; do
+      y=$(( 10#${s:0:4} )); m=$(( 10#${s:4:2} )); d=$(( 10#${s:6:2} ))
+      if [ "$y" -ge 1990 ] && [ "$y" -le 2100 ] && [ "$m" -ge 1 ] && [ "$m" -le 12 ] && [ "$d" -ge 1 ] && [ "$d" -le 31 ]; then
+        printf "%04d-%02d-%02d\n" "$y" "$m" "$d"
+        return 0
+      fi
+    done
+  elif [ "${#ascii}" -eq 6 ]; then
+    # Reversed ASCII YYMMDD with 1992 base year (e.g. 039023 -> 320930 -> 2024-09-30)
+    rev=$(printf '%s' "$ascii" | rev)
+    for s in "$rev" "$ascii"; do
+      y=$(( 1992 + 10#${s:0:2} )); m=$(( 10#${s:2:2} )); d=$(( 10#${s:4:2} ))
+      if [ "$m" -ge 1 ] && [ "$m" -le 12 ] && [ "$d" -ge 1 ] && [ "$d" -le 31 ]; then
+        printf "%04d-%02d-%02d\n" "$y" "$m" "$d"
+        return 0
+      fi
+    done
+  fi
+  return 1
+}
+
+# -l -w 0 includes child AppleSmartBatteryPack nodes without 80-col truncation
+batt=$(ioreg -r -l -w 0 -c AppleSmartBattery)
 if [ -z "$batt" ]; then
   echo "Battery: none found (desktop Mac?)"
 else
   field() { echo "$batt" | grep -E "^\s*\|?\s*\"$1\" =" | head -1 | sed -E 's/.*= //; s/"//g'; }
   echo "== Battery =="
-  md=$(field ManufactureDate)
-  if [ -n "$md" ]; then
-    # Packed: day (bits 0-4) | month (bits 5-8) | (year-1980) (bits 9-15)
-    printf "Manufacture date: %04d-%02d-%02d\n" $(( (md >> 9) + 1980 )) $(( (md >> 5) & 15 )) $(( md & 31 ))
+  md=$(echo "$batt" | grep -oE '"ManufactureDate" *= *(<[^>]*>|[0-9]+)' | head -1 | sed -E 's/.*= *//')
+  if [ -n "$md" ] && decoded=$(decode_mfg_date "$md"); then
+    echo "Manufacture date: $decoded"
+  elif [ -n "$md" ]; then
+    echo "Manufacture date: could not decode ($md)"
   else
     echo "Manufacture date: not exposed by this battery"
   fi
