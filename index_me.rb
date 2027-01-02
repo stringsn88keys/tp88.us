@@ -741,6 +741,7 @@ File.open('index.html', 'wt') do |f|
             <a href="https://self-journal.me" class="list-group-item list-group-item-action">Self Journal (self-journal.me): daily microjournal with ratings</a>
             <a href="https://sprint-poker.thomaspowell.com" class="list-group-item list-group-item-action">Sprint Poker (sprint-poker.thomaspowell.com): planning poker for distributed teams, with GitHub sign-in</a>
             <a href="https://tvmenu.store" class="list-group-item list-group-item-action">Menu Board (tvmenu.store): digital menu boards for Roku TVs</a>
+            <a href="https://hardware.thomaspowell.com" class="list-group-item list-group-item-action">Hardware Reference (hardware.thomaspowell.com): hardware specs, support timelines and monitor specs</a>
           </div>
         </details>
         <details id="calculators" open>
