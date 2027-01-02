@@ -896,8 +896,8 @@ puts "Generated robots.txt and sitemap.xml (#{sitemap_urls.length} URLs)"
 #%x|ruby scrape_lottery_jackpots.rb|
 #puts ""
 #
-# Sync files to S3 (exclude JSX source files — HTML wrappers are generated from them)
-%x|aws s3 sync . s3://tp88.us --exclude "*.jsx"|
+# Sync files to S3 (exclude JSX source files — HTML wrappers are generated from them — and the git repo)
+%x|aws s3 sync . s3://tp88.us --exclude "*.jsx" --exclude ".git/*"|
 
 # Retrieve the CloudFront distribution ID for tp88.us
 distribution_id = %x|aws cloudfront list-distributions --query "DistributionList.Items[?Aliases.Items[?@=='tp88.us']].Id" --output text|.strip
